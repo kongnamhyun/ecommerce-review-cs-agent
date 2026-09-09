@@ -1,0 +1,735 @@
+{
+  "task": "overall",
+  "python": "/home/a202192019/ecommerce-review-cs-agent/.venv/bin/python",
+  "versions": {
+    "scikit-learn": "1.9.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "v1": {
+    "accuracy": 0.7905449770190414,
+    "macro_f1": 0.7371833324731019,
+    "weighted_f1": 0.7991166997251345,
+    "classes": {
+      "positive": {
+        "precision": 0.9314420803782506,
+        "recall": 0.8445873526259379,
+        "f1-score": 0.8858909499718943,
+        "support": 933.0
+      },
+      "neutral": {
+        "precision": 0.5105820105820106,
+        "recall": 0.6476510067114094,
+        "f1-score": 0.5710059171597633,
+        "support": 298.0
+      },
+      "negative": {
+        "precision": 0.745819397993311,
+        "recall": 0.7636986301369864,
+        "f1-score": 0.754653130287648,
+        "support": 292.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        788,
+        118,
+        27
+      ],
+      [
+        56,
+        193,
+        49
+      ],
+      [
+        2,
+        67,
+        223
+      ]
+    ],
+    "neutral_predicted": 378,
+    "neutral_gold": 298,
+    "negative_to_neutral": 67
+  },
+  "v1_settings": {
+    "tfidf": {
+      "analyzer": "char",
+      "ngram_range": [
+        2,
+        5
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "max_features": 50000,
+      "sublinear_tf": true
+    },
+    "classifier": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "max_iter": 2000,
+      "random_state": 42,
+      "class_weight": "balanced"
+    }
+  },
+  "candidates": {
+    "O-W1": {
+      "config": {
+        "input": "A",
+        "weight": "none",
+        "ngram": [
+          2,
+          5
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": null,
+      "metrics": {
+        "accuracy": 0.814182534471438,
+        "macro_f1": 0.7341089946982734,
+        "weighted_f1": 0.8045166801788036,
+        "classes": {
+          "positive": {
+            "precision": 0.8603297769156159,
+            "recall": 0.9506966773847803,
+            "f1-score": 0.9032586558044806,
+            "support": 933.0
+          },
+          "neutral": {
+            "precision": 0.6157205240174672,
+            "recall": 0.47315436241610737,
+            "f1-score": 0.5351043643263758,
+            "support": 298.0
+          },
+          "negative": {
+            "precision": 0.8060836501901141,
+            "recall": 0.726027397260274,
+            "f1-score": 0.7639639639639639,
+            "support": 292.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            887,
+            35,
+            11
+          ],
+          [
+            117,
+            141,
+            40
+          ],
+          [
+            27,
+            53,
+            212
+          ]
+        ],
+        "neutral_predicted": 229,
+        "neutral_gold": 298,
+        "negative_to_neutral": 53
+      },
+      "iterations": [
+        47
+      ],
+      "feature_count": 50000
+    },
+    "O-W2": {
+      "config": {
+        "input": "A",
+        "weight": "balanced",
+        "ngram": [
+          2,
+          5
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": {
+        "positive": 0.5443425076452599,
+        "neutral": 1.7021857923497268,
+        "negative": 1.7377963737796374
+      },
+      "metrics": {
+        "accuracy": 0.7905449770190414,
+        "macro_f1": 0.7371833324731019,
+        "weighted_f1": 0.7991166997251345,
+        "classes": {
+          "positive": {
+            "precision": 0.9314420803782506,
+            "recall": 0.8445873526259379,
+            "f1-score": 0.8858909499718943,
+            "support": 933.0
+          },
+          "neutral": {
+            "precision": 0.5105820105820106,
+            "recall": 0.6476510067114094,
+            "f1-score": 0.5710059171597633,
+            "support": 298.0
+          },
+          "negative": {
+            "precision": 0.745819397993311,
+            "recall": 0.7636986301369864,
+            "f1-score": 0.754653130287648,
+            "support": 292.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            788,
+            118,
+            27
+          ],
+          [
+            56,
+            193,
+            49
+          ],
+          [
+            2,
+            67,
+            223
+          ]
+        ],
+        "neutral_predicted": 378,
+        "neutral_gold": 298,
+        "negative_to_neutral": 67
+      },
+      "iterations": [
+        40
+      ],
+      "feature_count": 50000
+    },
+    "O-W3": {
+      "config": {
+        "input": "A",
+        "weight": "mild",
+        "ngram": [
+          2,
+          5
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": {
+        "positive": 0.768419881636034,
+        "neutral": 1.3588325726468053,
+        "negative": 1.3729727304848767
+      },
+      "metrics": {
+        "accuracy": 0.8122127380170716,
+        "macro_f1": 0.7459613239126194,
+        "weighted_f1": 0.8121457492846782,
+        "classes": {
+          "positive": {
+            "precision": 0.9020234291799787,
+            "recall": 0.9078242229367631,
+            "f1-score": 0.9049145299145299,
+            "support": 933.0
+          },
+          "neutral": {
+            "precision": 0.5614617940199336,
+            "recall": 0.5671140939597316,
+            "f1-score": 0.5642737896494157,
+            "support": 298.0
+          },
+          "negative": {
+            "precision": 0.7809187279151943,
+            "recall": 0.7568493150684932,
+            "f1-score": 0.768695652173913,
+            "support": 292.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            847,
+            67,
+            19
+          ],
+          [
+            86,
+            169,
+            43
+          ],
+          [
+            6,
+            65,
+            221
+          ]
+        ],
+        "neutral_predicted": 301,
+        "neutral_gold": 298,
+        "negative_to_neutral": 65
+      },
+      "iterations": [
+        45
+      ],
+      "feature_count": 50000
+    },
+    "O-G1": {
+      "config": {
+        "input": "A",
+        "weight": "mild",
+        "ngram": [
+          2,
+          4
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": {
+        "positive": 0.768419881636034,
+        "neutral": 1.3588325726468053,
+        "negative": 1.3729727304848767
+      },
+      "metrics": {
+        "accuracy": 0.8135259356533159,
+        "macro_f1": 0.7504581725781366,
+        "weighted_f1": 0.8147867706751624,
+        "classes": {
+          "positive": {
+            "precision": 0.9073275862068966,
+            "recall": 0.902465166130761,
+            "f1-score": 0.9048898441698012,
+            "support": 933.0
+          },
+          "neutral": {
+            "precision": 0.5650793650793651,
+            "recall": 0.5973154362416108,
+            "f1-score": 0.5807504078303426,
+            "support": 298.0
+          },
+          "negative": {
+            "precision": 0.7821428571428571,
+            "recall": 0.75,
+            "f1-score": 0.7657342657342657,
+            "support": 292.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            842,
+            71,
+            20
+          ],
+          [
+            79,
+            178,
+            41
+          ],
+          [
+            7,
+            66,
+            219
+          ]
+        ],
+        "neutral_predicted": 315,
+        "neutral_gold": 298,
+        "negative_to_neutral": 66
+      },
+      "iterations": [
+        33
+      ],
+      "feature_count": 50000
+    },
+    "O-G2": {
+      "config": {
+        "input": "A",
+        "weight": "mild",
+        "ngram": [
+          2,
+          6
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": {
+        "positive": 0.768419881636034,
+        "neutral": 1.3588325726468053,
+        "negative": 1.3729727304848767
+      },
+      "metrics": {
+        "accuracy": 0.8108995403808273,
+        "macro_f1": 0.744474200798733,
+        "weighted_f1": 0.810463065556726,
+        "classes": {
+          "positive": {
+            "precision": 0.8981972428419936,
+            "recall": 0.9078242229367631,
+            "f1-score": 0.9029850746268657,
+            "support": 933.0
+          },
+          "neutral": {
+            "precision": 0.5604026845637584,
+            "recall": 0.5604026845637584,
+            "f1-score": 0.5604026845637584,
+            "support": 298.0
+          },
+          "negative": {
+            "precision": 0.7836879432624113,
+            "recall": 0.7568493150684932,
+            "f1-score": 0.7700348432055749,
+            "support": 292.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            847,
+            67,
+            19
+          ],
+          [
+            89,
+            167,
+            42
+          ],
+          [
+            7,
+            64,
+            221
+          ]
+        ],
+        "neutral_predicted": 298,
+        "neutral_gold": 298,
+        "negative_to_neutral": 64
+      },
+      "iterations": [
+        46
+      ],
+      "feature_count": 50000
+    },
+    "O-N1": {
+      "config": {
+        "input": "A",
+        "weight": "mild",
+        "ngram": [
+          2,
+          4
+        ],
+        "normalization": "minimal"
+      },
+      "actual_class_weights": {
+        "positive": 0.768419881636034,
+        "neutral": 1.3588325726468053,
+        "negative": 1.3729727304848767
+      },
+      "metrics": {
+        "accuracy": 0.8135259356533159,
+        "macro_f1": 0.749697784715183,
+        "weighted_f1": 0.8138264019850829,
+        "classes": {
+          "positive": {
+            "precision": 0.9018143009605123,
+            "recall": 0.9056806002143623,
+            "f1-score": 0.9037433155080213,
+            "support": 933.0
+          },
+          "neutral": {
+            "precision": 0.5639344262295082,
+            "recall": 0.5771812080536913,
+            "f1-score": 0.5704809286898839,
+            "support": 298.0
+          },
+          "negative": {
+            "precision": 0.7900355871886121,
+            "recall": 0.7602739726027398,
+            "f1-score": 0.774869109947644,
+            "support": 292.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            845,
+            70,
+            18
+          ],
+          [
+            85,
+            172,
+            41
+          ],
+          [
+            7,
+            63,
+            222
+          ]
+        ],
+        "neutral_predicted": 305,
+        "neutral_gold": 298,
+        "negative_to_neutral": 63
+      },
+      "iterations": [
+        53
+      ],
+      "feature_count": 50000
+    }
+  },
+  "best": "O-G1",
+  "stages": {
+    "weight_best": "O-W3",
+    "normalization_raw_reference": "O-G1"
+  },
+  "gain_exact": 0.013274840105034769,
+  "gain_from_requested_rounded": 0.013258172578136662,
+  "recommended": "v2",
+  "saved_model": "models/baseline_v2/overall/best_overall_v2.joblib",
+  "transitions": {
+    "v1_to_best_v2": {
+      "fixed": 64,
+      "regressed": 29
+    }
+  },
+  "selected_retraining_identical": true,
+  "test_evaluated": false,
+  "audit": {
+    "overall_sentiment_train.csv": {
+      "rows": 13706,
+      "columns": [
+        "review_id",
+        "review_text",
+        "product_name",
+        "domain",
+        "category",
+        "review_score",
+        "review_date",
+        "sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "overall_sentiment_dev.csv": {
+      "rows": 1523,
+      "columns": [
+        "review_id",
+        "review_text",
+        "product_name",
+        "domain",
+        "category",
+        "review_score",
+        "review_date",
+        "sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "overall_sentiment_test.csv": {
+      "rows": 1974,
+      "columns": [
+        "review_id",
+        "review_text",
+        "product_name",
+        "domain",
+        "category",
+        "review_score",
+        "review_date",
+        "sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "overall:train/dev:overlap": 0,
+    "overall:train/test:overlap": 0,
+    "overall:dev/test:overlap": 0,
+    "aspect_sentiment_train.csv": {
+      "rows": 50407,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "aspect_sentiment_dev.csv": {
+      "rows": 5494,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "aspect_sentiment_test.csv": {
+      "rows": 7451,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "aspect:train/dev:overlap": 0,
+    "aspect:train/test:overlap": 0,
+    "aspect:dev/test:overlap": 0
+  },
+  "preserved_hashes": {
+    "data/model/aspect_sentiment_dev.csv": "1e69f6091187bd11530f3b4aa9c4722df8831e7606f0096fd4fcbc4ac8c44914",
+    "data/model/aspect_sentiment_test.csv": "5180e1e54b5701d7bd924b6d62a4a892d6bf641c1fa0308d200f1bbc41dc32e3",
+    "data/model/aspect_sentiment_train.csv": "774b9839c258e2882c41f9cabf0f4f1263e57c3e42d89f1e80a9fc211f64ddfa",
+    "data/model/overall_sentiment_dev.csv": "07dd111e03de8e7f8c83d47c472c180f6eaa86176e647df6aa724ab7f20dd2d0",
+    "data/model/overall_sentiment_test.csv": "fda3a7136bad2a3350285c060e6a0c010b25885431cdfbaa2713350b529e49b5",
+    "data/model/overall_sentiment_train.csv": "443a205261051a1785e4b9eddc6a47a6c865a82ffe2f1d93eed8dc5d4008cc1d",
+    "data/processed/review_aspects.csv": "445c082c92c0027c82a7606907aded29a74307854f65a51fba0f27aa339740b7",
+    "data/processed/review_dataset.csv": "f970601fba9c7f2059b045de9da9807c5c3c99bfe41d96ed6727c74a1ab1005e",
+    "models/baseline/aspect/best_aspect_baseline.joblib": "f13273bb3fdb9ff8ae0fa96a359d67e820cf38e5f6b6d7ba1b9df28646275690",
+    "models/baseline/aspect/dev_error_samples.json": "4e5151725016853dc9e70132ff64520e41cc4a45bef3c63ff265888d19e78e74",
+    "models/baseline/overall/best_overall_baseline.joblib": "d6e3beb49b54d2381cba357ff39b7ea558a4faaa847703259dfa6971d651cc00",
+    "models/baseline/overall/dev_error_samples.json": "089d048f8b0f405defb2710134d637f2cb079b30052012437dc5b65a404acba7",
+    "reports/baseline/aspect_baseline_report.md": "7ed124a0638818118882f29c55664c2a2c691b314df08d240067480b5c26e46f",
+    "reports/baseline/aspect_metrics.json": "4c1b49bbedd6d2f7ea2c5fc0fcaa24f097c37985818519afa050c1638a0e9352",
+    "reports/baseline/baseline_summary.md": "0f276073f5e90f4c562b8263b5809892ff5e4f38f9aeaf99d794b5cf65f2177b",
+    "reports/baseline/overall_baseline_report.md": "55b502ba5abe8792d11b6613c93d4ef883d8845e1af052c8cf1759c1fa6e78d9",
+    "reports/baseline/overall_metrics.json": "8dc962bec2ed4564791160c0573a1557d6b3c0194656cb7cca7ebb261bcca565",
+    "reports/figures/baseline/aspect_confusion_matrix.png": "447dbfc273fbe41d34bd6fbda5bc3e7622f3d40d1ecbbd636e0757e29852d57b",
+    "reports/figures/baseline/overall_confusion_matrix.png": "0ae6ceb07ffa7557896f490ef011b2ff2322434c0d601505f6a710c06720e00c",
+    "src/models/baseline_aspect_sentiment.py": "61db69211e284513beb5c1ce74da559060ff783d2b23610c960d71bd97abc86b",
+    "src/models/baseline_sentiment.py": "a94aab20e1a3e495e9be68c5136eb44f9ca66eee466bf1a2a8819ec94de1aace"
+  },
+  "error_samples_public": [
+    {
+      "row_index": 45,
+      "review_id": "1254",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "",
+      "hypotheses": [
+        "약한 부정/간접 표현"
+      ]
+    },
+    {
+      "row_index": 91,
+      "review_id": "3786",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "",
+      "hypotheses": [
+        "부정어 범위"
+      ]
+    },
+    {
+      "row_index": 137,
+      "review_id": "5671",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "",
+      "hypotheses": [
+        "부정어 범위"
+      ]
+    },
+    {
+      "row_index": 143,
+      "review_id": "5966",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "",
+      "hypotheses": [
+        "복합 감정 가능성",
+        "부정어 범위"
+      ]
+    },
+    {
+      "row_index": 181,
+      "review_id": "8691",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "",
+      "hypotheses": [
+        "복합 감정 가능성"
+      ]
+    },
+    {
+      "row_index": 31,
+      "review_id": "879",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "neutral",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "",
+      "hypotheses": [
+        "복합 감정 가능성",
+        "부정어 범위",
+        "약한 부정/간접 표현",
+        "neutral 모호성"
+      ]
+    },
+    {
+      "row_index": 153,
+      "review_id": "6580",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "neutral",
+      "aspect": "",
+      "hypotheses": [
+        "복합 감정 가능성",
+        "부정어 범위"
+      ]
+    },
+    {
+      "row_index": 170,
+      "review_id": "8089",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "",
+      "hypotheses": [
+        "부정어 범위"
+      ]
+    },
+    {
+      "row_index": 198,
+      "review_id": "9062",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "",
+      "hypotheses": [
+        "대상/주변 표현 또는 라벨 문맥 확인 필요"
+      ]
+    },
+    {
+      "row_index": 209,
+      "review_id": "9628",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "neutral",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "",
+      "hypotheses": [
+        "neutral 모호성"
+      ]
+    }
+  ],
+  "preservation_verified": true
+}

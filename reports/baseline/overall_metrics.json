@@ -1,0 +1,493 @@
+{
+  "task": "overall",
+  "selected": "B",
+  "candidates": {
+    "A": {
+      "accuracy": 0.7458962573867367,
+      "macro_f1": 0.683104125805456,
+      "weighted_f1": 0.7546236800044087,
+      "classes": {
+        "positive": {
+          "precision": 0.9083232810615199,
+          "recall": 0.8070739549839229,
+          "f1-score": 0.8547105561861521,
+          "support": 933.0
+        },
+        "neutral": {
+          "precision": 0.4670487106017192,
+          "recall": 0.5469798657718121,
+          "f1-score": 0.5038639876352395,
+          "support": 298.0
+        },
+        "negative": {
+          "precision": 0.6376811594202898,
+          "recall": 0.7534246575342466,
+          "f1-score": 0.6907378335949764,
+          "support": 292.0
+        },
+        "accuracy": 0.7458962573867367,
+        "macro avg": {
+          "precision": 0.671017717027843,
+          "recall": 0.7024928260966604,
+          "f1-score": 0.683104125805456,
+          "support": 1523.0
+        },
+        "weighted avg": {
+          "precision": 0.7700912905715267,
+          "recall": 0.7458962573867367,
+          "f1-score": 0.7546236800044087,
+          "support": 1523.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          753,
+          121,
+          59
+        ],
+        [
+          69,
+          163,
+          66
+        ],
+        [
+          7,
+          65,
+          220
+        ]
+      ]
+    },
+    "B": {
+      "accuracy": 0.7905449770190414,
+      "macro_f1": 0.7371833324731019,
+      "weighted_f1": 0.7991166997251345,
+      "classes": {
+        "positive": {
+          "precision": 0.9314420803782506,
+          "recall": 0.8445873526259379,
+          "f1-score": 0.8858909499718943,
+          "support": 933.0
+        },
+        "neutral": {
+          "precision": 0.5105820105820106,
+          "recall": 0.6476510067114094,
+          "f1-score": 0.5710059171597633,
+          "support": 298.0
+        },
+        "negative": {
+          "precision": 0.745819397993311,
+          "recall": 0.7636986301369864,
+          "f1-score": 0.754653130287648,
+          "support": 292.0
+        },
+        "accuracy": 0.7905449770190414,
+        "macro avg": {
+          "precision": 0.729281162984524,
+          "recall": 0.7519789964914446,
+          "f1-score": 0.7371833324731019,
+          "support": 1523.0
+        },
+        "weighted avg": {
+          "precision": 0.8135050324099762,
+          "recall": 0.7905449770190414,
+          "f1-score": 0.7991166997251345,
+          "support": 1523.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          788,
+          118,
+          27
+        ],
+        [
+          56,
+          193,
+          49
+        ],
+        [
+          2,
+          67,
+          223
+        ]
+      ]
+    },
+    "C": {
+      "accuracy": 0.7918581746552856,
+      "macro_f1": 0.7354588538427468,
+      "weighted_f1": 0.7983107390729891,
+      "classes": {
+        "positive": {
+          "precision": 0.9174311926605505,
+          "recall": 0.857449088960343,
+          "f1-score": 0.8864265927977839,
+          "support": 933.0
+        },
+        "neutral": {
+          "precision": 0.5139664804469274,
+          "recall": 0.6174496644295302,
+          "f1-score": 0.5609756097560976,
+          "support": 298.0
+        },
+        "negative": {
+          "precision": 0.757679180887372,
+          "recall": 0.7602739726027398,
+          "f1-score": 0.7589743589743589,
+          "support": 292.0
+        },
+        "accuracy": 0.7918581746552856,
+        "macro avg": {
+          "precision": 0.72969228466495,
+          "recall": 0.745057575330871,
+          "f1-score": 0.7354588538427468,
+          "support": 1523.0
+        },
+        "weighted avg": {
+          "precision": 0.8078579348290156,
+          "recall": 0.7918581746552856,
+          "f1-score": 0.7983107390729891,
+          "support": 1523.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          800,
+          109,
+          24
+        ],
+        [
+          67,
+          184,
+          47
+        ],
+        [
+          5,
+          65,
+          222
+        ]
+      ]
+    }
+  },
+  "random_state": 42,
+  "test_predictions": false,
+  "retraining_identical": true,
+  "reload_identical": true,
+  "sklearn_version": "1.9.0",
+  "model_bytes": 1572951,
+  "audit": {
+    "overall_sentiment_train.csv": {
+      "rows": 13706,
+      "columns": [
+        "review_id",
+        "review_text",
+        "product_name",
+        "domain",
+        "category",
+        "review_score",
+        "review_date",
+        "sentiment",
+        "split",
+        "model_split"
+      ],
+      "dtypes": {
+        "review_id": "string",
+        "review_text": "str",
+        "product_name": "str",
+        "domain": "str",
+        "category": "str",
+        "review_score": "int64",
+        "review_date": "str",
+        "sentiment": "str",
+        "split": "str",
+        "model_split": "str"
+      },
+      "classes": {
+        "positive": 8393,
+        "neutral": 2684,
+        "negative": 2629
+      },
+      "sha256": "443a205261051a1785e4b9eddc6a47a6c865a82ffe2f1d93eed8dc5d4008cc1d",
+      "target_missing": 0
+    },
+    "overall_sentiment_dev.csv": {
+      "rows": 1523,
+      "columns": [
+        "review_id",
+        "review_text",
+        "product_name",
+        "domain",
+        "category",
+        "review_score",
+        "review_date",
+        "sentiment",
+        "split",
+        "model_split"
+      ],
+      "dtypes": {
+        "review_id": "string",
+        "review_text": "str",
+        "product_name": "str",
+        "domain": "str",
+        "category": "str",
+        "review_score": "int64",
+        "review_date": "str",
+        "sentiment": "str",
+        "split": "str",
+        "model_split": "str"
+      },
+      "classes": {
+        "positive": 933,
+        "neutral": 298,
+        "negative": 292
+      },
+      "sha256": "07dd111e03de8e7f8c83d47c472c180f6eaa86176e647df6aa724ab7f20dd2d0",
+      "target_missing": 0
+    },
+    "overall_sentiment_test.csv": {
+      "rows": 1974,
+      "columns": [
+        "review_id",
+        "review_text",
+        "product_name",
+        "domain",
+        "category",
+        "review_score",
+        "review_date",
+        "sentiment",
+        "split",
+        "model_split"
+      ],
+      "dtypes": {
+        "review_id": "string",
+        "review_text": "str",
+        "product_name": "str",
+        "domain": "str",
+        "category": "str",
+        "review_score": "int64",
+        "review_date": "str",
+        "sentiment": "str",
+        "split": "str",
+        "model_split": "str"
+      },
+      "classes": {
+        "positive": 910,
+        "negative": 585,
+        "neutral": 479
+      },
+      "sha256": "fda3a7136bad2a3350285c060e6a0c010b25885431cdfbaa2713350b529e49b5",
+      "target_missing": 0
+    },
+    "aspect_sentiment_train.csv": {
+      "rows": 50407,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "dtypes": {
+        "review_id": "string",
+        "aspect": "str",
+        "aspect_text": "str",
+        "aspect_sentiment": "str",
+        "split": "str",
+        "model_split": "str"
+      },
+      "classes": {
+        "positive": 34032,
+        "negative": 13709,
+        "neutral": 2666
+      },
+      "sha256": "774b9839c258e2882c41f9cabf0f4f1263e57c3e42d89f1e80a9fc211f64ddfa",
+      "target_missing": 0
+    },
+    "aspect_sentiment_dev.csv": {
+      "rows": 5494,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "dtypes": {
+        "review_id": "string",
+        "aspect": "str",
+        "aspect_text": "str",
+        "aspect_sentiment": "str",
+        "split": "str",
+        "model_split": "str"
+      },
+      "classes": {
+        "positive": 3707,
+        "negative": 1485,
+        "neutral": 302
+      },
+      "sha256": "1e69f6091187bd11530f3b4aa9c4722df8831e7606f0096fd4fcbc4ac8c44914",
+      "target_missing": 0
+    },
+    "aspect_sentiment_test.csv": {
+      "rows": 7451,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "dtypes": {
+        "review_id": "string",
+        "aspect": "str",
+        "aspect_text": "str",
+        "aspect_sentiment": "str",
+        "split": "str",
+        "model_split": "str"
+      },
+      "classes": {
+        "positive": 4242,
+        "negative": 3007,
+        "neutral": 202
+      },
+      "sha256": "5180e1e54b5701d7bd924b6d62a4a892d6bf641c1fa0308d200f1bbc41dc32e3",
+      "target_missing": 0
+    }
+  },
+  "aspect_metrics": [],
+  "errors": [
+    {
+      "review_id": "4661",
+      "truth": "positive",
+      "prediction": "negative",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "7896",
+      "truth": "positive",
+      "prediction": "negative",
+      "hypothesis": "부정어 처리 확인 필요"
+    },
+    {
+      "review_id": "14293",
+      "truth": "positive",
+      "prediction": "negative",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "24541",
+      "truth": "negative",
+      "prediction": "positive",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "35854",
+      "truth": "negative",
+      "prediction": "positive",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "141",
+      "truth": "neutral",
+      "prediction": "positive",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "2626",
+      "truth": "neutral",
+      "prediction": "positive",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "4989",
+      "truth": "neutral",
+      "prediction": "positive",
+      "hypothesis": "중립 표현 모호성"
+    },
+    {
+      "review_id": "1504",
+      "truth": "neutral",
+      "prediction": "negative",
+      "hypothesis": "중립 표현 모호성"
+    },
+    {
+      "review_id": "1610",
+      "truth": "neutral",
+      "prediction": "negative",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "3717",
+      "truth": "neutral",
+      "prediction": "negative",
+      "hypothesis": "중립 표현 모호성"
+    },
+    {
+      "review_id": "50656",
+      "truth": "negative",
+      "prediction": "neutral",
+      "hypothesis": "짧은 문장/문맥 부족"
+    },
+    {
+      "review_id": "62468",
+      "truth": "positive",
+      "prediction": "neutral",
+      "hypothesis": "짧은 문장/문맥 부족"
+    },
+    {
+      "review_id": "64121",
+      "truth": "neutral",
+      "prediction": "positive",
+      "hypothesis": "짧은 문장/문맥 부족"
+    },
+    {
+      "review_id": "178",
+      "truth": "negative",
+      "prediction": "neutral",
+      "hypothesis": "짧은 문장/문맥 부족"
+    },
+    {
+      "review_id": "593",
+      "truth": "positive",
+      "prediction": "neutral",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "633",
+      "truth": "positive",
+      "prediction": "neutral",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "773",
+      "truth": "negative",
+      "prediction": "neutral",
+      "hypothesis": "복합 감정 가능성"
+    },
+    {
+      "review_id": "1084",
+      "truth": "negative",
+      "prediction": "neutral",
+      "hypothesis": "부정어 처리 확인 필요"
+    },
+    {
+      "review_id": "942",
+      "truth": "positive",
+      "prediction": "neutral",
+      "hypothesis": "복합 감정 가능성"
+    }
+  ],
+  "error_hypotheses": {
+    "복합 감정 가능성": 11,
+    "부정어 처리 확인 필요": 2,
+    "중립 표현 모호성": 3,
+    "짧은 문장/문맥 부족": 4
+  },
+  "largest_confusion": {
+    "truth": "positive",
+    "prediction": "neutral",
+    "count": 118
+  }
+}

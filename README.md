@@ -163,7 +163,7 @@ Review Agent/
 - [x] 데이터 검증
 - [x] EDA
 - [x] Train / Dev / Test 구성
-- [ ] TF-IDF Baseline 모델
+- [x] TF-IDF Baseline 모델
 - [ ] 한국어 사전학습 모델 비교
 - [ ] LLM Review Analyzer
 - [ ] 상품별 리뷰 분석
@@ -184,7 +184,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-현재 고정된 직접 의존성은 `pandas`, `openpyxl`, `matplotlib`입니다.
+현재 고정된 직접 의존성은 `pandas`, `openpyxl`, `matplotlib`, `scikit-learn`, `joblib`입니다.
 
 ## 12. 실행 방법
 
@@ -218,7 +218,48 @@ AI Hub 원본 ZIP과 실행으로 생성되는 데이터는 `.gitignore`에 의�
 
 ## 13. 다음 개발 단계
 
-다음 단계는 **TF-IDF + Logistic Regression 기반 Overall Sentiment 및 Aspect Sentiment Baseline 구축**입니다.
+TF-IDF + Logistic Regression 기반 Overall Sentiment 및 gold Aspect Sentiment Baseline을 구축했습니다.
+Word(A), Character(B), Combined(C)를 Dev Macro F1으로 비교했고 두 과제 모두 Character(B)를 선택했습니다.
+Overall Dev Macro F1은 0.7372, Aspect Dev Macro F1은 0.6948입니다. Test 예측·평가는 수행하지 않았습니다.
+Aspect 모델은 주어진 Aspect와 구절의 감성을 분류하며 Aspect Detection은 구현하지 않았습니다.
+
+상세 결과: [Baseline Summary](reports/baseline/baseline_summary.md).
+
+```bash
+python src/models/baseline_sentiment.py
+python src/models/baseline_aspect_sentiment.py
+```
+
+선택 모델과 원문 오류 표본은 Git 제외 경로 `models/baseline/`에 저장됩니다.
+재실행하면 해당 로컬 모델과 Baseline 보고서가 갱신됩니다.
+다음 단계는 **Dev 오류 표본 수동 검토와 중립·저빈도 클래스 개선**입니다.
+
+### TF-IDF Baseline 개선 실험 (v2)
+
+각 과제에서 6개 후보만 비교하는 순차 ablation을 완료했습니다. 모든 선택은 Dev Macro F1 기준입니다.
+
+| 과제 | v1 Macro F1 | best v2 Macro F1 | 절대 개선 | 최종 TF-IDF 설정 |
+|---|---:|---:|---:|---|
+| Overall | 0.737183 | 0.750458 | +1.3275%p | Character (2,4), mild weighting, raw |
+| Aspect | 0.694818 | 0.708290 | +1.3472%p | 기존 aspect + aspect_text, Character (2,5), mild weighting, 최소 정규화 |
+
+두 과제의 최종 추천은 v2입니다. Aspect 전체 리뷰 문맥 추가는 이번 실험에서 성능을 낮췄습니다.
+Aspect neutral F1은 0.3781→0.3683으로 소폭 하락했으므로 neutral이 해결됐다고 해석하지 않습니다.
+v1·데이터는 보존했고 Test 예측·평가는 하지 않았습니다. Transformer와 Aspect Detection은 아직 구현하지 않았습니다.
+
+상세 결과: [v1 vs v2 비교](reports/baseline_v2/baseline_v1_vs_v2.md).
+
+현재 서버 프로젝트 경로는 `~/ecommerce-review-cs-agent`입니다. 이동 전 경로가 남은 활성화 스크립트에 의존하지 않도록 다음처럼 프로젝트 Python을 직접 실행할 수 있습니다.
+
+```bash
+cd ~/ecommerce-review-cs-agent
+.venv/bin/python src/models/baseline_v2_sentiment.py
+.venv/bin/python src/models/baseline_v2_aspect_sentiment.py
+```
+
+v2 모델과 원문 오류 표본은 `models/baseline_v2/`에 로컬 저장하며 Git에서 제외됩니다.
+재실행은 v2 산출물을 갱신합니다. 다음 한국어 모델 비교는 Overall Macro F1 > 0.750458,
+Aspect Macro F1 > 0.708290을 기준으로 하되 neutral과 저빈도 Aspect도 함께 평가할 예정입니다.
 
 향후에는 다음 순서로 확장할 예정입니다.
 

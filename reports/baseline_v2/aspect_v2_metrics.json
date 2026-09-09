@@ -1,0 +1,4164 @@
+{
+  "task": "aspect",
+  "python": "/home/a202192019/ecommerce-review-cs-agent/.venv/bin/python",
+  "versions": {
+    "scikit-learn": "1.9.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "v1": {
+    "accuracy": 0.8449217327994175,
+    "macro_f1": 0.6948182975941002,
+    "weighted_f1": 0.8586441113934568,
+    "classes": {
+      "positive": {
+        "precision": 0.9677137870855148,
+        "recall": 0.8974912328028055,
+        "f1-score": 0.9312806158152555,
+        "support": 3707.0
+      },
+      "neutral": {
+        "precision": 0.2881944444444444,
+        "recall": 0.5496688741721855,
+        "f1-score": 0.37813211845102507,
+        "support": 302.0
+      },
+      "negative": {
+        "precision": 0.7763513513513514,
+        "recall": 0.7737373737373737,
+        "f1-score": 0.7750421585160202,
+        "support": 1485.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        3327,
+        159,
+        221
+      ],
+      [
+        26,
+        166,
+        110
+      ],
+      [
+        85,
+        251,
+        1149
+      ]
+    ],
+    "neutral_predicted": 576,
+    "neutral_gold": 302,
+    "negative_to_neutral": 251
+  },
+  "v1_settings": {
+    "tfidf": {
+      "analyzer": "char",
+      "ngram_range": [
+        2,
+        5
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "max_features": 50000,
+      "sublinear_tf": true
+    },
+    "classifier": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "max_iter": 2000,
+      "random_state": 42,
+      "class_weight": "balanced"
+    }
+  },
+  "candidates": {
+    "A-IA": {
+      "config": {
+        "input": "A",
+        "weight": "balanced",
+        "ngram": [
+          2,
+          5
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": {
+        "positive": 0.49372159536122867,
+        "neutral": 6.302450612653163,
+        "negative": 1.2256425219442215
+      },
+      "metrics": {
+        "accuracy": 0.8449217327994175,
+        "macro_f1": 0.6948182975941002,
+        "weighted_f1": 0.8586441113934568,
+        "classes": {
+          "positive": {
+            "precision": 0.9677137870855148,
+            "recall": 0.8974912328028055,
+            "f1-score": 0.9312806158152555,
+            "support": 3707.0
+          },
+          "neutral": {
+            "precision": 0.2881944444444444,
+            "recall": 0.5496688741721855,
+            "f1-score": 0.37813211845102507,
+            "support": 302.0
+          },
+          "negative": {
+            "precision": 0.7763513513513514,
+            "recall": 0.7737373737373737,
+            "f1-score": 0.7750421585160202,
+            "support": 1485.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3327,
+            159,
+            221
+          ],
+          [
+            26,
+            166,
+            110
+          ],
+          [
+            85,
+            251,
+            1149
+          ]
+        ],
+        "neutral_predicted": 576,
+        "neutral_gold": 302,
+        "negative_to_neutral": 251
+      },
+      "iterations": [
+        103
+      ],
+      "feature_count": 50000,
+      "aspects": [
+        {
+          "aspect": "가격",
+          "support": 442,
+          "accuracy": 0.9592760180995475,
+          "macro_f1": 0.616954936844206,
+          "classes": {
+            "positive": {
+              "precision": 0.9763593380614657,
+              "recall": 0.9927884615384616,
+              "f1-score": 0.9845053635280095,
+              "support": 416.0
+            },
+            "neutral": {
+              "precision": 0.2,
+              "recall": 0.5,
+              "f1-score": 0.2857142857142857,
+              "support": 4.0
+            },
+            "negative": {
+              "precision": 1.0,
+              "recall": 0.4090909090909091,
+              "f1-score": 0.5806451612903226,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "기능",
+          "support": 523,
+          "accuracy": 0.8852772466539197,
+          "macro_f1": 0.6002145138667893,
+          "classes": {
+            "positive": {
+              "precision": 0.9622641509433962,
+              "recall": 0.9422632794457275,
+              "f1-score": 0.9521586931155193,
+              "support": 433.0
+            },
+            "neutral": {
+              "precision": 0.17647058823529413,
+              "recall": 0.1875,
+              "f1-score": 0.18181818181818182,
+              "support": 16.0
+            },
+            "negative": {
+              "precision": 0.6341463414634146,
+              "recall": 0.7027027027027027,
+              "f1-score": 0.6666666666666666,
+              "support": 74.0
+            }
+          }
+        },
+        {
+          "aspect": "길이",
+          "support": 269,
+          "accuracy": 0.7323420074349443,
+          "macro_f1": 0.705125433900848,
+          "classes": {
+            "positive": {
+              "precision": 0.9733333333333334,
+              "recall": 0.7525773195876289,
+              "f1-score": 0.8488372093023255,
+              "support": 97.0
+            },
+            "neutral": {
+              "precision": 0.40540540540540543,
+              "recall": 0.6818181818181818,
+              "f1-score": 0.5084745762711864,
+              "support": 44.0
+            },
+            "negative": {
+              "precision": 0.7833333333333333,
+              "recall": 0.734375,
+              "f1-score": 0.7580645161290323,
+              "support": 128.0
+            }
+          }
+        },
+        {
+          "aspect": "냄새",
+          "support": 28,
+          "accuracy": 0.75,
+          "macro_f1": 0.2916666666666667,
+          "classes": {
+            "positive": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 4.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "negative": {
+              "precision": 0.8076923076923077,
+              "recall": 0.9545454545454546,
+              "f1-score": 0.875,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "두께",
+          "support": 199,
+          "accuracy": 0.6180904522613065,
+          "macro_f1": 0.5693343693343693,
+          "classes": {
+            "positive": {
+              "precision": 0.9552238805970149,
+              "recall": 0.6530612244897959,
+              "f1-score": 0.7757575757575758,
+              "support": 98.0
+            },
+            "neutral": {
+              "precision": 0.2,
+              "recall": 0.52,
+              "f1-score": 0.28888888888888886,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.6865671641791045,
+              "recall": 0.6052631578947368,
+              "f1-score": 0.6433566433566433,
+              "support": 76.0
+            }
+          }
+        },
+        {
+          "aspect": "디자인",
+          "support": 505,
+          "accuracy": 0.8811881188118812,
+          "macro_f1": 0.674688336541227,
+          "classes": {
+            "positive": {
+              "precision": 0.984251968503937,
+              "recall": 0.9101941747572816,
+              "f1-score": 0.9457755359394704,
+              "support": 412.0
+            },
+            "neutral": {
+              "precision": 0.23076923076923078,
+              "recall": 0.5,
+              "f1-score": 0.3157894736842105,
+              "support": 18.0
+            },
+            "negative": {
+              "precision": 0.7176470588235294,
+              "recall": 0.8133333333333334,
+              "f1-score": 0.7625,
+              "support": 75.0
+            }
+          }
+        },
+        {
+          "aspect": "마감",
+          "support": 83,
+          "accuracy": 0.8795180722891566,
+          "macro_f1": 0.568497086103587,
+          "classes": {
+            "positive": {
+              "precision": 0.9230769230769231,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.7741935483870968,
+              "support": 18.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.8840579710144928,
+              "recall": 0.9838709677419355,
+              "f1-score": 0.9312977099236641,
+              "support": 62.0
+            }
+          }
+        },
+        {
+          "aspect": "무게",
+          "support": 165,
+          "accuracy": 0.9393939393939394,
+          "macro_f1": 0.7458791986036936,
+          "classes": {
+            "positive": {
+              "precision": 0.9782608695652174,
+              "recall": 0.9926470588235294,
+              "f1-score": 0.9854014598540146,
+              "support": 136.0
+            },
+            "neutral": {
+              "precision": 0.3,
+              "recall": 1.0,
+              "f1-score": 0.46153846153846156,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 1.0,
+              "recall": 0.6538461538461539,
+              "f1-score": 0.7906976744186046,
+              "support": 26.0
+            }
+          }
+        },
+        {
+          "aspect": "사이즈",
+          "support": 765,
+          "accuracy": 0.7124183006535948,
+          "macro_f1": 0.6608132021373189,
+          "classes": {
+            "positive": {
+              "precision": 0.9285714285714286,
+              "recall": 0.740506329113924,
+              "f1-score": 0.823943661971831,
+              "support": 316.0
+            },
+            "neutral": {
+              "precision": 0.30256410256410254,
+              "recall": 0.6555555555555556,
+              "f1-score": 0.41403508771929826,
+              "support": 90.0
+            },
+            "negative": {
+              "precision": 0.7924528301886793,
+              "recall": 0.7019498607242339,
+              "f1-score": 0.7444608567208272,
+              "support": 359.0
+            }
+          }
+        },
+        {
+          "aspect": "색상",
+          "support": 359,
+          "accuracy": 0.8635097493036211,
+          "macro_f1": 0.6208336594420304,
+          "classes": {
+            "positive": {
+              "precision": 0.9675090252707581,
+              "recall": 0.9273356401384083,
+              "f1-score": 0.9469964664310954,
+              "support": 289.0
+            },
+            "neutral": {
+              "precision": 0.14285714285714285,
+              "recall": 0.45454545454545453,
+              "f1-score": 0.21739130434782608,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.7872340425531915,
+              "recall": 0.6271186440677966,
+              "f1-score": 0.6981132075471698,
+              "support": 59.0
+            }
+          }
+        },
+        {
+          "aspect": "소재",
+          "support": 447,
+          "accuracy": 0.814317673378076,
+          "macro_f1": 0.6800340203935437,
+          "classes": {
+            "positive": {
+              "precision": 0.9672131147540983,
+              "recall": 0.8489208633093526,
+              "f1-score": 0.9042145593869731,
+              "support": 278.0
+            },
+            "neutral": {
+              "precision": 0.29545454545454547,
+              "recall": 0.52,
+              "f1-score": 0.37681159420289856,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.7232704402515723,
+              "recall": 0.7986111111111112,
+              "f1-score": 0.759075907590759,
+              "support": 144.0
+            }
+          }
+        },
+        {
+          "aspect": "신축성",
+          "support": 196,
+          "accuracy": 0.9081632653061225,
+          "macro_f1": 0.7332050665383999,
+          "classes": {
+            "positive": {
+              "precision": 0.9659863945578231,
+              "recall": 0.9466666666666667,
+              "f1-score": 0.9562289562289562,
+              "support": 150.0
+            },
+            "neutral": {
+              "precision": 0.5,
+              "recall": 0.375,
+              "f1-score": 0.42857142857142855,
+              "support": 8.0
+            },
+            "negative": {
+              "precision": 0.7674418604651163,
+              "recall": 0.868421052631579,
+              "f1-score": 0.8148148148148148,
+              "support": 38.0
+            }
+          }
+        },
+        {
+          "aspect": "제품구성",
+          "support": 48,
+          "accuracy": 0.9375,
+          "macro_f1": 0.5478036175710593,
+          "classes": {
+            "positive": {
+              "precision": 0.9545454545454546,
+              "recall": 1.0,
+              "f1-score": 0.9767441860465116,
+              "support": 42.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "negative": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1-score": 0.6666666666666666,
+              "support": 6.0
+            }
+          }
+        },
+        {
+          "aspect": "착용감",
+          "support": 430,
+          "accuracy": 0.9255813953488372,
+          "macro_f1": 0.6459139784946236,
+          "classes": {
+            "positive": {
+              "precision": 0.9782608695652174,
+              "recall": 0.9574468085106383,
+              "f1-score": 0.967741935483871,
+              "support": 376.0
+            },
+            "neutral": {
+              "precision": 0.2857142857142857,
+              "recall": 0.2222222222222222,
+              "f1-score": 0.25,
+              "support": 9.0
+            },
+            "negative": {
+              "precision": 0.6545454545454545,
+              "recall": 0.8,
+              "f1-score": 0.72,
+              "support": 45.0
+            }
+          }
+        },
+        {
+          "aspect": "촉감",
+          "support": 139,
+          "accuracy": 0.9424460431654677,
+          "macro_f1": 0.8439360929557008,
+          "classes": {
+            "positive": {
+              "precision": 0.9906542056074766,
+              "recall": 0.9724770642201835,
+              "f1-score": 0.9814814814814815,
+              "support": 109.0
+            },
+            "neutral": {
+              "precision": 0.6,
+              "recall": 0.8571428571428571,
+              "f1-score": 0.7058823529411765,
+              "support": 7.0
+            },
+            "negative": {
+              "precision": 0.8636363636363636,
+              "recall": 0.8260869565217391,
+              "f1-score": 0.8444444444444444,
+              "support": 23.0
+            }
+          }
+        },
+        {
+          "aspect": "품질",
+          "support": 349,
+          "accuracy": 0.8653295128939829,
+          "macro_f1": 0.6776829495189567,
+          "classes": {
+            "positive": {
+              "precision": 0.9746835443037974,
+              "recall": 0.7129629629629629,
+              "f1-score": 0.8235294117647058,
+              "support": 108.0
+            },
+            "neutral": {
+              "precision": 0.2857142857142857,
+              "recall": 0.3076923076923077,
+              "f1-score": 0.2962962962962963,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.86328125,
+              "recall": 0.9692982456140351,
+              "f1-score": 0.9132231404958677,
+              "support": 228.0
+            }
+          }
+        },
+        {
+          "aspect": "핏",
+          "support": 330,
+          "accuracy": 0.8606060606060606,
+          "macro_f1": 0.6917189326479845,
+          "classes": {
+            "positive": {
+              "precision": 0.9688888888888889,
+              "recall": 0.8825910931174089,
+              "f1-score": 0.923728813559322,
+              "support": 247.0
+            },
+            "neutral": {
+              "precision": 0.3,
+              "recall": 0.5454545454545454,
+              "f1-score": 0.3870967741935484,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.7058823529411765,
+              "recall": 0.8333333333333334,
+              "f1-score": 0.7643312101910829,
+              "support": 72.0
+            }
+          }
+        },
+        {
+          "aspect": "활용성",
+          "support": 217,
+          "accuracy": 0.847926267281106,
+          "macro_f1": 0.6308708231188852,
+          "classes": {
+            "positive": {
+              "precision": 0.9479768786127167,
+              "recall": 0.9213483146067416,
+              "f1-score": 0.9344729344729344,
+              "support": 178.0
+            },
+            "neutral": {
+              "precision": 0.2962962962962963,
+              "recall": 0.6153846153846154,
+              "f1-score": 0.4,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.7058823529411765,
+              "recall": 0.46153846153846156,
+              "f1-score": 0.5581395348837209,
+              "support": 26.0
+            }
+          }
+        }
+      ]
+    },
+    "A-IB": {
+      "config": {
+        "input": "B",
+        "weight": "balanced",
+        "ngram": [
+          2,
+          5
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": {
+        "positive": 0.49372159536122867,
+        "neutral": 6.302450612653163,
+        "negative": 1.2256425219442215
+      },
+      "metrics": {
+        "accuracy": 0.7513651255915544,
+        "macro_f1": 0.603520277933884,
+        "weighted_f1": 0.7744989445579269,
+        "classes": {
+          "positive": {
+            "precision": 0.9193598995920929,
+            "recall": 0.7903965470731049,
+            "f1-score": 0.8500145053669858,
+            "support": 3707.0
+          },
+          "neutral": {
+            "precision": 0.1940928270042194,
+            "recall": 0.45695364238410596,
+            "f1-score": 0.2724580454096742,
+            "support": 302.0
+          },
+          "negative": {
+            "precision": 0.6641604010025063,
+            "recall": 0.7138047138047138,
+            "f1-score": 0.6880882830249919,
+            "support": 1485.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            2930,
+            345,
+            432
+          ],
+          [
+            60,
+            138,
+            104
+          ],
+          [
+            197,
+            228,
+            1060
+          ]
+        ],
+        "neutral_predicted": 711,
+        "neutral_gold": 302,
+        "negative_to_neutral": 228
+      },
+      "iterations": [
+        124
+      ],
+      "feature_count": 50000,
+      "aspects": [
+        {
+          "aspect": "가격",
+          "support": 442,
+          "accuracy": 0.8936651583710408,
+          "macro_f1": 0.492632422576983,
+          "classes": {
+            "positive": {
+              "precision": 0.9625935162094763,
+              "recall": 0.9278846153846154,
+              "f1-score": 0.944920440636475,
+              "support": 416.0
+            },
+            "neutral": {
+              "precision": 0.06896551724137931,
+              "recall": 0.5,
+              "f1-score": 0.12121212121212122,
+              "support": 4.0
+            },
+            "negative": {
+              "precision": 0.5833333333333334,
+              "recall": 0.3181818181818182,
+              "f1-score": 0.4117647058823529,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "기능",
+          "support": 523,
+          "accuracy": 0.8107074569789675,
+          "macro_f1": 0.5394054163498953,
+          "classes": {
+            "positive": {
+              "precision": 0.921760391198044,
+              "recall": 0.8706697459584296,
+              "f1-score": 0.8954869358669834,
+              "support": 433.0
+            },
+            "neutral": {
+              "precision": 0.16,
+              "recall": 0.25,
+              "f1-score": 0.1951219512195122,
+              "support": 16.0
+            },
+            "negative": {
+              "precision": 0.48314606741573035,
+              "recall": 0.581081081081081,
+              "f1-score": 0.5276073619631901,
+              "support": 74.0
+            }
+          }
+        },
+        {
+          "aspect": "길이",
+          "support": 269,
+          "accuracy": 0.6356877323420075,
+          "macro_f1": 0.5922162176274018,
+          "classes": {
+            "positive": {
+              "precision": 0.7464788732394366,
+              "recall": 0.5463917525773195,
+              "f1-score": 0.6309523809523809,
+              "support": 97.0
+            },
+            "neutral": {
+              "precision": 0.32857142857142857,
+              "recall": 0.5227272727272727,
+              "f1-score": 0.40350877192982454,
+              "support": 44.0
+            },
+            "negative": {
+              "precision": 0.7421875,
+              "recall": 0.7421875,
+              "f1-score": 0.7421875,
+              "support": 128.0
+            }
+          }
+        },
+        {
+          "aspect": "냄새",
+          "support": 28,
+          "accuracy": 0.8214285714285714,
+          "macro_f1": 0.5265700483091788,
+          "classes": {
+            "positive": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1-score": 0.6666666666666666,
+              "support": 4.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "negative": {
+              "precision": 0.875,
+              "recall": 0.9545454545454546,
+              "f1-score": 0.9130434782608695,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "두께",
+          "support": 199,
+          "accuracy": 0.5326633165829145,
+          "macro_f1": 0.502790054761381,
+          "classes": {
+            "positive": {
+              "precision": 0.828125,
+              "recall": 0.5408163265306123,
+              "f1-score": 0.654320987654321,
+              "support": 98.0
+            },
+            "neutral": {
+              "precision": 0.22058823529411764,
+              "recall": 0.6,
+              "f1-score": 0.3225806451612903,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.5671641791044776,
+              "recall": 0.5,
+              "f1-score": 0.5314685314685315,
+              "support": 76.0
+            }
+          }
+        },
+        {
+          "aspect": "디자인",
+          "support": 505,
+          "accuracy": 0.7564356435643564,
+          "macro_f1": 0.5392354921766688,
+          "classes": {
+            "positive": {
+              "precision": 0.9320113314447592,
+              "recall": 0.7985436893203883,
+              "f1-score": 0.8601307189542484,
+              "support": 412.0
+            },
+            "neutral": {
+              "precision": 0.15254237288135594,
+              "recall": 0.5,
+              "f1-score": 0.23376623376623376,
+              "support": 18.0
+            },
+            "negative": {
+              "precision": 0.4731182795698925,
+              "recall": 0.5866666666666667,
+              "f1-score": 0.5238095238095238,
+              "support": 75.0
+            }
+          }
+        },
+        {
+          "aspect": "마감",
+          "support": 83,
+          "accuracy": 0.8795180722891566,
+          "macro_f1": 0.7243589743589745,
+          "classes": {
+            "positive": {
+              "precision": 0.8571428571428571,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.75,
+              "support": 18.0
+            },
+            "neutral": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.5,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.8823529411764706,
+              "recall": 0.967741935483871,
+              "f1-score": 0.9230769230769231,
+              "support": 62.0
+            }
+          }
+        },
+        {
+          "aspect": "무게",
+          "support": 165,
+          "accuracy": 0.8242424242424242,
+          "macro_f1": 0.5633894438278456,
+          "classes": {
+            "positive": {
+              "precision": 0.937984496124031,
+              "recall": 0.8897058823529411,
+              "f1-score": 0.9132075471698113,
+              "support": 136.0
+            },
+            "neutral": {
+              "precision": 0.14285714285714285,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.23529411764705882,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.5909090909090909,
+              "recall": 0.5,
+              "f1-score": 0.5416666666666666,
+              "support": 26.0
+            }
+          }
+        },
+        {
+          "aspect": "사이즈",
+          "support": 765,
+          "accuracy": 0.5712418300653594,
+          "macro_f1": 0.5200362904203963,
+          "classes": {
+            "positive": {
+              "precision": 0.8369565217391305,
+              "recall": 0.4873417721518987,
+              "f1-score": 0.616,
+              "support": 316.0
+            },
+            "neutral": {
+              "precision": 0.2028301886792453,
+              "recall": 0.4777777777777778,
+              "f1-score": 0.2847682119205298,
+              "support": 90.0
+            },
+            "negative": {
+              "precision": 0.6504065040650406,
+              "recall": 0.6685236768802229,
+              "f1-score": 0.6593406593406593,
+              "support": 359.0
+            }
+          }
+        },
+        {
+          "aspect": "색상",
+          "support": 359,
+          "accuracy": 0.7437325905292479,
+          "macro_f1": 0.5050422151080594,
+          "classes": {
+            "positive": {
+              "precision": 0.9209486166007905,
+              "recall": 0.8062283737024222,
+              "f1-score": 0.8597785977859779,
+              "support": 289.0
+            },
+            "neutral": {
+              "precision": 0.0784313725490196,
+              "recall": 0.36363636363636365,
+              "f1-score": 0.12903225806451613,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.5454545454545454,
+              "recall": 0.5084745762711864,
+              "f1-score": 0.5263157894736842,
+              "support": 59.0
+            }
+          }
+        },
+        {
+          "aspect": "소재",
+          "support": 447,
+          "accuracy": 0.7225950782997763,
+          "macro_f1": 0.6034281697752419,
+          "classes": {
+            "positive": {
+              "precision": 0.9049773755656109,
+              "recall": 0.7194244604316546,
+              "f1-score": 0.8016032064128257,
+              "support": 278.0
+            },
+            "neutral": {
+              "precision": 0.19402985074626866,
+              "recall": 0.52,
+              "f1-score": 0.2826086956521739,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.6918238993710691,
+              "recall": 0.7638888888888888,
+              "f1-score": 0.7260726072607261,
+              "support": 144.0
+            }
+          }
+        },
+        {
+          "aspect": "신축성",
+          "support": 196,
+          "accuracy": 0.7448979591836735,
+          "macro_f1": 0.5102138005363811,
+          "classes": {
+            "positive": {
+              "precision": 0.8823529411764706,
+              "recall": 0.8,
+              "f1-score": 0.8391608391608392,
+              "support": 150.0
+            },
+            "neutral": {
+              "precision": 0.2,
+              "recall": 0.125,
+              "f1-score": 0.15384615384615385,
+              "support": 8.0
+            },
+            "negative": {
+              "precision": 0.45454545454545453,
+              "recall": 0.6578947368421053,
+              "f1-score": 0.5376344086021505,
+              "support": 38.0
+            }
+          }
+        },
+        {
+          "aspect": "제품구성",
+          "support": 48,
+          "accuracy": 0.8541666666666666,
+          "macro_f1": 0.4945753834642723,
+          "classes": {
+            "positive": {
+              "precision": 0.9743589743589743,
+              "recall": 0.9047619047619048,
+              "f1-score": 0.9382716049382716,
+              "support": 42.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "negative": {
+              "precision": 0.6,
+              "recall": 0.5,
+              "f1-score": 0.5454545454545454,
+              "support": 6.0
+            }
+          }
+        },
+        {
+          "aspect": "착용감",
+          "support": 430,
+          "accuracy": 0.8627906976744186,
+          "macro_f1": 0.6140282983284889,
+          "classes": {
+            "positive": {
+              "precision": 0.9544159544159544,
+              "recall": 0.8909574468085106,
+              "f1-score": 0.921595598349381,
+              "support": 376.0
+            },
+            "neutral": {
+              "precision": 0.26666666666666666,
+              "recall": 0.4444444444444444,
+              "f1-score": 0.3333333333333333,
+              "support": 9.0
+            },
+            "negative": {
+              "precision": 0.5,
+              "recall": 0.7111111111111111,
+              "f1-score": 0.5871559633027523,
+              "support": 45.0
+            }
+          }
+        },
+        {
+          "aspect": "촉감",
+          "support": 139,
+          "accuracy": 0.8201438848920863,
+          "macro_f1": 0.5936460637801556,
+          "classes": {
+            "positive": {
+              "precision": 0.9238095238095239,
+              "recall": 0.8899082568807339,
+              "f1-score": 0.9065420560747663,
+              "support": 109.0
+            },
+            "neutral": {
+              "precision": 0.18181818181818182,
+              "recall": 0.2857142857142857,
+              "f1-score": 0.2222222222222222,
+              "support": 7.0
+            },
+            "negative": {
+              "precision": 0.6521739130434783,
+              "recall": 0.6521739130434783,
+              "f1-score": 0.6521739130434783,
+              "support": 23.0
+            }
+          }
+        },
+        {
+          "aspect": "품질",
+          "support": 349,
+          "accuracy": 0.8194842406876791,
+          "macro_f1": 0.6126415671870218,
+          "classes": {
+            "positive": {
+              "precision": 0.8607594936708861,
+              "recall": 0.6296296296296297,
+              "f1-score": 0.7272727272727273,
+              "support": 108.0
+            },
+            "neutral": {
+              "precision": 0.21428571428571427,
+              "recall": 0.23076923076923078,
+              "f1-score": 0.2222222222222222,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.83984375,
+              "recall": 0.9429824561403509,
+              "f1-score": 0.8884297520661157,
+              "support": 228.0
+            }
+          }
+        },
+        {
+          "aspect": "핏",
+          "support": 330,
+          "accuracy": 0.7727272727272727,
+          "macro_f1": 0.5637941365764886,
+          "classes": {
+            "positive": {
+              "precision": 0.9209302325581395,
+              "recall": 0.8016194331983806,
+              "f1-score": 0.8571428571428571,
+              "support": 247.0
+            },
+            "neutral": {
+              "precision": 0.1,
+              "recall": 0.2727272727272727,
+              "f1-score": 0.14634146341463414,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.6352941176470588,
+              "recall": 0.75,
+              "f1-score": 0.6878980891719745,
+              "support": 72.0
+            }
+          }
+        },
+        {
+          "aspect": "활용성",
+          "support": 217,
+          "accuracy": 0.8202764976958525,
+          "macro_f1": 0.6388444318918806,
+          "classes": {
+            "positive": {
+              "precision": 0.9565217391304348,
+              "recall": 0.8651685393258427,
+              "f1-score": 0.9085545722713865,
+              "support": 178.0
+            },
+            "neutral": {
+              "precision": 0.2647058823529412,
+              "recall": 0.6923076923076923,
+              "f1-score": 0.3829787234042553,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.6818181818181818,
+              "recall": 0.5769230769230769,
+              "f1-score": 0.625,
+              "support": 26.0
+            }
+          }
+        }
+      ]
+    },
+    "A-IC": {
+      "config": {
+        "input": "C",
+        "weight": "balanced",
+        "ngram": [
+          2,
+          5
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": {
+        "positive": 0.49372159536122867,
+        "neutral": 6.302450612653163,
+        "negative": 1.2256425219442215
+      },
+      "metrics": {
+        "accuracy": 0.8119767018565708,
+        "macro_f1": 0.6639439514271662,
+        "weighted_f1": 0.8291938886445149,
+        "classes": {
+          "positive": {
+            "precision": 0.9512048192771084,
+            "recall": 0.8519018073914216,
+            "f1-score": 0.8988188416109293,
+            "support": 3707.0
+          },
+          "neutral": {
+            "precision": 0.2508038585209003,
+            "recall": 0.5165562913907285,
+            "f1-score": 0.33766233766233766,
+            "support": 302.0
+          },
+          "negative": {
+            "precision": 0.7390463917525774,
+            "recall": 0.7723905723905724,
+            "f1-score": 0.7553506750082318,
+            "support": 1485.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3158,
+            244,
+            305
+          ],
+          [
+            46,
+            156,
+            100
+          ],
+          [
+            116,
+            222,
+            1147
+          ]
+        ],
+        "neutral_predicted": 622,
+        "neutral_gold": 302,
+        "negative_to_neutral": 222
+      },
+      "iterations": [
+        103
+      ],
+      "feature_count": 50000,
+      "aspects": [
+        {
+          "aspect": "가격",
+          "support": 442,
+          "accuracy": 0.9140271493212669,
+          "macro_f1": 0.5453296703296703,
+          "classes": {
+            "positive": {
+              "precision": 0.9775,
+              "recall": 0.9399038461538461,
+              "f1-score": 0.9583333333333334,
+              "support": 416.0
+            },
+            "neutral": {
+              "precision": 0.09090909090909091,
+              "recall": 0.5,
+              "f1-score": 0.15384615384615385,
+              "support": 4.0
+            },
+            "negative": {
+              "precision": 0.55,
+              "recall": 0.5,
+              "f1-score": 0.5238095238095238,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "기능",
+          "support": 523,
+          "accuracy": 0.8604206500956023,
+          "macro_f1": 0.5961758228078974,
+          "classes": {
+            "positive": {
+              "precision": 0.9449760765550239,
+              "recall": 0.9122401847575058,
+              "f1-score": 0.9283196239717979,
+              "support": 433.0
+            },
+            "neutral": {
+              "precision": 0.18181818181818182,
+              "recall": 0.25,
+              "f1-score": 0.21052631578947367,
+              "support": 16.0
+            },
+            "negative": {
+              "precision": 0.6144578313253012,
+              "recall": 0.6891891891891891,
+              "f1-score": 0.6496815286624203,
+              "support": 74.0
+            }
+          }
+        },
+        {
+          "aspect": "길이",
+          "support": 269,
+          "accuracy": 0.7211895910780669,
+          "macro_f1": 0.6777205559566776,
+          "classes": {
+            "positive": {
+              "precision": 0.8414634146341463,
+              "recall": 0.711340206185567,
+              "f1-score": 0.770949720670391,
+              "support": 97.0
+            },
+            "neutral": {
+              "precision": 0.4032258064516129,
+              "recall": 0.5681818181818182,
+              "f1-score": 0.4716981132075472,
+              "support": 44.0
+            },
+            "negative": {
+              "precision": 0.8,
+              "recall": 0.78125,
+              "f1-score": 0.7905138339920948,
+              "support": 128.0
+            }
+          }
+        },
+        {
+          "aspect": "냄새",
+          "support": 28,
+          "accuracy": 0.8928571428571429,
+          "macro_f1": 0.5977710233029382,
+          "classes": {
+            "positive": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1-score": 0.8571428571428571,
+              "support": 4.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "negative": {
+              "precision": 0.88,
+              "recall": 1.0,
+              "f1-score": 0.9361702127659575,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "두께",
+          "support": 199,
+          "accuracy": 0.6231155778894473,
+          "macro_f1": 0.5786888783393035,
+          "classes": {
+            "positive": {
+              "precision": 0.8888888888888888,
+              "recall": 0.6530612244897959,
+              "f1-score": 0.7529411764705882,
+              "support": 98.0
+            },
+            "neutral": {
+              "precision": 0.24193548387096775,
+              "recall": 0.6,
+              "f1-score": 0.3448275862068966,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.6923076923076923,
+              "recall": 0.5921052631578947,
+              "f1-score": 0.6382978723404256,
+              "support": 76.0
+            }
+          }
+        },
+        {
+          "aspect": "디자인",
+          "support": 505,
+          "accuracy": 0.8316831683168316,
+          "macro_f1": 0.6129007121243145,
+          "classes": {
+            "positive": {
+              "precision": 0.9650537634408602,
+              "recall": 0.8713592233009708,
+              "f1-score": 0.9158163265306123,
+              "support": 412.0
+            },
+            "neutral": {
+              "precision": 0.19148936170212766,
+              "recall": 0.5,
+              "f1-score": 0.27692307692307694,
+              "support": 18.0
+            },
+            "negative": {
+              "precision": 0.6046511627906976,
+              "recall": 0.6933333333333334,
+              "f1-score": 0.6459627329192547,
+              "support": 75.0
+            }
+          }
+        },
+        {
+          "aspect": "마감",
+          "support": 83,
+          "accuracy": 0.927710843373494,
+          "macro_f1": 0.7784926470588235,
+          "classes": {
+            "positive": {
+              "precision": 0.9375,
+              "recall": 0.8333333333333334,
+              "f1-score": 0.8823529411764706,
+              "support": 18.0
+            },
+            "neutral": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.5,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.9242424242424242,
+              "recall": 0.9838709677419355,
+              "f1-score": 0.953125,
+              "support": 62.0
+            }
+          }
+        },
+        {
+          "aspect": "무게",
+          "support": 165,
+          "accuracy": 0.9212121212121213,
+          "macro_f1": 0.7188621302731534,
+          "classes": {
+            "positive": {
+              "precision": 0.9849624060150376,
+              "recall": 0.9632352941176471,
+              "f1-score": 0.9739776951672863,
+              "support": 136.0
+            },
+            "neutral": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1-score": 0.4,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.9,
+              "recall": 0.6923076923076923,
+              "f1-score": 0.782608695652174,
+              "support": 26.0
+            }
+          }
+        },
+        {
+          "aspect": "사이즈",
+          "support": 765,
+          "accuracy": 0.6496732026143791,
+          "macro_f1": 0.5977956936123728,
+          "classes": {
+            "positive": {
+              "precision": 0.8778280542986425,
+              "recall": 0.6139240506329114,
+              "f1-score": 0.7225325884543762,
+              "support": 316.0
+            },
+            "neutral": {
+              "precision": 0.2670157068062827,
+              "recall": 0.5666666666666667,
+              "f1-score": 0.36298932384341637,
+              "support": 90.0
+            },
+            "negative": {
+              "precision": 0.7138810198300283,
+              "recall": 0.7019498607242339,
+              "f1-score": 0.7078651685393258,
+              "support": 359.0
+            }
+          }
+        },
+        {
+          "aspect": "색상",
+          "support": 359,
+          "accuracy": 0.8217270194986073,
+          "macro_f1": 0.5895056243992415,
+          "classes": {
+            "positive": {
+              "precision": 0.9727626459143969,
+              "recall": 0.8650519031141869,
+              "f1-score": 0.9157509157509157,
+              "support": 289.0
+            },
+            "neutral": {
+              "precision": 0.1388888888888889,
+              "recall": 0.45454545454545453,
+              "f1-score": 0.2127659574468085,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.6060606060606061,
+              "recall": 0.6779661016949152,
+              "f1-score": 0.64,
+              "support": 59.0
+            }
+          }
+        },
+        {
+          "aspect": "소재",
+          "support": 447,
+          "accuracy": 0.7941834451901566,
+          "macro_f1": 0.6524423607641868,
+          "classes": {
+            "positive": {
+              "precision": 0.9330543933054394,
+              "recall": 0.802158273381295,
+              "f1-score": 0.8626692456479691,
+              "support": 278.0
+            },
+            "neutral": {
+              "precision": 0.22,
+              "recall": 0.44,
+              "f1-score": 0.29333333333333333,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.7658227848101266,
+              "recall": 0.8402777777777778,
+              "f1-score": 0.8013245033112583,
+              "support": 144.0
+            }
+          }
+        },
+        {
+          "aspect": "신축성",
+          "support": 196,
+          "accuracy": 0.8163265306122449,
+          "macro_f1": 0.6105488783619778,
+          "classes": {
+            "positive": {
+              "precision": 0.927007299270073,
+              "recall": 0.8466666666666667,
+              "f1-score": 0.8850174216027874,
+              "support": 150.0
+            },
+            "neutral": {
+              "precision": 0.25,
+              "recall": 0.25,
+              "f1-score": 0.25,
+              "support": 8.0
+            },
+            "negative": {
+              "precision": 0.6078431372549019,
+              "recall": 0.8157894736842105,
+              "f1-score": 0.6966292134831461,
+              "support": 38.0
+            }
+          }
+        },
+        {
+          "aspect": "제품구성",
+          "support": 48,
+          "accuracy": 0.875,
+          "macro_f1": 0.5388888888888889,
+          "classes": {
+            "positive": {
+              "precision": 1.0,
+              "recall": 0.9047619047619048,
+              "f1-score": 0.95,
+              "support": 42.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "negative": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.6666666666666666,
+              "support": 6.0
+            }
+          }
+        },
+        {
+          "aspect": "착용감",
+          "support": 430,
+          "accuracy": 0.8860465116279069,
+          "macro_f1": 0.6319306184012067,
+          "classes": {
+            "positive": {
+              "precision": 0.9690140845070423,
+              "recall": 0.9148936170212766,
+              "f1-score": 0.9411764705882353,
+              "support": 376.0
+            },
+            "neutral": {
+              "precision": 0.25,
+              "recall": 0.4444444444444444,
+              "f1-score": 0.32,
+              "support": 9.0
+            },
+            "negative": {
+              "precision": 0.559322033898305,
+              "recall": 0.7333333333333333,
+              "f1-score": 0.6346153846153846,
+              "support": 45.0
+            }
+          }
+        },
+        {
+          "aspect": "촉감",
+          "support": 139,
+          "accuracy": 0.8561151079136691,
+          "macro_f1": 0.6815584604644546,
+          "classes": {
+            "positive": {
+              "precision": 0.9615384615384616,
+              "recall": 0.9174311926605505,
+              "f1-score": 0.9389671361502347,
+              "support": 109.0
+            },
+            "neutral": {
+              "precision": 0.3333333333333333,
+              "recall": 0.7142857142857143,
+              "f1-score": 0.45454545454545453,
+              "support": 7.0
+            },
+            "negative": {
+              "precision": 0.7,
+              "recall": 0.6086956521739131,
+              "f1-score": 0.6511627906976745,
+              "support": 23.0
+            }
+          }
+        },
+        {
+          "aspect": "품질",
+          "support": 349,
+          "accuracy": 0.8653295128939829,
+          "macro_f1": 0.6728330246162865,
+          "classes": {
+            "positive": {
+              "precision": 0.9302325581395349,
+              "recall": 0.7407407407407407,
+              "f1-score": 0.8247422680412371,
+              "support": 108.0
+            },
+            "neutral": {
+              "precision": 0.25,
+              "recall": 0.3076923076923077,
+              "f1-score": 0.27586206896551724,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.8825910931174089,
+              "recall": 0.956140350877193,
+              "f1-score": 0.9178947368421052,
+              "support": 228.0
+            }
+          }
+        },
+        {
+          "aspect": "핏",
+          "support": 330,
+          "accuracy": 0.8696969696969697,
+          "macro_f1": 0.7122910968761328,
+          "classes": {
+            "positive": {
+              "precision": 0.9820627802690582,
+              "recall": 0.8866396761133604,
+              "f1-score": 0.9319148936170213,
+              "support": 247.0
+            },
+            "neutral": {
+              "precision": 0.2857142857142857,
+              "recall": 0.7272727272727273,
+              "f1-score": 0.41025641025641024,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.759493670886076,
+              "recall": 0.8333333333333334,
+              "f1-score": 0.7947019867549668,
+              "support": 72.0
+            }
+          }
+        },
+        {
+          "aspect": "활용성",
+          "support": 217,
+          "accuracy": 0.815668202764977,
+          "macro_f1": 0.6030968895105981,
+          "classes": {
+            "positive": {
+              "precision": 0.9512195121951219,
+              "recall": 0.8764044943820225,
+              "f1-score": 0.9122807017543859,
+              "support": 178.0
+            },
+            "neutral": {
+              "precision": 0.23333333333333334,
+              "recall": 0.5384615384615384,
+              "f1-score": 0.32558139534883723,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.6086956521739131,
+              "recall": 0.5384615384615384,
+              "f1-score": 0.5714285714285714,
+              "support": 26.0
+            }
+          }
+        }
+      ]
+    },
+    "A-W1": {
+      "config": {
+        "input": "A",
+        "weight": "none",
+        "ngram": [
+          2,
+          5
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": null,
+      "metrics": {
+        "accuracy": 0.8851474335638879,
+        "macro_f1": 0.6639805154807378,
+        "weighted_f1": 0.8711812822552734,
+        "classes": {
+          "positive": {
+            "precision": 0.9254079254079254,
+            "recall": 0.9638521715673051,
+            "f1-score": 0.9442389006342494,
+            "support": 3707.0
+          },
+          "neutral": {
+            "precision": 0.5733333333333334,
+            "recall": 0.1423841059602649,
+            "f1-score": 0.22811671087533156,
+            "support": 302.0
+          },
+          "negative": {
+            "precision": 0.800385109114249,
+            "recall": 0.8397306397306398,
+            "f1-score": 0.8195859349326323,
+            "support": 1485.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3573,
+            4,
+            130
+          ],
+          [
+            78,
+            43,
+            181
+          ],
+          [
+            210,
+            28,
+            1247
+          ]
+        ],
+        "neutral_predicted": 75,
+        "neutral_gold": 302,
+        "negative_to_neutral": 28
+      },
+      "iterations": [
+        90
+      ],
+      "feature_count": 50000,
+      "aspects": [
+        {
+          "aspect": "가격",
+          "support": 442,
+          "accuracy": 0.9660633484162896,
+          "macro_f1": 0.688420181968569,
+          "classes": {
+            "positive": {
+              "precision": 0.9696969696969697,
+              "recall": 1.0,
+              "f1-score": 0.9846153846153847,
+              "support": 416.0
+            },
+            "neutral": {
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1-score": 0.5,
+              "support": 4.0
+            },
+            "negative": {
+              "precision": 1.0,
+              "recall": 0.4090909090909091,
+              "f1-score": 0.5806451612903226,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "기능",
+          "support": 523,
+          "accuracy": 0.9120458891013384,
+          "macro_f1": 0.5596170030328533,
+          "classes": {
+            "positive": {
+              "precision": 0.9383259911894273,
+              "recall": 0.9838337182448037,
+              "f1-score": 0.9605411499436303,
+              "support": 433.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 16.0
+            },
+            "negative": {
+              "precision": 0.75,
+              "recall": 0.6891891891891891,
+              "f1-score": 0.7183098591549296,
+              "support": 74.0
+            }
+          }
+        },
+        {
+          "aspect": "길이",
+          "support": 269,
+          "accuracy": 0.7881040892193308,
+          "macro_f1": 0.670069958273225,
+          "classes": {
+            "positive": {
+              "precision": 0.8673469387755102,
+              "recall": 0.8762886597938144,
+              "f1-score": 0.8717948717948718,
+              "support": 97.0
+            },
+            "neutral": {
+              "precision": 0.6428571428571429,
+              "recall": 0.20454545454545456,
+              "f1-score": 0.3103448275862069,
+              "support": 44.0
+            },
+            "negative": {
+              "precision": 0.7515923566878981,
+              "recall": 0.921875,
+              "f1-score": 0.8280701754385965,
+              "support": 128.0
+            }
+          }
+        },
+        {
+          "aspect": "냄새",
+          "support": 28,
+          "accuracy": 0.75,
+          "macro_f1": 0.2857142857142857,
+          "classes": {
+            "positive": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 4.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "negative": {
+              "precision": 0.7777777777777778,
+              "recall": 0.9545454545454546,
+              "f1-score": 0.8571428571428571,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "두께",
+          "support": 199,
+          "accuracy": 0.7487437185929648,
+          "macro_f1": 0.5893065045335341,
+          "classes": {
+            "positive": {
+              "precision": 0.7876106194690266,
+              "recall": 0.9081632653061225,
+              "f1-score": 0.8436018957345972,
+              "support": 98.0
+            },
+            "neutral": {
+              "precision": 0.5,
+              "recall": 0.12,
+              "f1-score": 0.1935483870967742,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.7125,
+              "recall": 0.75,
+              "f1-score": 0.7307692307692307,
+              "support": 76.0
+            }
+          }
+        },
+        {
+          "aspect": "디자인",
+          "support": 505,
+          "accuracy": 0.9168316831683169,
+          "macro_f1": 0.5761976454843903,
+          "classes": {
+            "positive": {
+              "precision": 0.9484777517564403,
+              "recall": 0.9830097087378641,
+              "f1-score": 0.965435041716329,
+              "support": 412.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 18.0
+            },
+            "negative": {
+              "precision": 0.7532467532467533,
+              "recall": 0.7733333333333333,
+              "f1-score": 0.7631578947368421,
+              "support": 75.0
+            }
+          }
+        },
+        {
+          "aspect": "마감",
+          "support": 83,
+          "accuracy": 0.927710843373494,
+          "macro_f1": 0.6165062700495771,
+          "classes": {
+            "positive": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8888888888888888,
+              "f1-score": 0.8888888888888888,
+              "support": 18.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.9384615384615385,
+              "recall": 0.9838709677419355,
+              "f1-score": 0.9606299212598425,
+              "support": 62.0
+            }
+          }
+        },
+        {
+          "aspect": "무게",
+          "support": 165,
+          "accuracy": 0.9515151515151515,
+          "macro_f1": 0.760303244695231,
+          "classes": {
+            "positive": {
+              "precision": 0.9782608695652174,
+              "recall": 0.9926470588235294,
+              "f1-score": 0.9854014598540146,
+              "support": 136.0
+            },
+            "neutral": {
+              "precision": 0.3333333333333333,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.4444444444444444,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.9523809523809523,
+              "recall": 0.7692307692307693,
+              "f1-score": 0.851063829787234,
+              "support": 26.0
+            }
+          }
+        },
+        {
+          "aspect": "사이즈",
+          "support": 765,
+          "accuracy": 0.8104575163398693,
+          "macro_f1": 0.6768657104143782,
+          "classes": {
+            "positive": {
+              "precision": 0.8529411764705882,
+              "recall": 0.9177215189873418,
+              "f1-score": 0.8841463414634146,
+              "support": 316.0
+            },
+            "neutral": {
+              "precision": 0.7037037037037037,
+              "recall": 0.2111111111111111,
+              "f1-score": 0.3247863247863248,
+              "support": 90.0
+            },
+            "negative": {
+              "precision": 0.7814070351758794,
+              "recall": 0.8662952646239555,
+              "f1-score": 0.821664464993395,
+              "support": 359.0
+            }
+          }
+        },
+        {
+          "aspect": "색상",
+          "support": 359,
+          "accuracy": 0.9192200557103064,
+          "macro_f1": 0.6278382080412537,
+          "classes": {
+            "positive": {
+              "precision": 0.9437086092715232,
+              "recall": 0.986159169550173,
+              "f1-score": 0.9644670050761421,
+              "support": 289.0
+            },
+            "neutral": {
+              "precision": 0.25,
+              "recall": 0.09090909090909091,
+              "f1-score": 0.13333333333333333,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.8301886792452831,
+              "recall": 0.7457627118644068,
+              "f1-score": 0.7857142857142857,
+              "support": 59.0
+            }
+          }
+        },
+        {
+          "aspect": "소재",
+          "support": 447,
+          "accuracy": 0.8366890380313199,
+          "macro_f1": 0.5857201034425052,
+          "classes": {
+            "positive": {
+              "precision": 0.8745762711864407,
+              "recall": 0.9280575539568345,
+              "f1-score": 0.900523560209424,
+              "support": 278.0
+            },
+            "neutral": {
+              "precision": 0.25,
+              "recall": 0.04,
+              "f1-score": 0.06896551724137931,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.777027027027027,
+              "recall": 0.7986111111111112,
+              "f1-score": 0.7876712328767124,
+              "support": 144.0
+            }
+          }
+        },
+        {
+          "aspect": "신축성",
+          "support": 196,
+          "accuracy": 0.9132653061224489,
+          "macro_f1": 0.588133764832794,
+          "classes": {
+            "positive": {
+              "precision": 0.9371069182389937,
+              "recall": 0.9933333333333333,
+              "f1-score": 0.9644012944983819,
+              "support": 150.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 8.0
+            },
+            "negative": {
+              "precision": 0.8108108108108109,
+              "recall": 0.7894736842105263,
+              "f1-score": 0.8,
+              "support": 38.0
+            }
+          }
+        },
+        {
+          "aspect": "제품구성",
+          "support": 48,
+          "accuracy": 0.9375,
+          "macro_f1": 0.5440613026819924,
+          "classes": {
+            "positive": {
+              "precision": 0.9333333333333333,
+              "recall": 1.0,
+              "f1-score": 0.9655172413793104,
+              "support": 42.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "negative": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1-score": 0.6666666666666666,
+              "support": 6.0
+            }
+          }
+        },
+        {
+          "aspect": "착용감",
+          "support": 430,
+          "accuracy": 0.9348837209302325,
+          "macro_f1": 0.6376449397725993,
+          "classes": {
+            "positive": {
+              "precision": 0.9631578947368421,
+              "recall": 0.973404255319149,
+              "f1-score": 0.9682539682539683,
+              "support": 376.0
+            },
+            "neutral": {
+              "precision": 1.0,
+              "recall": 0.1111111111111111,
+              "f1-score": 0.2,
+              "support": 9.0
+            },
+            "negative": {
+              "precision": 0.7142857142857143,
+              "recall": 0.7777777777777778,
+              "f1-score": 0.7446808510638298,
+              "support": 45.0
+            }
+          }
+        },
+        {
+          "aspect": "촉감",
+          "support": 139,
+          "accuracy": 0.935251798561151,
+          "macro_f1": 0.7493699587675021,
+          "classes": {
+            "positive": {
+              "precision": 0.956140350877193,
+              "recall": 1.0,
+              "f1-score": 0.9775784753363229,
+              "support": 109.0
+            },
+            "neutral": {
+              "precision": 1.0,
+              "recall": 0.2857142857142857,
+              "f1-score": 0.4444444444444444,
+              "support": 7.0
+            },
+            "negative": {
+              "precision": 0.8260869565217391,
+              "recall": 0.8260869565217391,
+              "f1-score": 0.8260869565217391,
+              "support": 23.0
+            }
+          }
+        },
+        {
+          "aspect": "품질",
+          "support": 349,
+          "accuracy": 0.8939828080229226,
+          "macro_f1": 0.6453550055107485,
+          "classes": {
+            "positive": {
+              "precision": 0.9354838709677419,
+              "recall": 0.8055555555555556,
+              "f1-score": 0.8656716417910447,
+              "support": 108.0
+            },
+            "neutral": {
+              "precision": 1.0,
+              "recall": 0.07692307692307693,
+              "f1-score": 0.14285714285714285,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.8784313725490196,
+              "recall": 0.9824561403508771,
+              "f1-score": 0.927536231884058,
+              "support": 228.0
+            }
+          }
+        },
+        {
+          "aspect": "핏",
+          "support": 330,
+          "accuracy": 0.906060606060606,
+          "macro_f1": 0.643585993616843,
+          "classes": {
+            "positive": {
+              "precision": 0.93359375,
+              "recall": 0.9676113360323887,
+              "f1-score": 0.9502982107355865,
+              "support": 247.0
+            },
+            "neutral": {
+              "precision": 1.0,
+              "recall": 0.09090909090909091,
+              "f1-score": 0.16666666666666666,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.8082191780821918,
+              "recall": 0.8194444444444444,
+              "f1-score": 0.8137931034482758,
+              "support": 72.0
+            }
+          }
+        },
+        {
+          "aspect": "활용성",
+          "support": 217,
+          "accuracy": 0.8709677419354839,
+          "macro_f1": 0.5480176187703522,
+          "classes": {
+            "positive": {
+              "precision": 0.8844221105527639,
+              "recall": 0.9887640449438202,
+              "f1-score": 0.9336870026525199,
+              "support": 178.0
+            },
+            "neutral": {
+              "precision": 0.3333333333333333,
+              "recall": 0.07692307692307693,
+              "f1-score": 0.125,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.8,
+              "recall": 0.46153846153846156,
+              "f1-score": 0.5853658536585366,
+              "support": 26.0
+            }
+          }
+        }
+      ]
+    },
+    "A-W2": {
+      "config": {
+        "input": "A",
+        "weight": "mild",
+        "ngram": [
+          2,
+          5
+        ],
+        "normalization": "raw"
+      },
+      "actual_class_weights": {
+        "positive": 0.7736256193657332,
+        "neutral": 2.7640411676662553,
+        "negative": 1.2189101443392762
+      },
+      "metrics": {
+        "accuracy": 0.8767746632690208,
+        "macro_f1": 0.7038863124523854,
+        "weighted_f1": 0.8762243623187581,
+        "classes": {
+          "positive": {
+            "precision": 0.9498227433869648,
+            "recall": 0.9395737793363906,
+            "f1-score": 0.9446704637917006,
+            "support": 3707.0
+          },
+          "neutral": {
+            "precision": 0.37184115523465705,
+            "recall": 0.34105960264900664,
+            "f1-score": 0.35578583765112265,
+            "support": 302.0
+          },
+          "negative": {
+            "precision": 0.7941935483870968,
+            "recall": 0.828956228956229,
+            "f1-score": 0.8112026359143328,
+            "support": 1485.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3483,
+            50,
+            174
+          ],
+          [
+            54,
+            103,
+            145
+          ],
+          [
+            130,
+            124,
+            1231
+          ]
+        ],
+        "neutral_predicted": 277,
+        "neutral_gold": 302,
+        "negative_to_neutral": 124
+      },
+      "iterations": [
+        91
+      ],
+      "feature_count": 50000,
+      "aspects": [
+        {
+          "aspect": "가격",
+          "support": 442,
+          "accuracy": 0.9683257918552036,
+          "macro_f1": 0.6710411718131434,
+          "classes": {
+            "positive": {
+              "precision": 0.9765258215962441,
+              "recall": 1.0,
+              "f1-score": 0.9881235154394299,
+              "support": 416.0
+            },
+            "neutral": {
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "f1-score": 0.4,
+              "support": 4.0
+            },
+            "negative": {
+              "precision": 1.0,
+              "recall": 0.45454545454545453,
+              "f1-score": 0.625,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "기능",
+          "support": 523,
+          "accuracy": 0.9063097514340345,
+          "macro_f1": 0.5584105960264901,
+          "classes": {
+            "positive": {
+              "precision": 0.9502262443438914,
+              "recall": 0.9699769053117783,
+              "f1-score": 0.96,
+              "support": 433.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 16.0
+            },
+            "negative": {
+              "precision": 0.7012987012987013,
+              "recall": 0.7297297297297297,
+              "f1-score": 0.7152317880794702,
+              "support": 74.0
+            }
+          }
+        },
+        {
+          "aspect": "길이",
+          "support": 269,
+          "accuracy": 0.7881040892193308,
+          "macro_f1": 0.7199003123977715,
+          "classes": {
+            "positive": {
+              "precision": 0.9318181818181818,
+              "recall": 0.845360824742268,
+              "f1-score": 0.8864864864864865,
+              "support": 97.0
+            },
+            "neutral": {
+              "precision": 0.5142857142857142,
+              "recall": 0.4090909090909091,
+              "f1-score": 0.45569620253164556,
+              "support": 44.0
+            },
+            "negative": {
+              "precision": 0.7671232876712328,
+              "recall": 0.875,
+              "f1-score": 0.8175182481751825,
+              "support": 128.0
+            }
+          }
+        },
+        {
+          "aspect": "냄새",
+          "support": 28,
+          "accuracy": 0.75,
+          "macro_f1": 0.2857142857142857,
+          "classes": {
+            "positive": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 4.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "negative": {
+              "precision": 0.7777777777777778,
+              "recall": 0.9545454545454546,
+              "f1-score": 0.8571428571428571,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "두께",
+          "support": 199,
+          "accuracy": 0.7286432160804021,
+          "macro_f1": 0.6248100086121297,
+          "classes": {
+            "positive": {
+              "precision": 0.9,
+              "recall": 0.826530612244898,
+              "f1-score": 0.8617021276595744,
+              "support": 98.0
+            },
+            "neutral": {
+              "precision": 0.25,
+              "recall": 0.32,
+              "f1-score": 0.2807017543859649,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.7272727272727273,
+              "recall": 0.7368421052631579,
+              "f1-score": 0.7320261437908496,
+              "support": 76.0
+            }
+          }
+        },
+        {
+          "aspect": "디자인",
+          "support": 505,
+          "accuracy": 0.9128712871287129,
+          "macro_f1": 0.6799755799755799,
+          "classes": {
+            "positive": {
+              "precision": 0.9680589680589681,
+              "recall": 0.9563106796116505,
+              "f1-score": 0.9621489621489622,
+              "support": 412.0
+            },
+            "neutral": {
+              "precision": 0.2777777777777778,
+              "recall": 0.2777777777777778,
+              "f1-score": 0.2777777777777778,
+              "support": 18.0
+            },
+            "negative": {
+              "precision": 0.775,
+              "recall": 0.8266666666666667,
+              "f1-score": 0.8,
+              "support": 75.0
+            }
+          }
+        },
+        {
+          "aspect": "마감",
+          "support": 83,
+          "accuracy": 0.927710843373494,
+          "macro_f1": 0.6145310837513299,
+          "classes": {
+            "positive": {
+              "precision": 0.9375,
+              "recall": 0.8333333333333334,
+              "f1-score": 0.8823529411764706,
+              "support": 18.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.9253731343283582,
+              "recall": 1.0,
+              "f1-score": 0.9612403100775194,
+              "support": 62.0
+            }
+          }
+        },
+        {
+          "aspect": "무게",
+          "support": 165,
+          "accuracy": 0.9454545454545454,
+          "macro_f1": 0.7371628054585847,
+          "classes": {
+            "positive": {
+              "precision": 0.9782608695652174,
+              "recall": 0.9926470588235294,
+              "f1-score": 0.9854014598540146,
+              "support": 136.0
+            },
+            "neutral": {
+              "precision": 0.2857142857142857,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.4,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.95,
+              "recall": 0.7307692307692307,
+              "f1-score": 0.8260869565217391,
+              "support": 26.0
+            }
+          }
+        },
+        {
+          "aspect": "사이즈",
+          "support": 765,
+          "accuracy": 0.788235294117647,
+          "macro_f1": 0.7065604646249808,
+          "classes": {
+            "positive": {
+              "precision": 0.9,
+              "recall": 0.8544303797468354,
+              "f1-score": 0.8766233766233766,
+              "support": 316.0
+            },
+            "neutral": {
+              "precision": 0.4270833333333333,
+              "recall": 0.45555555555555555,
+              "f1-score": 0.44086021505376344,
+              "support": 90.0
+            },
+            "negative": {
+              "precision": 0.7913279132791328,
+              "recall": 0.8133704735376045,
+              "f1-score": 0.8021978021978022,
+              "support": 359.0
+            }
+          }
+        },
+        {
+          "aspect": "색상",
+          "support": 359,
+          "accuracy": 0.8913649025069638,
+          "macro_f1": 0.6255827670438343,
+          "classes": {
+            "positive": {
+              "precision": 0.9586206896551724,
+              "recall": 0.9619377162629758,
+              "f1-score": 0.9602763385146805,
+              "support": 289.0
+            },
+            "neutral": {
+              "precision": 0.14285714285714285,
+              "recall": 0.2727272727272727,
+              "f1-score": 0.1875,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.8125,
+              "recall": 0.6610169491525424,
+              "f1-score": 0.7289719626168224,
+              "support": 59.0
+            }
+          }
+        },
+        {
+          "aspect": "소재",
+          "support": 447,
+          "accuracy": 0.8456375838926175,
+          "macro_f1": 0.6616035148956051,
+          "classes": {
+            "positive": {
+              "precision": 0.9142857142857143,
+              "recall": 0.920863309352518,
+              "f1-score": 0.9175627240143369,
+              "support": 278.0
+            },
+            "neutral": {
+              "precision": 0.3157894736842105,
+              "recall": 0.24,
+              "f1-score": 0.2727272727272727,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.7837837837837838,
+              "recall": 0.8055555555555556,
+              "f1-score": 0.7945205479452054,
+              "support": 144.0
+            }
+          }
+        },
+        {
+          "aspect": "신축성",
+          "support": 196,
+          "accuracy": 0.9183673469387755,
+          "macro_f1": 0.67164855480227,
+          "classes": {
+            "positive": {
+              "precision": 0.9602649006622517,
+              "recall": 0.9666666666666667,
+              "f1-score": 0.9634551495016611,
+              "support": 150.0
+            },
+            "neutral": {
+              "precision": 1.0,
+              "recall": 0.125,
+              "f1-score": 0.2222222222222222,
+              "support": 8.0
+            },
+            "negative": {
+              "precision": 0.7727272727272727,
+              "recall": 0.8947368421052632,
+              "f1-score": 0.8292682926829268,
+              "support": 38.0
+            }
+          }
+        },
+        {
+          "aspect": "제품구성",
+          "support": 48,
+          "accuracy": 0.9375,
+          "macro_f1": 0.5478036175710593,
+          "classes": {
+            "positive": {
+              "precision": 0.9545454545454546,
+              "recall": 1.0,
+              "f1-score": 0.9767441860465116,
+              "support": 42.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "negative": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1-score": 0.6666666666666666,
+              "support": 6.0
+            }
+          }
+        },
+        {
+          "aspect": "착용감",
+          "support": 430,
+          "accuracy": 0.9279069767441861,
+          "macro_f1": 0.6222312925170068,
+          "classes": {
+            "positive": {
+              "precision": 0.9679144385026738,
+              "recall": 0.9627659574468085,
+              "f1-score": 0.9653333333333334,
+              "support": 376.0
+            },
+            "neutral": {
+              "precision": 0.3333333333333333,
+              "recall": 0.1111111111111111,
+              "f1-score": 0.16666666666666666,
+              "support": 9.0
+            },
+            "negative": {
+              "precision": 0.6792452830188679,
+              "recall": 0.8,
+              "f1-score": 0.7346938775510204,
+              "support": 45.0
+            }
+          }
+        },
+        {
+          "aspect": "촉감",
+          "support": 139,
+          "accuracy": 0.935251798561151,
+          "macro_f1": 0.8376165783425457,
+          "classes": {
+            "positive": {
+              "precision": 0.9724770642201835,
+              "recall": 0.9724770642201835,
+              "f1-score": 0.9724770642201835,
+              "support": 109.0
+            },
+            "neutral": {
+              "precision": 0.7142857142857143,
+              "recall": 0.7142857142857143,
+              "f1-score": 0.7142857142857143,
+              "support": 7.0
+            },
+            "negative": {
+              "precision": 0.8260869565217391,
+              "recall": 0.8260869565217391,
+              "f1-score": 0.8260869565217391,
+              "support": 23.0
+            }
+          }
+        },
+        {
+          "aspect": "품질",
+          "support": 349,
+          "accuracy": 0.8767908309455588,
+          "macro_f1": 0.6870157971531695,
+          "classes": {
+            "positive": {
+              "precision": 0.9518072289156626,
+              "recall": 0.7314814814814815,
+              "f1-score": 0.8272251308900523,
+              "support": 108.0
+            },
+            "neutral": {
+              "precision": 0.5,
+              "recall": 0.23076923076923078,
+              "f1-score": 0.3157894736842105,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.8615384615384616,
+              "recall": 0.9824561403508771,
+              "f1-score": 0.9180327868852459,
+              "support": 228.0
+            }
+          }
+        },
+        {
+          "aspect": "핏",
+          "support": 330,
+          "accuracy": 0.8818181818181818,
+          "macro_f1": 0.6771184073680562,
+          "classes": {
+            "positive": {
+              "precision": 0.95,
+              "recall": 0.9230769230769231,
+              "f1-score": 0.9363449691991786,
+              "support": 247.0
+            },
+            "neutral": {
+              "precision": 0.375,
+              "recall": 0.2727272727272727,
+              "f1-score": 0.3157894736842105,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.7317073170731707,
+              "recall": 0.8333333333333334,
+              "f1-score": 0.7792207792207793,
+              "support": 72.0
+            }
+          }
+        },
+        {
+          "aspect": "활용성",
+          "support": 217,
+          "accuracy": 0.880184331797235,
+          "macro_f1": 0.6356212093917012,
+          "classes": {
+            "positive": {
+              "precision": 0.925531914893617,
+              "recall": 0.9775280898876404,
+              "f1-score": 0.9508196721311475,
+              "support": 178.0
+            },
+            "neutral": {
+              "precision": 0.38461538461538464,
+              "recall": 0.38461538461538464,
+              "f1-score": 0.38461538461538464,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.75,
+              "recall": 0.46153846153846156,
+              "f1-score": 0.5714285714285714,
+              "support": 26.0
+            }
+          }
+        }
+      ]
+    },
+    "A-N1": {
+      "config": {
+        "input": "A",
+        "weight": "mild",
+        "ngram": [
+          2,
+          5
+        ],
+        "normalization": "minimal"
+      },
+      "actual_class_weights": {
+        "positive": 0.7736256193657332,
+        "neutral": 2.7640411676662553,
+        "negative": 1.2189101443392762
+      },
+      "metrics": {
+        "accuracy": 0.8776847469967237,
+        "macro_f1": 0.7082901069195544,
+        "weighted_f1": 0.8772556774748874,
+        "classes": {
+          "positive": {
+            "precision": 0.950354609929078,
+            "recall": 0.9398435392500675,
+            "f1-score": 0.9450698494506985,
+            "support": 3707.0
+          },
+          "neutral": {
+            "precision": 0.3835125448028674,
+            "recall": 0.3543046357615894,
+            "f1-score": 0.3683304647160069,
+            "support": 302.0
+          },
+          "negative": {
+            "precision": 0.7947062621045836,
+            "recall": 0.828956228956229,
+            "f1-score": 0.8114700065919578,
+            "support": 1485.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3484,
+            47,
+            176
+          ],
+          [
+            53,
+            107,
+            142
+          ],
+          [
+            129,
+            125,
+            1231
+          ]
+        ],
+        "neutral_predicted": 279,
+        "neutral_gold": 302,
+        "negative_to_neutral": 125
+      },
+      "iterations": [
+        115
+      ],
+      "feature_count": 50000,
+      "aspects": [
+        {
+          "aspect": "가격",
+          "support": 442,
+          "accuracy": 0.9683257918552036,
+          "macro_f1": 0.6710411718131434,
+          "classes": {
+            "positive": {
+              "precision": 0.9765258215962441,
+              "recall": 1.0,
+              "f1-score": 0.9881235154394299,
+              "support": 416.0
+            },
+            "neutral": {
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "f1-score": 0.4,
+              "support": 4.0
+            },
+            "negative": {
+              "precision": 1.0,
+              "recall": 0.45454545454545453,
+              "f1-score": 0.625,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "기능",
+          "support": 523,
+          "accuracy": 0.9024856596558317,
+          "macro_f1": 0.5519324318464156,
+          "classes": {
+            "positive": {
+              "precision": 0.9459459459459459,
+              "recall": 0.9699769053117783,
+              "f1-score": 0.9578107183580388,
+              "support": 433.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 16.0
+            },
+            "negative": {
+              "precision": 0.6933333333333334,
+              "recall": 0.7027027027027027,
+              "f1-score": 0.697986577181208,
+              "support": 74.0
+            }
+          }
+        },
+        {
+          "aspect": "길이",
+          "support": 269,
+          "accuracy": 0.7881040892193308,
+          "macro_f1": 0.7199003123977715,
+          "classes": {
+            "positive": {
+              "precision": 0.9318181818181818,
+              "recall": 0.845360824742268,
+              "f1-score": 0.8864864864864865,
+              "support": 97.0
+            },
+            "neutral": {
+              "precision": 0.5142857142857142,
+              "recall": 0.4090909090909091,
+              "f1-score": 0.45569620253164556,
+              "support": 44.0
+            },
+            "negative": {
+              "precision": 0.7671232876712328,
+              "recall": 0.875,
+              "f1-score": 0.8175182481751825,
+              "support": 128.0
+            }
+          }
+        },
+        {
+          "aspect": "냄새",
+          "support": 28,
+          "accuracy": 0.75,
+          "macro_f1": 0.2857142857142857,
+          "classes": {
+            "positive": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 4.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "negative": {
+              "precision": 0.7777777777777778,
+              "recall": 0.9545454545454546,
+              "f1-score": 0.8571428571428571,
+              "support": 22.0
+            }
+          }
+        },
+        {
+          "aspect": "두께",
+          "support": 199,
+          "accuracy": 0.7336683417085427,
+          "macro_f1": 0.6358080632043686,
+          "classes": {
+            "positive": {
+              "precision": 0.8913043478260869,
+              "recall": 0.8367346938775511,
+              "f1-score": 0.8631578947368421,
+              "support": 98.0
+            },
+            "neutral": {
+              "precision": 0.28125,
+              "recall": 0.36,
+              "f1-score": 0.3157894736842105,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.7333333333333333,
+              "recall": 0.7236842105263158,
+              "f1-score": 0.7284768211920529,
+              "support": 76.0
+            }
+          }
+        },
+        {
+          "aspect": "디자인",
+          "support": 505,
+          "accuracy": 0.9148514851485149,
+          "macro_f1": 0.6830429732868758,
+          "classes": {
+            "positive": {
+              "precision": 0.9681372549019608,
+              "recall": 0.9587378640776699,
+              "f1-score": 0.9634146341463414,
+              "support": 412.0
+            },
+            "neutral": {
+              "precision": 0.29411764705882354,
+              "recall": 0.2777777777777778,
+              "f1-score": 0.2857142857142857,
+              "support": 18.0
+            },
+            "negative": {
+              "precision": 0.775,
+              "recall": 0.8266666666666667,
+              "f1-score": 0.8,
+              "support": 75.0
+            }
+          }
+        },
+        {
+          "aspect": "마감",
+          "support": 83,
+          "accuracy": 0.927710843373494,
+          "macro_f1": 0.6145310837513299,
+          "classes": {
+            "positive": {
+              "precision": 0.9375,
+              "recall": 0.8333333333333334,
+              "f1-score": 0.8823529411764706,
+              "support": 18.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.9253731343283582,
+              "recall": 1.0,
+              "f1-score": 0.9612403100775194,
+              "support": 62.0
+            }
+          }
+        },
+        {
+          "aspect": "무게",
+          "support": 165,
+          "accuracy": 0.9515151515151515,
+          "macro_f1": 0.760303244695231,
+          "classes": {
+            "positive": {
+              "precision": 0.9782608695652174,
+              "recall": 0.9926470588235294,
+              "f1-score": 0.9854014598540146,
+              "support": 136.0
+            },
+            "neutral": {
+              "precision": 0.3333333333333333,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.4444444444444444,
+              "support": 3.0
+            },
+            "negative": {
+              "precision": 0.9523809523809523,
+              "recall": 0.7692307692307693,
+              "f1-score": 0.851063829787234,
+              "support": 26.0
+            }
+          }
+        },
+        {
+          "aspect": "사이즈",
+          "support": 765,
+          "accuracy": 0.7869281045751634,
+          "macro_f1": 0.7079611955360233,
+          "classes": {
+            "positive": {
+              "precision": 0.9,
+              "recall": 0.8544303797468354,
+              "f1-score": 0.8766233766233766,
+              "support": 316.0
+            },
+            "neutral": {
+              "precision": 0.4174757281553398,
+              "recall": 0.4777777777777778,
+              "f1-score": 0.44559585492227977,
+              "support": 90.0
+            },
+            "negative": {
+              "precision": 0.7983425414364641,
+              "recall": 0.8050139275766016,
+              "f1-score": 0.8016643550624133,
+              "support": 359.0
+            }
+          }
+        },
+        {
+          "aspect": "색상",
+          "support": 359,
+          "accuracy": 0.8885793871866295,
+          "macro_f1": 0.6242008137169427,
+          "classes": {
+            "positive": {
+              "precision": 0.9616724738675958,
+              "recall": 0.9550173010380623,
+              "f1-score": 0.9583333333333334,
+              "support": 289.0
+            },
+            "neutral": {
+              "precision": 0.15,
+              "recall": 0.2727272727272727,
+              "f1-score": 0.1935483870967742,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.7692307692307693,
+              "recall": 0.6779661016949152,
+              "f1-score": 0.7207207207207207,
+              "support": 59.0
+            }
+          }
+        },
+        {
+          "aspect": "소재",
+          "support": 447,
+          "accuracy": 0.8478747203579419,
+          "macro_f1": 0.6685456859760391,
+          "classes": {
+            "positive": {
+              "precision": 0.9202898550724637,
+              "recall": 0.9136690647482014,
+              "f1-score": 0.9169675090252708,
+              "support": 278.0
+            },
+            "neutral": {
+              "precision": 0.375,
+              "recall": 0.24,
+              "f1-score": 0.2926829268292683,
+              "support": 25.0
+            },
+            "negative": {
+              "precision": 0.7677419354838709,
+              "recall": 0.8263888888888888,
+              "f1-score": 0.7959866220735786,
+              "support": 144.0
+            }
+          }
+        },
+        {
+          "aspect": "신축성",
+          "support": 196,
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.7389624724061811,
+          "classes": {
+            "positive": {
+              "precision": 0.9605263157894737,
+              "recall": 0.9733333333333334,
+              "f1-score": 0.9668874172185431,
+              "support": 150.0
+            },
+            "neutral": {
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1-score": 0.4,
+              "support": 8.0
+            },
+            "negative": {
+              "precision": 0.8095238095238095,
+              "recall": 0.8947368421052632,
+              "f1-score": 0.85,
+              "support": 38.0
+            }
+          }
+        },
+        {
+          "aspect": "제품구성",
+          "support": 48,
+          "accuracy": 0.9375,
+          "macro_f1": 0.5478036175710593,
+          "classes": {
+            "positive": {
+              "precision": 0.9545454545454546,
+              "recall": 1.0,
+              "f1-score": 0.9767441860465116,
+              "support": 42.0
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "negative": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1-score": 0.6666666666666666,
+              "support": 6.0
+            }
+          }
+        },
+        {
+          "aspect": "착용감",
+          "support": 430,
+          "accuracy": 0.9279069767441861,
+          "macro_f1": 0.6222312925170068,
+          "classes": {
+            "positive": {
+              "precision": 0.9679144385026738,
+              "recall": 0.9627659574468085,
+              "f1-score": 0.9653333333333334,
+              "support": 376.0
+            },
+            "neutral": {
+              "precision": 0.3333333333333333,
+              "recall": 0.1111111111111111,
+              "f1-score": 0.16666666666666666,
+              "support": 9.0
+            },
+            "negative": {
+              "precision": 0.6792452830188679,
+              "recall": 0.8,
+              "f1-score": 0.7346938775510204,
+              "support": 45.0
+            }
+          }
+        },
+        {
+          "aspect": "촉감",
+          "support": 139,
+          "accuracy": 0.935251798561151,
+          "macro_f1": 0.8376165783425457,
+          "classes": {
+            "positive": {
+              "precision": 0.9724770642201835,
+              "recall": 0.9724770642201835,
+              "f1-score": 0.9724770642201835,
+              "support": 109.0
+            },
+            "neutral": {
+              "precision": 0.7142857142857143,
+              "recall": 0.7142857142857143,
+              "f1-score": 0.7142857142857143,
+              "support": 7.0
+            },
+            "negative": {
+              "precision": 0.8260869565217391,
+              "recall": 0.8260869565217391,
+              "f1-score": 0.8260869565217391,
+              "support": 23.0
+            }
+          }
+        },
+        {
+          "aspect": "품질",
+          "support": 349,
+          "accuracy": 0.8767908309455588,
+          "macro_f1": 0.6870157971531695,
+          "classes": {
+            "positive": {
+              "precision": 0.9518072289156626,
+              "recall": 0.7314814814814815,
+              "f1-score": 0.8272251308900523,
+              "support": 108.0
+            },
+            "neutral": {
+              "precision": 0.5,
+              "recall": 0.23076923076923078,
+              "f1-score": 0.3157894736842105,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.8615384615384616,
+              "recall": 0.9824561403508771,
+              "f1-score": 0.9180327868852459,
+              "support": 228.0
+            }
+          }
+        },
+        {
+          "aspect": "핏",
+          "support": 330,
+          "accuracy": 0.8909090909090909,
+          "macro_f1": 0.6841852624841925,
+          "classes": {
+            "positive": {
+              "precision": 0.9583333333333334,
+              "recall": 0.9311740890688259,
+              "f1-score": 0.944558521560575,
+              "support": 247.0
+            },
+            "neutral": {
+              "precision": 0.375,
+              "recall": 0.2727272727272727,
+              "f1-score": 0.3157894736842105,
+              "support": 11.0
+            },
+            "negative": {
+              "precision": 0.7439024390243902,
+              "recall": 0.8472222222222222,
+              "f1-score": 0.7922077922077922,
+              "support": 72.0
+            }
+          }
+        },
+        {
+          "aspect": "활용성",
+          "support": 217,
+          "accuracy": 0.880184331797235,
+          "macro_f1": 0.6356212093917012,
+          "classes": {
+            "positive": {
+              "precision": 0.925531914893617,
+              "recall": 0.9775280898876404,
+              "f1-score": 0.9508196721311475,
+              "support": 178.0
+            },
+            "neutral": {
+              "precision": 0.38461538461538464,
+              "recall": 0.38461538461538464,
+              "f1-score": 0.38461538461538464,
+              "support": 13.0
+            },
+            "negative": {
+              "precision": 0.75,
+              "recall": 0.46153846153846156,
+              "f1-score": 0.5714285714285714,
+              "support": 26.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "best": "A-N1",
+  "stages": {
+    "input_best": "A-IA",
+    "normalization_raw_reference": "A-W2"
+  },
+  "gain_exact": 0.01347180932545422,
+  "gain_from_requested_rounded": 0.013490106919554434,
+  "recommended": "v2",
+  "saved_model": "models/baseline_v2/aspect/best_aspect_v2.joblib",
+  "transitions": {
+    "v1_to_best_v2": {
+      "fixed": 269,
+      "regressed": 89
+    },
+    "v1_to_context_C": {
+      "fixed": 362,
+      "regressed": 543
+    }
+  },
+  "selected_retraining_identical": true,
+  "test_evaluated": false,
+  "audit": {
+    "overall_sentiment_train.csv": {
+      "rows": 13706,
+      "columns": [
+        "review_id",
+        "review_text",
+        "product_name",
+        "domain",
+        "category",
+        "review_score",
+        "review_date",
+        "sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "overall_sentiment_dev.csv": {
+      "rows": 1523,
+      "columns": [
+        "review_id",
+        "review_text",
+        "product_name",
+        "domain",
+        "category",
+        "review_score",
+        "review_date",
+        "sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "overall_sentiment_test.csv": {
+      "rows": 1974,
+      "columns": [
+        "review_id",
+        "review_text",
+        "product_name",
+        "domain",
+        "category",
+        "review_score",
+        "review_date",
+        "sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "overall:train/dev:overlap": 0,
+    "overall:train/test:overlap": 0,
+    "overall:dev/test:overlap": 0,
+    "aspect_sentiment_train.csv": {
+      "rows": 50407,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "aspect_sentiment_dev.csv": {
+      "rows": 5494,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "aspect_sentiment_test.csv": {
+      "rows": 7451,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "target_missing": 0
+    },
+    "aspect:train/dev:overlap": 0,
+    "aspect:train/test:overlap": 0,
+    "aspect:dev/test:overlap": 0,
+    "context:train:missing": 0,
+    "context:dev:missing": 0
+  },
+  "preserved_hashes": {
+    "data/model/aspect_sentiment_dev.csv": "1e69f6091187bd11530f3b4aa9c4722df8831e7606f0096fd4fcbc4ac8c44914",
+    "data/model/aspect_sentiment_test.csv": "5180e1e54b5701d7bd924b6d62a4a892d6bf641c1fa0308d200f1bbc41dc32e3",
+    "data/model/aspect_sentiment_train.csv": "774b9839c258e2882c41f9cabf0f4f1263e57c3e42d89f1e80a9fc211f64ddfa",
+    "data/model/overall_sentiment_dev.csv": "07dd111e03de8e7f8c83d47c472c180f6eaa86176e647df6aa724ab7f20dd2d0",
+    "data/model/overall_sentiment_test.csv": "fda3a7136bad2a3350285c060e6a0c010b25885431cdfbaa2713350b529e49b5",
+    "data/model/overall_sentiment_train.csv": "443a205261051a1785e4b9eddc6a47a6c865a82ffe2f1d93eed8dc5d4008cc1d",
+    "data/processed/review_aspects.csv": "445c082c92c0027c82a7606907aded29a74307854f65a51fba0f27aa339740b7",
+    "data/processed/review_dataset.csv": "f970601fba9c7f2059b045de9da9807c5c3c99bfe41d96ed6727c74a1ab1005e",
+    "models/baseline/aspect/best_aspect_baseline.joblib": "f13273bb3fdb9ff8ae0fa96a359d67e820cf38e5f6b6d7ba1b9df28646275690",
+    "models/baseline/aspect/dev_error_samples.json": "4e5151725016853dc9e70132ff64520e41cc4a45bef3c63ff265888d19e78e74",
+    "models/baseline/overall/best_overall_baseline.joblib": "d6e3beb49b54d2381cba357ff39b7ea558a4faaa847703259dfa6971d651cc00",
+    "models/baseline/overall/dev_error_samples.json": "089d048f8b0f405defb2710134d637f2cb079b30052012437dc5b65a404acba7",
+    "reports/baseline/aspect_baseline_report.md": "7ed124a0638818118882f29c55664c2a2c691b314df08d240067480b5c26e46f",
+    "reports/baseline/aspect_metrics.json": "4c1b49bbedd6d2f7ea2c5fc0fcaa24f097c37985818519afa050c1638a0e9352",
+    "reports/baseline/baseline_summary.md": "0f276073f5e90f4c562b8263b5809892ff5e4f38f9aeaf99d794b5cf65f2177b",
+    "reports/baseline/overall_baseline_report.md": "55b502ba5abe8792d11b6613c93d4ef883d8845e1af052c8cf1759c1fa6e78d9",
+    "reports/baseline/overall_metrics.json": "8dc962bec2ed4564791160c0573a1557d6b3c0194656cb7cca7ebb261bcca565",
+    "reports/figures/baseline/aspect_confusion_matrix.png": "447dbfc273fbe41d34bd6fbda5bc3e7622f3d40d1ecbbd636e0757e29852d57b",
+    "reports/figures/baseline/overall_confusion_matrix.png": "0ae6ceb07ffa7557896f490ef011b2ff2322434c0d601505f6a710c06720e00c",
+    "src/models/baseline_aspect_sentiment.py": "61db69211e284513beb5c1ce74da559060ff783d2b23610c960d71bd97abc86b",
+    "src/models/baseline_sentiment.py": "a94aab20e1a3e495e9be68c5136eb44f9ca66eee466bf1a2a8819ec94de1aace"
+  },
+  "error_samples_public": [
+    {
+      "row_index": 19,
+      "review_id": "223",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "디자인",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 32,
+      "review_id": "330",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "negative",
+      "v1": "neutral",
+      "new": "negative",
+      "aspect": "사이즈",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 151,
+      "review_id": "1254",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "디자인",
+      "hypotheses": [
+        "짧은 문장/문맥 부족",
+        "약한 부정/간접 표현"
+      ]
+    },
+    {
+      "row_index": 177,
+      "review_id": "1657",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "negative",
+      "v1": "neutral",
+      "new": "negative",
+      "aspect": "길이",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 184,
+      "review_id": "1732",
+      "comparison": "v1_to_best_v2",
+      "direction": "fixed",
+      "truth": "negative",
+      "v1": "neutral",
+      "new": "negative",
+      "aspect": "가격",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 12,
+      "review_id": "141",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "neutral",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "활용성",
+      "hypotheses": [
+        "짧은 문장/문맥 부족",
+        "neutral 모호성"
+      ]
+    },
+    {
+      "row_index": 51,
+      "review_id": "596",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "사이즈",
+      "hypotheses": [
+        "대상/주변 표현 또는 라벨 문맥 확인 필요"
+      ]
+    },
+    {
+      "row_index": 126,
+      "review_id": "1063",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "neutral",
+      "v1": "neutral",
+      "new": "negative",
+      "aspect": "소재",
+      "hypotheses": [
+        "짧은 문장/문맥 부족",
+        "부정어 범위",
+        "neutral 모호성"
+      ]
+    },
+    {
+      "row_index": 140,
+      "review_id": "1125",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "두께",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 185,
+      "review_id": "1732",
+      "comparison": "v1_to_best_v2",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "촉감",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 19,
+      "review_id": "223",
+      "comparison": "v1_to_context_C",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "디자인",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 25,
+      "review_id": "243",
+      "comparison": "v1_to_context_C",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "소재",
+      "hypotheses": [
+        "짧은 문장/문맥 부족",
+        "부정어 범위"
+      ]
+    },
+    {
+      "row_index": 32,
+      "review_id": "330",
+      "comparison": "v1_to_context_C",
+      "direction": "fixed",
+      "truth": "negative",
+      "v1": "neutral",
+      "new": "negative",
+      "aspect": "사이즈",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 35,
+      "review_id": "330",
+      "comparison": "v1_to_context_C",
+      "direction": "fixed",
+      "truth": "neutral",
+      "v1": "positive",
+      "new": "neutral",
+      "aspect": "사이즈",
+      "hypotheses": [
+        "짧은 문장/문맥 부족",
+        "neutral 모호성"
+      ]
+    },
+    {
+      "row_index": 122,
+      "review_id": "1004",
+      "comparison": "v1_to_context_C",
+      "direction": "fixed",
+      "truth": "positive",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "냄새",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 11,
+      "review_id": "141",
+      "comparison": "v1_to_context_C",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "positive",
+      "aspect": "두께",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 12,
+      "review_id": "141",
+      "comparison": "v1_to_context_C",
+      "direction": "regressed",
+      "truth": "neutral",
+      "v1": "neutral",
+      "new": "positive",
+      "aspect": "활용성",
+      "hypotheses": [
+        "짧은 문장/문맥 부족",
+        "neutral 모호성"
+      ]
+    },
+    {
+      "row_index": 27,
+      "review_id": "260",
+      "comparison": "v1_to_context_C",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "neutral",
+      "aspect": "품질",
+      "hypotheses": [
+        "복합 감정 가능성"
+      ]
+    },
+    {
+      "row_index": 36,
+      "review_id": "333",
+      "comparison": "v1_to_context_C",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "neutral",
+      "aspect": "촉감",
+      "hypotheses": [
+        "짧은 문장/문맥 부족"
+      ]
+    },
+    {
+      "row_index": 37,
+      "review_id": "333",
+      "comparison": "v1_to_context_C",
+      "direction": "regressed",
+      "truth": "negative",
+      "v1": "negative",
+      "new": "neutral",
+      "aspect": "촉감",
+      "hypotheses": [
+        "짧은 문장/문맥 부족",
+        "부정어 범위"
+      ]
+    }
+  ],
+  "v1_aspects": [
+    {
+      "aspect": "가격",
+      "support": 442,
+      "accuracy": 0.9592760180995475,
+      "macro_f1": 0.616954936844206,
+      "classes": {
+        "positive": {
+          "precision": 0.9763593380614657,
+          "recall": 0.9927884615384616,
+          "f1-score": 0.9845053635280095,
+          "support": 416.0
+        },
+        "neutral": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "f1-score": 0.2857142857142857,
+          "support": 4.0
+        },
+        "negative": {
+          "precision": 1.0,
+          "recall": 0.4090909090909091,
+          "f1-score": 0.5806451612903226,
+          "support": 22.0
+        }
+      }
+    },
+    {
+      "aspect": "기능",
+      "support": 523,
+      "accuracy": 0.8852772466539197,
+      "macro_f1": 0.6002145138667893,
+      "classes": {
+        "positive": {
+          "precision": 0.9622641509433962,
+          "recall": 0.9422632794457275,
+          "f1-score": 0.9521586931155193,
+          "support": 433.0
+        },
+        "neutral": {
+          "precision": 0.17647058823529413,
+          "recall": 0.1875,
+          "f1-score": 0.18181818181818182,
+          "support": 16.0
+        },
+        "negative": {
+          "precision": 0.6341463414634146,
+          "recall": 0.7027027027027027,
+          "f1-score": 0.6666666666666666,
+          "support": 74.0
+        }
+      }
+    },
+    {
+      "aspect": "길이",
+      "support": 269,
+      "accuracy": 0.7323420074349443,
+      "macro_f1": 0.705125433900848,
+      "classes": {
+        "positive": {
+          "precision": 0.9733333333333334,
+          "recall": 0.7525773195876289,
+          "f1-score": 0.8488372093023255,
+          "support": 97.0
+        },
+        "neutral": {
+          "precision": 0.40540540540540543,
+          "recall": 0.6818181818181818,
+          "f1-score": 0.5084745762711864,
+          "support": 44.0
+        },
+        "negative": {
+          "precision": 0.7833333333333333,
+          "recall": 0.734375,
+          "f1-score": 0.7580645161290323,
+          "support": 128.0
+        }
+      }
+    },
+    {
+      "aspect": "냄새",
+      "support": 28,
+      "accuracy": 0.75,
+      "macro_f1": 0.2916666666666667,
+      "classes": {
+        "positive": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "negative": {
+          "precision": 0.8076923076923077,
+          "recall": 0.9545454545454546,
+          "f1-score": 0.875,
+          "support": 22.0
+        }
+      }
+    },
+    {
+      "aspect": "두께",
+      "support": 199,
+      "accuracy": 0.6180904522613065,
+      "macro_f1": 0.5693343693343693,
+      "classes": {
+        "positive": {
+          "precision": 0.9552238805970149,
+          "recall": 0.6530612244897959,
+          "f1-score": 0.7757575757575758,
+          "support": 98.0
+        },
+        "neutral": {
+          "precision": 0.2,
+          "recall": 0.52,
+          "f1-score": 0.28888888888888886,
+          "support": 25.0
+        },
+        "negative": {
+          "precision": 0.6865671641791045,
+          "recall": 0.6052631578947368,
+          "f1-score": 0.6433566433566433,
+          "support": 76.0
+        }
+      }
+    },
+    {
+      "aspect": "디자인",
+      "support": 505,
+      "accuracy": 0.8811881188118812,
+      "macro_f1": 0.674688336541227,
+      "classes": {
+        "positive": {
+          "precision": 0.984251968503937,
+          "recall": 0.9101941747572816,
+          "f1-score": 0.9457755359394704,
+          "support": 412.0
+        },
+        "neutral": {
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1-score": 0.3157894736842105,
+          "support": 18.0
+        },
+        "negative": {
+          "precision": 0.7176470588235294,
+          "recall": 0.8133333333333334,
+          "f1-score": 0.7625,
+          "support": 75.0
+        }
+      }
+    },
+    {
+      "aspect": "마감",
+      "support": 83,
+      "accuracy": 0.8795180722891566,
+      "macro_f1": 0.568497086103587,
+      "classes": {
+        "positive": {
+          "precision": 0.9230769230769231,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.7741935483870968,
+          "support": 18.0
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3.0
+        },
+        "negative": {
+          "precision": 0.8840579710144928,
+          "recall": 0.9838709677419355,
+          "f1-score": 0.9312977099236641,
+          "support": 62.0
+        }
+      }
+    },
+    {
+      "aspect": "무게",
+      "support": 165,
+      "accuracy": 0.9393939393939394,
+      "macro_f1": 0.7458791986036936,
+      "classes": {
+        "positive": {
+          "precision": 0.9782608695652174,
+          "recall": 0.9926470588235294,
+          "f1-score": 0.9854014598540146,
+          "support": 136.0
+        },
+        "neutral": {
+          "precision": 0.3,
+          "recall": 1.0,
+          "f1-score": 0.46153846153846156,
+          "support": 3.0
+        },
+        "negative": {
+          "precision": 1.0,
+          "recall": 0.6538461538461539,
+          "f1-score": 0.7906976744186046,
+          "support": 26.0
+        }
+      }
+    },
+    {
+      "aspect": "사이즈",
+      "support": 765,
+      "accuracy": 0.7124183006535948,
+      "macro_f1": 0.6608132021373189,
+      "classes": {
+        "positive": {
+          "precision": 0.9285714285714286,
+          "recall": 0.740506329113924,
+          "f1-score": 0.823943661971831,
+          "support": 316.0
+        },
+        "neutral": {
+          "precision": 0.30256410256410254,
+          "recall": 0.6555555555555556,
+          "f1-score": 0.41403508771929826,
+          "support": 90.0
+        },
+        "negative": {
+          "precision": 0.7924528301886793,
+          "recall": 0.7019498607242339,
+          "f1-score": 0.7444608567208272,
+          "support": 359.0
+        }
+      }
+    },
+    {
+      "aspect": "색상",
+      "support": 359,
+      "accuracy": 0.8635097493036211,
+      "macro_f1": 0.6208336594420304,
+      "classes": {
+        "positive": {
+          "precision": 0.9675090252707581,
+          "recall": 0.9273356401384083,
+          "f1-score": 0.9469964664310954,
+          "support": 289.0
+        },
+        "neutral": {
+          "precision": 0.14285714285714285,
+          "recall": 0.45454545454545453,
+          "f1-score": 0.21739130434782608,
+          "support": 11.0
+        },
+        "negative": {
+          "precision": 0.7872340425531915,
+          "recall": 0.6271186440677966,
+          "f1-score": 0.6981132075471698,
+          "support": 59.0
+        }
+      }
+    },
+    {
+      "aspect": "소재",
+      "support": 447,
+      "accuracy": 0.814317673378076,
+      "macro_f1": 0.6800340203935437,
+      "classes": {
+        "positive": {
+          "precision": 0.9672131147540983,
+          "recall": 0.8489208633093526,
+          "f1-score": 0.9042145593869731,
+          "support": 278.0
+        },
+        "neutral": {
+          "precision": 0.29545454545454547,
+          "recall": 0.52,
+          "f1-score": 0.37681159420289856,
+          "support": 25.0
+        },
+        "negative": {
+          "precision": 0.7232704402515723,
+          "recall": 0.7986111111111112,
+          "f1-score": 0.759075907590759,
+          "support": 144.0
+        }
+      }
+    },
+    {
+      "aspect": "신축성",
+      "support": 196,
+      "accuracy": 0.9081632653061225,
+      "macro_f1": 0.7332050665383999,
+      "classes": {
+        "positive": {
+          "precision": 0.9659863945578231,
+          "recall": 0.9466666666666667,
+          "f1-score": 0.9562289562289562,
+          "support": 150.0
+        },
+        "neutral": {
+          "precision": 0.5,
+          "recall": 0.375,
+          "f1-score": 0.42857142857142855,
+          "support": 8.0
+        },
+        "negative": {
+          "precision": 0.7674418604651163,
+          "recall": 0.868421052631579,
+          "f1-score": 0.8148148148148148,
+          "support": 38.0
+        }
+      }
+    },
+    {
+      "aspect": "제품구성",
+      "support": 48,
+      "accuracy": 0.9375,
+      "macro_f1": 0.5478036175710593,
+      "classes": {
+        "positive": {
+          "precision": 0.9545454545454546,
+          "recall": 1.0,
+          "f1-score": 0.9767441860465116,
+          "support": 42.0
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "negative": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 6.0
+        }
+      }
+    },
+    {
+      "aspect": "착용감",
+      "support": 430,
+      "accuracy": 0.9255813953488372,
+      "macro_f1": 0.6459139784946236,
+      "classes": {
+        "positive": {
+          "precision": 0.9782608695652174,
+          "recall": 0.9574468085106383,
+          "f1-score": 0.967741935483871,
+          "support": 376.0
+        },
+        "neutral": {
+          "precision": 0.2857142857142857,
+          "recall": 0.2222222222222222,
+          "f1-score": 0.25,
+          "support": 9.0
+        },
+        "negative": {
+          "precision": 0.6545454545454545,
+          "recall": 0.8,
+          "f1-score": 0.72,
+          "support": 45.0
+        }
+      }
+    },
+    {
+      "aspect": "촉감",
+      "support": 139,
+      "accuracy": 0.9424460431654677,
+      "macro_f1": 0.8439360929557008,
+      "classes": {
+        "positive": {
+          "precision": 0.9906542056074766,
+          "recall": 0.9724770642201835,
+          "f1-score": 0.9814814814814815,
+          "support": 109.0
+        },
+        "neutral": {
+          "precision": 0.6,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.7058823529411765,
+          "support": 7.0
+        },
+        "negative": {
+          "precision": 0.8636363636363636,
+          "recall": 0.8260869565217391,
+          "f1-score": 0.8444444444444444,
+          "support": 23.0
+        }
+      }
+    },
+    {
+      "aspect": "품질",
+      "support": 349,
+      "accuracy": 0.8653295128939829,
+      "macro_f1": 0.6776829495189567,
+      "classes": {
+        "positive": {
+          "precision": 0.9746835443037974,
+          "recall": 0.7129629629629629,
+          "f1-score": 0.8235294117647058,
+          "support": 108.0
+        },
+        "neutral": {
+          "precision": 0.2857142857142857,
+          "recall": 0.3076923076923077,
+          "f1-score": 0.2962962962962963,
+          "support": 13.0
+        },
+        "negative": {
+          "precision": 0.86328125,
+          "recall": 0.9692982456140351,
+          "f1-score": 0.9132231404958677,
+          "support": 228.0
+        }
+      }
+    },
+    {
+      "aspect": "핏",
+      "support": 330,
+      "accuracy": 0.8606060606060606,
+      "macro_f1": 0.6917189326479845,
+      "classes": {
+        "positive": {
+          "precision": 0.9688888888888889,
+          "recall": 0.8825910931174089,
+          "f1-score": 0.923728813559322,
+          "support": 247.0
+        },
+        "neutral": {
+          "precision": 0.3,
+          "recall": 0.5454545454545454,
+          "f1-score": 0.3870967741935484,
+          "support": 11.0
+        },
+        "negative": {
+          "precision": 0.7058823529411765,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.7643312101910829,
+          "support": 72.0
+        }
+      }
+    },
+    {
+      "aspect": "활용성",
+      "support": 217,
+      "accuracy": 0.847926267281106,
+      "macro_f1": 0.6308708231188852,
+      "classes": {
+        "positive": {
+          "precision": 0.9479768786127167,
+          "recall": 0.9213483146067416,
+          "f1-score": 0.9344729344729344,
+          "support": 178.0
+        },
+        "neutral": {
+          "precision": 0.2962962962962963,
+          "recall": 0.6153846153846154,
+          "f1-score": 0.4,
+          "support": 13.0
+        },
+        "negative": {
+          "precision": 0.7058823529411765,
+          "recall": 0.46153846153846156,
+          "f1-score": 0.5581395348837209,
+          "support": 26.0
+        }
+      }
+    }
+  ],
+  "preservation_verified": true
+}

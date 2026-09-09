@@ -29,7 +29,7 @@ data/processed/
 data/model/
 
 # Saved ML models
-models/
+/models/
 *.joblib
 *.pkl
 *.pt

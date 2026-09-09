@@ -1,0 +1,22 @@
+{
+  "python": "/home/a202192019/ecommerce-review-cs-agent/.venv/bin/python",
+  "tasks": {
+    "overall": {
+      "macro_f1_independently_verified": 0.7504581725781366,
+      "model_bytes": 1590638,
+      "preserved_file_hashes_verified": 21,
+      "ID_overlap": 0,
+      "reloaded_dev_predictions_verified": true
+    },
+    "aspect": {
+      "macro_f1_independently_verified": 0.7082901069195544,
+      "model_bytes": 1522728,
+      "preserved_file_hashes_verified": 21,
+      "ID_overlap": 0,
+      "reloaded_dev_predictions_verified": true
+    }
+  },
+  "test_predictions": 0,
+  "normalization_and_mean_sample_weight_checks": "PASS",
+  "v1_data_unchanged": true
+}
