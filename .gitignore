@@ -36,6 +36,7 @@ data/model/
 *.pth
 *.bin
 *.safetensors
+checkpoints/
 
 # Logs / cache
 *.log
