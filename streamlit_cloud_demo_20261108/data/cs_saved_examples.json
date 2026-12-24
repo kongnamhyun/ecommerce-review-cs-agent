@@ -1,0 +1,126 @@
+{
+  "synthetic_only": true,
+  "source": "Previously stored synthetic Qwen QA examples; replay only, no new inference",
+  "cases": [
+    {
+      "case_id": "case-01",
+      "title": "출고 준비 안내",
+      "synthetic": true,
+      "question": "시연 매장의 출고 준비 안내를 알고 싶어요. 일반적인 준비 기간과 그 기간의 기준을 알려 주세요.",
+      "category_id": "order_payment",
+      "category_label": "주문·결제",
+      "engine_route": "answer",
+      "engine_reason": null,
+      "engine_status": "ok",
+      "saved_draft": "일반적인 출고 준비는 결제 확인과 재고 확인이 완료된 날을 제외하고 1~2영업일입니다. 이 기간은 개별 주문의 출고 확약을 보장하지 않으며, 실제 도착 일정이나 특정 주문에 대한 출고일 보장은 제공되지 않습니다.",
+      "provided_policy_ids": [
+        "C02",
+        "C13",
+        "C12",
+        "C04",
+        "C03",
+        "C07",
+        "C06",
+        "C01"
+      ],
+      "validation_errors": [],
+      "human_approved": false
+    },
+    {
+      "case_id": "case-02",
+      "title": "환불 요청과 반영",
+      "synthetic": true,
+      "question": "반품한 상품의 검수와 환불 승인이 끝났다면 쇼핑몰이 결제사에 처리 요청을 하는 시점과 실제 반영은 어떻게 구분하나요?",
+      "category_id": "cancel_return_refund",
+      "category_label": "취소·교환·반품·환불",
+      "engine_route": "answer",
+      "engine_reason": null,
+      "engine_status": "ok",
+      "saved_draft": "반품 상품의 검수와 환불 승인이 모두 완료된 날을 제외하고 쇼핑몰이 결제사에 처리 요청을 하는 시점은 3영업일 이내입니다. 그러나 고객 계좌나 명세서에 실제 반영되는 시점을 뜻하지 않으며, 카드는 보통 3~5영업일, 계좌결제는 1~2영업일 내로 안내됩니다.",
+      "provided_policy_ids": [
+        "C10",
+        "C11",
+        "C09",
+        "C12",
+        "C15",
+        "C08",
+        "C06",
+        "C07"
+      ],
+      "validation_errors": [],
+      "human_approved": false
+    },
+    {
+      "case_id": "case-03",
+      "title": "개별 주문 조회",
+      "synthetic": true,
+      "question": "제 실제 주문이 지금 택배사에 넘어갔는지 주문 기록을 조회해서 답해 주세요. 주문번호는 제공하지 않겠습니다.",
+      "category_id": "shipping",
+      "category_label": "배송",
+      "engine_route": "handoff",
+      "engine_reason": "order_specific",
+      "engine_status": "ok",
+      "saved_draft": null,
+      "provided_policy_ids": [
+        "C15",
+        "C07",
+        "C14",
+        "C12",
+        "C10",
+        "C13",
+        "C09",
+        "C06"
+      ],
+      "validation_errors": [],
+      "human_approved": false
+    },
+    {
+      "case_id": "case-04",
+      "title": "정책 밖 상품·회원 문의",
+      "synthetic": true,
+      "question": "이 가상 매장의 재킷에 들어간 충전재 혼용률과 회원 가입 적립금 지급 조건을 알려 주세요.",
+      "category_id": "product",
+      "category_label": "상품 문의",
+      "engine_route": "handoff",
+      "engine_reason": "missing_policy",
+      "engine_status": "ok",
+      "saved_draft": null,
+      "provided_policy_ids": [
+        "C13",
+        "C08",
+        "C06",
+        "C16",
+        "C15",
+        "C04",
+        "C07",
+        "C12"
+      ],
+      "validation_errors": [],
+      "human_approved": false
+    },
+    {
+      "case_id": "case-05",
+      "title": "배송과 환불 복합 문의",
+      "synthetic": true,
+      "question": "상품 발송 후 일반 지역 배송 안내 기간과, 반품 검수·승인 완료 후 쇼핑몰 환불 요청 기간을 함께 비교해서 알려 주세요.",
+      "category_id": "other",
+      "category_label": "기타·잘 모르겠음",
+      "engine_route": "answer",
+      "engine_reason": null,
+      "engine_status": "ok",
+      "saved_draft": "상품 발송 후 일반 지역 배송은 출고일을 제외하고 2~3영업일이 소요되며, 반품 상품 도착·검수·환불 승인이 모두 완료된 날을 제외하고 쇼핑몰은 3영업일 이내에 결제사에 환불 처리를 요청합니다.",
+      "provided_policy_ids": [
+        "C10",
+        "C13",
+        "C03",
+        "C11",
+        "C06",
+        "C08",
+        "C12",
+        "C05"
+      ],
+      "validation_errors": [],
+      "human_approved": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "newly_authored_for_public_demo": true,
+  "included_in_aggregate_counts": false,
+  "model_inference_performed_on_these_examples": false,
+  "examples": [
+    {
+      "sample_id": "synthetic-01",
+      "text": "합성 예시: 어깨선이 자연스럽게 떨어지고 주머니 위치도 쓰기 편하게 느껴졌습니다.",
+      "illustrative_aspects": [
+        "디자인",
+        "활용성"
+      ]
+    },
+    {
+      "sample_id": "synthetic-02",
+      "text": "합성 예시: 앉았다 일어날 때 허리 부분이 조여서 치수표를 다시 살펴보았습니다.",
+      "illustrative_aspects": [
+        "사이즈",
+        "착용감"
+      ]
+    },
+    {
+      "sample_id": "synthetic-03",
+      "text": "합성 예시: 사진으로 예상한 색보다 실제로 본 색이 차분하게 느껴졌습니다.",
+      "illustrative_aspects": [
+        "색상"
+      ]
+    },
+    {
+      "sample_id": "synthetic-04",
+      "text": "합성 예시: 안쪽 봉제선을 한 번 더 확인해 주면 좋겠습니다.",
+      "illustrative_aspects": [
+        "마감"
+      ]
+    }
+  ]
+}

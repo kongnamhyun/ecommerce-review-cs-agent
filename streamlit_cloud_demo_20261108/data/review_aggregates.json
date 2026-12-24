@@ -1,0 +1,356 @@
+{
+  "schema_version": "public-demo-1",
+  "provenance": "Existing saved model classification aggregates; de-identified groups; numeric fields only",
+  "not_independent_evaluation": true,
+  "contains_original_review_text": false,
+  "groups": [
+    {
+      "group_id": "group-1",
+      "display_name": "샘플 상품 그룹 A",
+      "review_count": 30,
+      "overall_counts": {
+        "positive": 21,
+        "neutral": 7,
+        "negative": 2
+      },
+      "aspects": [
+        {
+          "aspect": "가격",
+          "mention_count": 8,
+          "counts": {
+            "positive": 8,
+            "neutral": 0,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "기능",
+          "mention_count": 7,
+          "counts": {
+            "positive": 5,
+            "neutral": 1,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "길이",
+          "mention_count": 0,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "냄새",
+          "mention_count": 0,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "두께",
+          "mention_count": 4,
+          "counts": {
+            "positive": 2,
+            "neutral": 1,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "디자인",
+          "mention_count": 10,
+          "counts": {
+            "positive": 9,
+            "neutral": 0,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "마감",
+          "mention_count": 2,
+          "counts": {
+            "positive": 1,
+            "neutral": 0,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "무게",
+          "mention_count": 11,
+          "counts": {
+            "positive": 9,
+            "neutral": 1,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "사이즈",
+          "mention_count": 8,
+          "counts": {
+            "positive": 3,
+            "neutral": 3,
+            "negative": 2
+          }
+        },
+        {
+          "aspect": "색상",
+          "mention_count": 6,
+          "counts": {
+            "positive": 4,
+            "neutral": 1,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "소재",
+          "mention_count": 1,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "신축성",
+          "mention_count": 0,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "제품구성",
+          "mention_count": 0,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "착용감",
+          "mention_count": 6,
+          "counts": {
+            "positive": 5,
+            "neutral": 0,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "촉감",
+          "mention_count": 7,
+          "counts": {
+            "positive": 6,
+            "neutral": 0,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "품질",
+          "mention_count": 3,
+          "counts": {
+            "positive": 2,
+            "neutral": 0,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "핏",
+          "mention_count": 3,
+          "counts": {
+            "positive": 3,
+            "neutral": 0,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "활용성",
+          "mention_count": 1,
+          "counts": {
+            "positive": 0,
+            "neutral": 1,
+            "negative": 0
+          }
+        }
+      ]
+    },
+    {
+      "group_id": "group-2",
+      "display_name": "샘플 상품 그룹 B",
+      "review_count": 30,
+      "overall_counts": {
+        "positive": 14,
+        "neutral": 6,
+        "negative": 10
+      },
+      "aspects": [
+        {
+          "aspect": "가격",
+          "mention_count": 6,
+          "counts": {
+            "positive": 4,
+            "neutral": 1,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "기능",
+          "mention_count": 1,
+          "counts": {
+            "positive": 0,
+            "neutral": 1,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "길이",
+          "mention_count": 2,
+          "counts": {
+            "positive": 2,
+            "neutral": 0,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "냄새",
+          "mention_count": 0,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "두께",
+          "mention_count": 5,
+          "counts": {
+            "positive": 4,
+            "neutral": 1,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "디자인",
+          "mention_count": 1,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "마감",
+          "mention_count": 2,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 2
+          }
+        },
+        {
+          "aspect": "무게",
+          "mention_count": 2,
+          "counts": {
+            "positive": 2,
+            "neutral": 0,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "사이즈",
+          "mention_count": 6,
+          "counts": {
+            "positive": 3,
+            "neutral": 2,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "색상",
+          "mention_count": 3,
+          "counts": {
+            "positive": 2,
+            "neutral": 1,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "소재",
+          "mention_count": 6,
+          "counts": {
+            "positive": 2,
+            "neutral": 3,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "신축성",
+          "mention_count": 1,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "제품구성",
+          "mention_count": 1,
+          "counts": {
+            "positive": 0,
+            "neutral": 0,
+            "negative": 1
+          }
+        },
+        {
+          "aspect": "착용감",
+          "mention_count": 12,
+          "counts": {
+            "positive": 8,
+            "neutral": 0,
+            "negative": 4
+          }
+        },
+        {
+          "aspect": "촉감",
+          "mention_count": 6,
+          "counts": {
+            "positive": 5,
+            "neutral": 1,
+            "negative": 0
+          }
+        },
+        {
+          "aspect": "품질",
+          "mention_count": 6,
+          "counts": {
+            "positive": 4,
+            "neutral": 0,
+            "negative": 2
+          }
+        },
+        {
+          "aspect": "핏",
+          "mention_count": 10,
+          "counts": {
+            "positive": 2,
+            "neutral": 2,
+            "negative": 6
+          }
+        },
+        {
+          "aspect": "활용성",
+          "mention_count": 1,
+          "counts": {
+            "positive": 1,
+            "neutral": 0,
+            "negative": 0
+          }
+        }
+      ]
+    }
+  ]
+}
