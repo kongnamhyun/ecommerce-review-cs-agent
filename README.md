@@ -1,273 +1,172 @@
-# 이커머스 맞춤형 리뷰 분석 및 고객 응대 AI Agent
+# 이커머스 리뷰 분석 및 정책 기반 CS Agent
 
-## 1. 프로젝트 소개
+상품 리뷰의 장단점을 빠르게 파악하고, 쇼핑몰 정책을 확인하며 고객 문의에 답할 수 있도록 만든 프로젝트입니다. 판매자용 Windows 후기 분석 앱과 상담사용 Streamlit 웹 데모를 구현했습니다.
 
-이 프로젝트는 이커머스 판매자가 대량의 고객 리뷰와 문의를 효율적으로 분석하고 고객 응대를 자동화할 수 있도록 지원하는 AI Agent 시스템입니다.
+| 결과물 | 입력 | 출력 |
+| --- | --- | --- |
+| Windows 후기 분석 앱 | 무신사 리뷰 HAR 또는 CSV | 리뷰 전체 감성, 18개 속성별 감성 집계, 원문 근거 요약을 담은 HTML 리포트 |
+| Streamlit 웹 데모 | 사전 분석 상품 선택 또는 가상 고객 문의 | 상품별 리뷰 리포트 또는 정책 조항·인용을 포함한 고객 응대 초안 |
 
-최종적으로 다음 기능을 목표로 합니다.
+이 저장소에는 전처리·EDA·모델 실험 코드, Windows 앱 소스, Streamlit 데모, 평가 근거 보고서가 있습니다.
 
-1. 고객 리뷰 전체 감성 분석
-2. Aspect 기반 세부 감성 분석
-3. 제품별 주요 불만 및 긍정 요소 분석
-4. 기간별 리뷰 변화와 이상징후 탐지
-5. 리뷰 기반 마케팅 인사이트 생성
-6. 쇼핑몰 정책 문서 기반 RAG 고객응대
-7. 주문·상품정보 Tool 연동
-8. 고객문의 자동답변 또는 상담원 답변 추천
-9. 판매자용 리뷰 분석 Dashboard
+- **Streamlit 데모**는 저장소만으로 실행할 수 있습니다. Gemini 초안 기능에는 API 키가 필요합니다.
+- **Windows 앱**은 모델 가중치가 없어서 저장소만으로는 실행되지 않습니다. 설치 파일(Setup.exe, 약 1.7GB)도 저장소에 포함하지 않습니다.
 
-## 2. 문제 정의
+## 시스템 구성
 
-이커머스 판매자는 매일 발생하는 많은 리뷰와 고객 문의를 직접 확인해야 합니다. 리뷰 속에서 반복적으로 발생하는 제품 불량, 사이즈 및 품질 문제, 배송 문제, 고객 선호 요소를 정량적으로 파악하기도 어렵습니다.
-
-이 프로젝트는 리뷰 분석과 고객 응대를 AI Agent로 자동화하여 데이터 기반 제품 개선과 CS 효율화를 목표로 합니다.
-
-## 3. 데이터
-
-현재 실험에서는 AI Hub의 **속성기반 감정분석 데이터** 중 `쇼핑몰 > 패션 > 여성의류` 데이터를 사용합니다.
-
-- 전체 리뷰: 17,500건
-- AI Hub Training: 15,500건
-- AI Hub Validation: 2,000건
-- 전체 Aspect 행: 63,352건
-- Aspect 종류: 18개
-
-원본 AI Hub 데이터와 전처리된 CSV는 저작권, 개인정보 및 저장소 용량을 고려하여 GitHub 저장소에 포함하지 않습니다. 원본 데이터는 사용자가 AI Hub에서 직접 다운로드해야 합니다.
-
-## 4. 현재 데이터 파이프라인
-
-```text
-AI Hub ZIP
-  → ZIP 내부 구조 분석
-  → 원본/라벨 검증
-  → 리뷰 전처리
-  → 리뷰 데이터셋 생성
-  → Aspect 데이터셋 생성
-  → EDA
-  → Train / Dev / Test 분리
-  → 모델 학습 준비
+```mermaid
+flowchart LR
+    subgraph R["리뷰 분석 (Windows 앱)"]
+        A["리뷰 원문<br/>HAR → CSV 자동 변환"] --> B["① 전체 감성 분류<br/>KoELECTRA"]
+        A --> C["② 속성 구간 탐지<br/>CharBoundaryExtractor v2"]
+        C --> D["③ 속성별 감성 분류<br/>속성명 + 표현 문장 쌍"]
+        B --> E["코드 집계<br/>고유 리뷰 기준"]
+        D --> E
+        E --> F["HTML 리포트<br/>원문·리뷰 ID 제외"]
+    end
+    subgraph S["정책 기반 CS (Streamlit 데모)"]
+        Q["고객 문의"] --> G["가상 정책 16개 조항 + 문의<br/>Gemini API"]
+        G --> H["초안·근거 조항 번호·인용"]
+        H --> I["코드로 인용 확인"]
+        I --> J["상담사 검토 후 게시"]
+    end
 ```
 
-## 5. 데이터 전처리
+## 리뷰 분석과 Windows 앱
 
-전처리 파이프라인은 ZIP을 사용자가 직접 풀지 않고 내부 XLSX와 JSON을 읽습니다. 원본 파일은 수정하지 않습니다.
+리뷰 전체를 긍정·중립·부정으로 분류합니다. 동시에 문장에서 가격, 사이즈, 소재, 착용감 등 18개 속성을 나타내는 표현을 찾아 각 표현의 감성을 분류합니다. 예를 들어 “가격 대비 만족스럽지만 조금 무겁다”는 리뷰에 가격 긍정 의견과 무게 부정 의견이 함께 나타납니다. 리포트는 이런 결과를 집계하고 원문 근거를 바탕으로 요약해 HTML로 저장합니다.
 
-`review_dataset.csv` 주요 필드:
+1. **전체 감성 분류**: 리뷰 전체를 KoELECTRA에 넣고 `[CLS]` 위치 출력 벡터로 긍정·중립·부정 확률을 계산합니다. 전체 감성은 속성 감성의 평균이 아니라 리뷰 전체에 대해 따로 붙인 라벨입니다.
+2. **속성 구간 탐지**: 18개 속성마다 각 토큰이 표현의 시작·끝일 점수를 계산해 구간을 고르고, 토큰 경계와 실제 글자 경계가 어긋나면 글자 단위로 보정합니다.
+3. **속성별 감성 분류**: `[CLS] 속성명 [SEP] 탐지한 표현 [SEP]` 형태의 문장 쌍으로 해당 속성의 감성을 분류합니다. 2단계에서 찾지 못한 속성은 결과에 나타나지 않습니다.
 
-- `review_id`
-- `review_text`
-- `product_name`
-- `domain`
-- `category`
-- `review_score`
-- `review_date`
-- `sentiment`
-- `split`
+- 사용 흐름: Setup.exe로 설치 → 시작 메뉴에서 앱 실행 → HAR 또는 CSV 선택 → 분석 → HTML 리포트 열기
+- 로컬 분석: 앱이 무신사 HAR를 CSV로 자동 변환합니다. 후기 파일을 준비하면 인터넷 연결이나 API 키 없이 PC에서 분석할 수 있습니다.
+- 리포트 작성: 요약 문장은 생성형 모델 없이 코드가 정해진 문장 틀에 집계값과 원문 근거를 채워 만듭니다.
+- 다른 PC 설치 검증(발표 기록): 무신사 상품 7323122의 HAR 32페이지, 수집 후기 312건 중 312건을 다른 Windows PC에서 처리했습니다. 저장한 HTML은 앱이 설치되지 않은 PC에서도 열 수 있었습니다. 발표 당시의 기록이며 원본 결과 파일은 저장소에 없습니다. 이 수치는 처리 완료 건수이며 예측 정확도가 아닙니다.
+- 소스: 앱은 [desktop_review/](desktop_review/), 분석과 리포트 생성은 [scripts/](scripts/), 설치 파일 빌드는 [installer/](installer/)에 있습니다.
 
-`review_aspects.csv` 주요 필드:
+### 리뷰 분석 시스템 비교
 
-- `review_id`
-- `aspect`
-- `aspect_text`
-- `aspect_sentiment`
-- `split`
+정답 속성이나 근거 구절 없이 같은 검증 리뷰 원문을 입력했습니다. 전체 감성은 정답 라벨이 있는 67건, 속성명 탐지와 속성×감성은 68건으로 평가했습니다. 분류기 기반 세 시스템은 동일한 CharBoundaryExtractor v2 탐지기 출력을 사용했으므로 속성명 탐지 점수가 같습니다.
 
-전체 감성 및 Aspect 감성은 `positive`, `neutral`, `negative`로 표준화했습니다. 전체 감성 결측 297건은 임의로 추론하거나 대체하지 않았습니다.
+<표 1> 리뷰 원문 기반 5개 시스템 비교 (Dev)
 
-## 6. 주요 Aspect
+| 시스템 | 전체 감성 Macro F1 | 속성명 탐지 Micro F1 | 속성×감성 Micro F1 |
+| --- | ---: | ---: | ---: |
+| TF-IDF + 로지스틱 회귀 · 공통 탐지기 | 0.6717 | 0.7906 | 0.7222 |
+| KLUE-BERT · 공통 탐지기 | 0.7538 | 0.7906 | 0.7291 |
+| **KoELECTRA · 공통 탐지기** | **0.7733** | 0.7906 | **0.7411** |
+| Gemini 3.5 Flash-Lite · 자체 추출 | 0.6468 | **0.8308** | 0.7390 |
+| Qwen2.5 14B · 자체 추출 | 0.6906 | 0.7830 | 0.6927 |
 
-현재 데이터에서 다음 18개 Aspect를 확인했습니다.
+이 표본에서 KoELECTRA 기반 구성은 전체 감성과 속성×감성 점수가 가장 높았고, Gemini는 속성명 탐지 점수가 가장 높았습니다. 속성×감성에서 두 구성의 차이는 0.0021로 작았고, 리뷰 단위 paired bootstrap 95% 구간(−0.0594 ~ +0.0560)이 0을 포함합니다. Windows 앱에는 검증 결과와 오프라인 실행 가능성을 함께 고려해 KoELECTRA 기반 구성을 적용했습니다. 이 표는 작은 Dev 표본에 대한 비교이며, 별도 보존한 최종 Test 결과가 아닙니다.
 
-- 사이즈, 기능, 디자인, 착용감, 가격, 소재
-- 품질, 색상, 핏, 길이, 신축성, 두께
-- 활용성, 무게, 촉감, 마감, 제품구성, 냄새
+- 전체 감성은 세 감성에 같은 비중을 주는 Macro F1을 사용했습니다.
+- 속성 관련 지표는 리뷰 전체의 맞힌 항목(TP)·잘못 찾은 항목(FP)·놓친 항목(FN)을 합산한 Micro F1 = 2TP / (2TP + FP + FN)입니다.
+- 평가 근거: [비교 보고서](reports/dev68_comparison/REPORT.md), [bootstrap 결과](reports/dev68_comparison/bootstrap.json), [평가 코드](reports/dev68_comparison/run_comparison.py)
 
-## 7. EDA 주요 결과
+초기 실험은 정답 속성명과 구절을 준 상태에서 속성 감성을 분류했습니다. [TF-IDF 초기 실험](reports/baseline/baseline_summary.md), [TF-IDF v1·v2 비교](reports/baseline_v2/baseline_v1_vs_v2.md), [Transformer와 TF-IDF 비교](reports/transformer/transformer_vs_tfidf.md)는 위의 원문 기반 평가와 입력 조건이 다릅니다.
 
-전체 감성 분포:
+### 공개 웹 데모의 상품 리포트
 
-| 감성 | 개수 | 비율 |
-|---|---:|---:|
-| positive | 10,236 | 58.49% |
-| neutral | 3,461 | 19.78% |
-| negative | 3,506 | 20.03% |
-| missing | 297 | 1.70% |
+Streamlit 데모는 무신사 상품 6710476의 후기 171건을 미리 분석해 저장한 결과를 보여 줍니다. 전체 감성은 KoELECTRA로 분류했고, 속성·감성·근거는 Gemini(`gemini-3.5-flash-lite`)로 추출했습니다. 속성까지 KoELECTRA로 분석하는 Windows 앱의 기본 모드와 구성이 다릅니다.
 
-Aspect별 부정률 상위 항목:
+- 전체 감성: 긍정 153건, 중립 12건, 부정 6건
+- 모델이 분류한 건수이며 사람이 정답을 확인한 결과가 아닙니다. 리뷰 원문과 리뷰 ID는 포함하지 않습니다.
 
-| Aspect | 부정률 |
-|---|---:|
-| 냄새 | 91.91% |
-| 마감 | 75.39% |
-| 품질 | 67.26% |
-| 사이즈 | 49.43% |
-| 길이 | 46.21% |
+## 정책 기반 고객 응대
 
-- 평균 리뷰 길이는 68.92자, 중앙값은 57자입니다.
-- 리뷰당 평균 Aspect 수는 3.62개입니다.
-- Aspect 감성에서 neutral은 5.00%로 희소합니다.
+배송·취소·교환·반품·환불에 관한 가상 쇼핑몰 정책 16개 조항을 작성했습니다. 초기 구현은 TF-IDF로 관련 정책 조항 검색 → Qwen2.5 14B로 답변 초안 작성 순서로 학교 서버에서 동작했습니다(검색 기반 RAG). 문의 40건 중 37건에서 초안 작성 또는 상담사 전달 경로가 기준과 일치했습니다. 이 수치는 처리 경로 평가이며 답변 내용의 정확도가 아닙니다. 기준 경로는 AI가 작성했고 사람이 검토하지 않은 개발용 기준입니다. 자세한 결과는 [CS 처리 경로 평가 보고서](reports/cs_route_eval/COMPLETION_REPORT.md)에 있습니다.
 
-위 결과는 전체 여성의류 데이터에 대한 통계이며 특정 상품 하나의 문제로 단정할 수 없습니다. 자세한 결과는 [`reports/eda_report.md`](reports/eda_report.md)에서 확인할 수 있습니다.
+공개 웹 데모는 학교 GPU 서버를 상시 운영하지 않고 시연할 수 있도록 Gemini API를 사용합니다. 정책이 16개 조항으로 짧아 별도 검색 없이 전체 조항을 문의와 함께 전달합니다. Gemini가 답변 초안·근거 조항 번호·인용문을 반환하면, 코드가 인용 근거가 정책 원문에 있는지 확인합니다. 상담사가 초안을 검토한 뒤 답변을 게시합니다. 주문 확인이 필요하거나 근거가 부족한 문의는 상담사가 직접 처리합니다.
 
-## 8. 데이터 분할
+## 데이터
 
-AI Hub Training 데이터만 이용해 모델 개발용 Train/Dev를 만들고, AI Hub Validation은 최종 Test로 보존했습니다. 전체 감성이 존재하는 Training 리뷰는 감성 계층별로 약 90%/10% 분리했으며 `random_state=42`를 사용했습니다.
+<데이터 1> AI Hub 속성기반 감정분석 데이터: 쇼핑몰 > 패션 > 여성의류
 
-| 모델 split | 전체 감성 리뷰 | Aspect 행 | 원본 split |
-|---|---:|---:|---|
-| Train | 13,706 | 50,407 | Training |
-| Dev | 1,523 | 5,494 | Training |
-| Test | 1,974 | 7,451 | Validation |
+- 리뷰 17,500건: AI Hub Training 15,500건, Validation 2,000건
+- 속성 라벨 63,352행, 속성 유형 18개
+- Training을 Train/Dev로 나누고 Validation은 별도 Test로 보존했습니다. 같은 리뷰의 속성 행들은 동일한 분할에 배치했습니다. 전체 감성 라벨이 없는 297건은 임의로 채우지 않았습니다.
+- AI Hub 원본 ZIP, 전처리 CSV, 실사용 HAR 및 고객 원문, 모델 가중치는 공개 대상에서 제외합니다. AI Hub 데이터는 [AI Hub](https://www.aihub.or.kr)에서 직접 신청해 받아야 합니다.
 
-Aspect 데이터는 행 단위로 무작위 분할하지 않았습니다. `review_id`를 먼저 나눈 후 같은 리뷰의 모든 Aspect 행을 동일 split에 배치했습니다.
+자세한 검증과 분포는 [데이터 검증 보고서](reports/data_validation_report.md)와 [EDA 보고서](reports/eda_report.md)에 있습니다.
 
-- Train / Dev review_id overlap: 0
-- Train / Test review_id overlap: 0
-- Dev / Test review_id overlap: 0
-
-## 9. 프로젝트 구조
+## 저장소 구조
 
 ```text
-Review Agent/
-├── README.md
-├── requirements.txt
-├── .gitignore
 ├── src/
-│   ├── preprocessing/
-│   │   ├── __init__.py
-│   │   └── load_aihub.py
-│   └── analysis/
-│       ├── __init__.py
-│       └── eda_reviews.py
-└── reports/
-    ├── data_validation_report.md
-    ├── eda_report.md
-    └── figures/
-        ├── 01_sentiment_distribution.png
-        ├── 02_review_length_distribution.png
-        ├── 03_review_score_distribution.png
-        ├── 04_aspect_frequency.png
-        ├── 05_aspect_sentiment_distribution.png
-        ├── 06_aspect_negative_rate.png
-        └── 07_aspects_per_review.png
+│   ├── preprocessing/load_aihub.py      # AI Hub 원천·라벨 ZIP → 리뷰·속성 CSV
+│   ├── analysis/                        # EDA, 속성 구간 라벨 점검
+│   ├── llm_insight/                     # Qwen2.5 리뷰 분석 실험
+│   └── models/
+│       ├── baseline_*.py                # TF-IDF + 로지스틱 회귀 (v1, v2)
+│       ├── transformer/                 # KLUE-BERT·KoELECTRA 파인튜닝
+│       ├── aspect_extraction/           # 속성 구간 탐지 v1
+│       ├── aspect_extraction_v2/        # CharBoundaryExtractor v2
+│       └── llm_absa/                    # LLM 속성 감성 분석 실험
+├── desktop_review/                      # Windows 앱 화면·실행 소스
+├── scripts/                             # HAR 변환, 분석 실행, HTML 리포트 생성
+├── installer/                           # Setup.exe 빌드 스크립트
+├── streamlit_cloud_demo_20261108/       # Streamlit 웹 데모, 가상 정책 16개 조항
+├── configs/                             # LLM 실험·리포트 설정
+├── examples/synthetic_reviews.jsonl     # 합성 리뷰 18건
+├── tests/
+├── reports/
+│   ├── data_validation_report.md
+│   ├── eda_report.md
+│   ├── baseline/  baseline_v2/          # TF-IDF 실험 결과
+│   ├── transformer/  transformer_v2/    # Transformer 실험 결과·오류 분석
+│   ├── aspect_extraction*/              # 속성 구간 탐지 결과·점검
+│   ├── llm_absa/  llm_insight_prototype/  # LLM 실험 결과
+│   ├── absa_method_review/              # 속성 감성 분석 방법 검토
+│   ├── dev68_comparison/                # 5개 시스템 비교 근거
+│   ├── cs_route_eval/                   # CS 처리 경로 평가
+│   └── figures/                         # EDA·혼동행렬·비교 그림
+├── requirements.txt
+└── requirements-llm-insight.txt
 ```
 
-`.venv/`, `Women's clothing data/`, `data/processed/`, `data/model/`과 향후 모델 가중치는 Git에서 제외됩니다.
+## 공개 코드 실행
 
-## 10. 현재 진행상황
+전처리와 탐색적 데이터 분석(EDA)은 저장소 루트에서 실행합니다. AI Hub에서 받은 원천·라벨 ZIP은 `Women's clothing data/Training/`과 `Women's clothing data/Validation/` 아래에 각각 `01.원천데이터/`, `02.라벨링데이터/` 구조로 둡니다. ZIP을 수동으로 풀 필요는 없습니다.
 
-- [x] 프로젝트 기획
-- [x] AI Hub 리뷰 데이터 확보
-- [x] 데이터 구조 분석
-- [x] 데이터 전처리
-- [x] 데이터 검증
-- [x] EDA
-- [x] Train / Dev / Test 구성
-- [x] TF-IDF Baseline 모델
-- [ ] 한국어 사전학습 모델 비교
-- [ ] LLM Review Analyzer
-- [ ] 상품별 리뷰 분석
-- [ ] Trend / Issue Detection
-- [ ] Insight Agent
-- [ ] 가상 쇼핑몰 데이터 구성
-- [ ] 정책 RAG
-- [ ] CS Agent
-- [ ] Orchestrator
-- [ ] Seller Dashboard
-- [ ] 실제 쇼핑몰 API 연동
-
-## 11. 실행 환경
+<코드 1> 전처리·EDA 실행 (Linux)
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-현재 고정된 직접 의존성은 `pandas`, `openpyxl`, `matplotlib`, `scikit-learn`, `joblib`입니다.
-
-## 12. 실행 방법
-
-프로젝트 루트에서 실행합니다.
-
-전처리:
-
-```bash
+python -m pip install numpy pandas openpyxl matplotlib
 python src/preprocessing/load_aihub.py
-```
-
-EDA 및 모델 평가용 split 생성:
-
-```bash
 python src/analysis/eda_reviews.py
 ```
 
-전처리 코드는 다음 원본 경로 구조를 기대합니다.
-
-```text
-Women's clothing data/
-├── Training/
-│   ├── 01.원천데이터/*.zip
-│   └── 02.라벨링데이터/*.zip
-└── Validation/
-    ├── 01.원천데이터/*.zip
-    └── 02.라벨링데이터/*.zip
-```
-
-AI Hub 원본 ZIP과 실행으로 생성되는 데이터는 `.gitignore`에 의해 추적되지 않습니다.
-
-## 13. 다음 개발 단계
-
-TF-IDF + Logistic Regression 기반 Overall Sentiment 및 gold Aspect Sentiment Baseline을 구축했습니다.
-Word(A), Character(B), Combined(C)를 Dev Macro F1으로 비교했고 두 과제 모두 Character(B)를 선택했습니다.
-Overall Dev Macro F1은 0.7372, Aspect Dev Macro F1은 0.6948입니다. Test 예측·평가는 수행하지 않았습니다.
-Aspect 모델은 주어진 Aspect와 구절의 감성을 분류하며 Aspect Detection은 구현하지 않았습니다.
-
-상세 결과: [Baseline Summary](reports/baseline/baseline_summary.md).
+<코드 2> 감성 분류 실험
 
 ```bash
-python src/models/baseline_sentiment.py
-python src/models/baseline_aspect_sentiment.py
+python -m pip install -r requirements.txt
+python src/models/baseline_v2_sentiment.py
+python src/models/baseline_v2_aspect_sentiment.py
 ```
 
-선택 모델과 원문 오류 표본은 Git 제외 경로 `models/baseline/`에 저장됩니다.
-재실행하면 해당 로컬 모델과 Baseline 보고서가 갱신됩니다.
-다음 단계는 **Dev 오류 표본 수동 검토와 중립·저빈도 클래스 개선**입니다.
+Transformer 학습은 GPU가 필요하며 실행 순서와 주의 사항은 [Transformer 실행 안내](reports/transformer/RUNNING.md)를 참고하세요.
 
-### TF-IDF Baseline 개선 실험 (v2)
-
-각 과제에서 6개 후보만 비교하는 순차 ablation을 완료했습니다. 모든 선택은 Dev Macro F1 기준입니다.
-
-| 과제 | v1 Macro F1 | best v2 Macro F1 | 절대 개선 | 최종 TF-IDF 설정 |
-|---|---:|---:|---:|---|
-| Overall | 0.737183 | 0.750458 | +1.3275%p | Character (2,4), mild weighting, raw |
-| Aspect | 0.694818 | 0.708290 | +1.3472%p | 기존 aspect + aspect_text, Character (2,5), mild weighting, 최소 정규화 |
-
-두 과제의 최종 추천은 v2입니다. Aspect 전체 리뷰 문맥 추가는 이번 실험에서 성능을 낮췄습니다.
-Aspect neutral F1은 0.3781→0.3683으로 소폭 하락했으므로 neutral이 해결됐다고 해석하지 않습니다.
-v1·데이터는 보존했고 Test 예측·평가는 하지 않았습니다. Transformer와 Aspect Detection은 아직 구현하지 않았습니다.
-
-상세 결과: [v1 vs v2 비교](reports/baseline_v2/baseline_v1_vs_v2.md).
-
-현재 서버 프로젝트 경로는 `~/ecommerce-review-cs-agent`입니다. 이동 전 경로가 남은 활성화 스크립트에 의존하지 않도록 다음처럼 프로젝트 Python을 직접 실행할 수 있습니다.
+<코드 3> Streamlit 데모
 
 ```bash
-cd ~/ecommerce-review-cs-agent
-.venv/bin/python src/models/baseline_v2_sentiment.py
-.venv/bin/python src/models/baseline_v2_aspect_sentiment.py
+cd streamlit_cloud_demo_20261108
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-v2 모델과 원문 오류 표본은 `models/baseline_v2/`에 로컬 저장하며 Git에서 제외됩니다.
-재실행은 v2 산출물을 갱신합니다. 다음 한국어 모델 비교는 Overall Macro F1 > 0.750458,
-Aspect Macro F1 > 0.708290을 기준으로 하되 neutral과 저빈도 Aspect도 함께 평가할 예정입니다.
+상품 리포트와 저장된 상담 시연은 API 키 없이 볼 수 있습니다. Gemini 초안 기능의 설정은 [데모 안내](streamlit_cloud_demo_20261108/README.md)와 [설정 예시](streamlit_cloud_demo_20261108/.streamlit/secrets.toml.example)를 참고하세요.
 
-향후에는 다음 순서로 확장할 예정입니다.
+Windows 앱의 구성과 필요한 모델 파일은 [앱 안내](desktop_review/README.md)에 있습니다.
 
-```text
-Baseline
-  → 한국어 사전학습 모델
-  → LLM
-  → Review Analyzer
-  → Insight Agent
-  → RAG CS Agent
-```
+보고서의 `<project_root>`, `<gpu_uuid>` 등은 실험 서버의 경로와 장치 번호를 가린 표시입니다. 보고서가 언급하는 `models/`와 `data/`의 파일은 공개하지 않습니다.
+
+## 한계와 향후 과제
+
+- 5개 시스템 비교는 68건의 작은 Dev 표본 결과입니다. 보존한 AI Hub Test 2,000건으로 최종 평가가 필요합니다.
+- 실제 무신사 후기에 대해서는 속성 누락·오탐·감성 오류를 사람 라벨로 검증하지 않았습니다.
+- CS 초안은 처리 경로만 정량 평가했습니다. 실제 정책에서 답변의 정책 준수와 근거 적절성 평가가 필요합니다.
