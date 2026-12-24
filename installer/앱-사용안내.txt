@@ -1,0 +1,20 @@
+이커머스 후기 분석 — 무신사 HAR 또는 CSV
+
+1. 시작 메뉴에서 ‘이커머스 후기 분석’을 엽니다.
+2. ‘후기 파일 선택’으로 무신사 후기 응답 본문이 포함된 HAR 또는 기존 CSV를 선택합니다.
+3. ‘KoELECTRA 오프라인 분석’을 선택하고 ‘실행’을 누릅니다.
+4. 분석이 완료되면 브라우저에서 리포트를 확인합니다. ‘HTML 리포트 열기’로 다시 열 수 있습니다.
+
+HAR는 앱이 자동으로 CSV로 변환합니다. 원본 HAR는 수정하지 않습니다.
+후기 응답이 일부만 담겼다면 앱이 수집 건수와 페이지 수를 안내합니다.
+표본 분석이 필요한 경우에만 ‘HAR에 포함된 일부 후기만 분석 허용’을 선택하세요.
+HAR 기준 전체/부분 수집 여부는 리포트에 표시됩니다.
+
+CSV 입력 열: product_id,page,review_id,review_text (UTF-8).
+이 앱은 상품 URL에서 후기를 자동으로 수집하지 않습니다.
+HAR 입력은 오프라인 모드 전용이며 앱은 HAR 원본을 전송하지 않습니다.
+
+결과 위치: %LOCALAPPDATA%\EcommerceReviewTool\reports\report-…\
+전달용 HTML/JSON은 delivery 폴더에 있습니다.
+HAR에서 가져온 원문 CSV는 analysis\inputs\imported-reviews.csv에 있습니다.
+외부에 리포트를 전달할 때는 delivery의 파일만 사용하세요.

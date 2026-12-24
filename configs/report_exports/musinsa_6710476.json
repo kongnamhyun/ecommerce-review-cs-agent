@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "product_id": "6710476",
+  "review_count": 171,
+  "csv_sha256": "0713c9d2b068a3fc4101cb4d12a12007500fdf890124d04f6f9d8b0ae8068a2f",
+  "public_report": "models/llm_insight_prototype/musinsa_6710476_report_20261118/automatic_summary_v1_20261118/continuation_20261119/group_recovery_20261119/missing_observation_repair/write_recovery_20261119/final_summary_20261119/public_report.json",
+  "public_report_sha256": "e0ef39a1f8560325b8632ee0d3e4c246b7496321a4b38b839269039644bf4b68"
+}
