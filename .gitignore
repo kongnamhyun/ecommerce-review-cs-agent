@@ -9,6 +9,7 @@ __pycache__/
 # Environment / secrets
 .env
 .env.*
+.streamlit/secrets.toml
 *.key
 *.pem
 
@@ -25,8 +26,7 @@ Women's clothing data/
 *.zip
 
 # Processed datasets
-data/processed/
-data/model/
+/data/
 
 # Saved ML models
 /models/
@@ -36,9 +36,45 @@ data/model/
 *.pth
 *.bin
 *.safetensors
+*.ckpt
 checkpoints/
 
 # Logs / cache
 *.log
+*.sqlite*
 .cache/
 .ipynb_checkpoints/
+
+# Collected reviews and installer build outputs
+*.har
+*.bak
+*.exe
+/build/
+/dist/
+dist-setup/
+dist-exe/
+
+# Reports: AI Hub product names and review ID lists
+reports/llm_insight_prototype/product_review_counts.csv
+reports/llm_insight_prototype/selected_products.json
+reports/llm_insight_prototype/human_audit_sample.csv
+reports/llm_insight_prototype/checkpoint_3_5_v2/preparation_summary.json
+reports/aspect_extraction_v2/error_case_index.json
+reports/aspect_extraction_audit/representative_case_index.json
+
+# Reports: run status, environment snapshots and manifests
+reports/**/execution_status.json
+reports/**/run_status.json
+reports/**/progress.json
+reports/**/*_progress.json
+reports/**/*_oom.json
+reports/**/*_manifest.json
+reports/**/preflight.json
+reports/**/runtime_observation.json
+reports/**/dev_execution_summary.json
+reports/**/smoke_test_summary.json
+reports/**/dedicated_environment.json
+reports/**/protection_verification.json
+reports/**/completion_details.json
+reports/**/audit_run.json
+reports/**/preservation_*.json
