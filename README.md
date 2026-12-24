@@ -7,6 +7,11 @@
 | Windows 후기 분석 앱 | 무신사 리뷰 HAR 또는 CSV | 리뷰 전체 감성, 18개 속성별 감성 집계, 원문 근거 요약을 담은 HTML 리포트 |
 | Streamlit 웹 데모 | 사전 분석 상품 선택 또는 가상 고객 문의 | 상품별 리뷰 리포트 또는 정책 조항·인용을 포함한 고객 응대 초안 |
 
+## 프로젝트 기록과 발표 자료
+
+- 주차별 개발 기록(Notion): https://app.notion.com/p/3ddff9a7d739807681dad87bd5edfc94
+- 최종 발표 자료: [docs/final_presentation.pdf](docs/final_presentation.pdf)
+
 이 저장소에는 전처리·EDA·모델 실험 코드, Windows 앱 소스, Streamlit 데모, 평가 근거 보고서가 있습니다.
 
 - **Streamlit 데모**는 저장소만으로 실행할 수 있습니다. Gemini 초안 기능에는 API 키가 필요합니다.
@@ -111,6 +116,7 @@ Streamlit 데모는 무신사 상품 6710476의 후기 171건을 미리 분석�
 ├── streamlit_cloud_demo_20261108/       # Streamlit 웹 데모, 가상 정책 16개 조항
 ├── configs/                             # LLM 실험·리포트 설정
 ├── examples/synthetic_reviews.jsonl     # 합성 리뷰 18건
+├── docs/final_presentation.pdf          # 최종 발표 자료
 ├── tests/
 ├── reports/
 │   ├── data_validation_report.md
