@@ -1,8 +1,8 @@
 {
-  "python": "/home/a202192019/ecommerce-review-cs-agent/.venv/bin/python",
+  "python": "<project_root>/.venv/bin/python",
   "gpu": {
     "physical_gpu": "3",
-    "nvidia_smi": "0, GPU-91fcd142-3194-3d12-cd38-8bf19a53471e, NVIDIA A100-PCIE-40GB, 11750, 40960, 39\n1, GPU-6b30428b-75bf-71a8-3f01-f75579a72080, NVIDIA A100-PCIE-40GB, 21497, 40960, 44\n2, GPU-614d16c5-d6aa-b774-ee5e-a3a20ea3aa20, NVIDIA A100-PCIE-40GB, 9519, 40960, 65\n3, GPU-e56265ed-69de-738b-d683-52fbf895e538, NVIDIA A100-PCIE-40GB, 5681, 40960, 44\n",
+    "nvidia_smi": "0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 11750, 40960, 39\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 21497, 40960, 44\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 9519, 40960, 65\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 5681, 40960, 44\n",
     "name": "NVIDIA A100-PCIE-40GB",
     "total_bytes": 42298834944,
     "torch": "2.6.0+cu118",

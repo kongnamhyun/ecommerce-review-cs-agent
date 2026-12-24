@@ -5,7 +5,7 @@
   "task": "aspect",
   "gpu_start": {
     "physical_gpu": "3",
-    "nvidia_smi": "0, GPU-91fcd142-3194-3d12-cd38-8bf19a53471e, NVIDIA A100-PCIE-40GB, 11748, 40960, 22\n1, GPU-6b30428b-75bf-71a8-3f01-f75579a72080, NVIDIA A100-PCIE-40GB, 20497, 40960, 31\n2, GPU-614d16c5-d6aa-b774-ee5e-a3a20ea3aa20, NVIDIA A100-PCIE-40GB, 8497, 40960, 35\n3, GPU-e56265ed-69de-738b-d683-52fbf895e538, NVIDIA A100-PCIE-40GB, 4657, 40960, 22\n",
+    "nvidia_smi": "0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 11748, 40960, 22\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 20497, 40960, 31\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 8497, 40960, 35\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 4657, 40960, 22\n",
     "name": "NVIDIA A100-PCIE-40GB",
     "total_bytes": 42298834944,
     "torch": "2.6.0+cu118",
@@ -18,7 +18,7 @@
       "epoch": 1,
       "gpu": {
         "physical_gpu": "3",
-        "nvidia_smi": "0, GPU-91fcd142-3194-3d12-cd38-8bf19a53471e, NVIDIA A100-PCIE-40GB, 11746, 40960, 26\n1, GPU-6b30428b-75bf-71a8-3f01-f75579a72080, NVIDIA A100-PCIE-40GB, 20501, 40960, 28\n2, GPU-614d16c5-d6aa-b774-ee5e-a3a20ea3aa20, NVIDIA A100-PCIE-40GB, 8497, 40960, 23\n3, GPU-e56265ed-69de-738b-d683-52fbf895e538, NVIDIA A100-PCIE-40GB, 7664, 40960, 21\n",
+        "nvidia_smi": "0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 11746, 40960, 26\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 20501, 40960, 28\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 8497, 40960, 23\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 7664, 40960, 21\n",
         "name": "NVIDIA A100-PCIE-40GB",
         "total_bytes": 42298834944,
         "torch": "2.6.0+cu118",
@@ -31,7 +31,7 @@
       "epoch": 2,
       "gpu": {
         "physical_gpu": "3",
-        "nvidia_smi": "0, GPU-91fcd142-3194-3d12-cd38-8bf19a53471e, NVIDIA A100-PCIE-40GB, 11748, 40960, 25\n1, GPU-6b30428b-75bf-71a8-3f01-f75579a72080, NVIDIA A100-PCIE-40GB, 20497, 40960, 37\n2, GPU-614d16c5-d6aa-b774-ee5e-a3a20ea3aa20, NVIDIA A100-PCIE-40GB, 8495, 40960, 40\n3, GPU-e56265ed-69de-738b-d683-52fbf895e538, NVIDIA A100-PCIE-40GB, 7662, 40960, 68\n",
+        "nvidia_smi": "0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 11748, 40960, 25\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 20497, 40960, 37\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 8495, 40960, 40\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 7662, 40960, 68\n",
         "name": "NVIDIA A100-PCIE-40GB",
         "total_bytes": 42298834944,
         "torch": "2.6.0+cu118",
@@ -44,7 +44,7 @@
       "epoch": 3,
       "gpu": {
         "physical_gpu": "3",
-        "nvidia_smi": "0, GPU-91fcd142-3194-3d12-cd38-8bf19a53471e, NVIDIA A100-PCIE-40GB, 11748, 40960, 26\n1, GPU-6b30428b-75bf-71a8-3f01-f75579a72080, NVIDIA A100-PCIE-40GB, 20497, 40960, 26\n2, GPU-614d16c5-d6aa-b774-ee5e-a3a20ea3aa20, NVIDIA A100-PCIE-40GB, 8499, 40960, 26\n3, GPU-e56265ed-69de-738b-d683-52fbf895e538, NVIDIA A100-PCIE-40GB, 7664, 40960, 36\n",
+        "nvidia_smi": "0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 11748, 40960, 26\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 20497, 40960, 26\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 8499, 40960, 26\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 7664, 40960, 36\n",
         "name": "NVIDIA A100-PCIE-40GB",
         "total_bytes": 42298834944,
         "torch": "2.6.0+cu118",

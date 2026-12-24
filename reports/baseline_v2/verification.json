@@ -1,5 +1,5 @@
 {
-  "python": "/home/a202192019/ecommerce-review-cs-agent/.venv/bin/python",
+  "python": "<project_root>/.venv/bin/python",
   "tasks": {
     "overall": {
       "macro_f1_independently_verified": 0.7504581725781366,

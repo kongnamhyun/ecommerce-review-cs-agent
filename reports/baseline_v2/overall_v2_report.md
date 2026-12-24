@@ -2,7 +2,7 @@
 
 ## 환경과 보존
 
-Python: `/home/a202192019/ecommerce-review-cs-agent/.venv/bin/python`. 패키지: {'scikit-learn': '1.9.0', 'pandas': '3.0.5', 'numpy': '2.5.2', 'scipy': '1.18.1', 'joblib': '1.6.0'}. v1과 모든 데이터 SHA-256 불변 확인. Test는 구조·ID 확인만 수행, 예측/평가 없음.
+Python: `<project_root>/.venv/bin/python`. 패키지: {'scikit-learn': '1.9.0', 'pandas': '3.0.5', 'numpy': '2.5.2', 'scipy': '1.18.1', 'joblib': '1.6.0'}. v1과 모든 데이터 SHA-256 불변 확인. Test는 구조·ID 확인만 수행, 예측/평가 없음.
 
 ## v1 설정
 

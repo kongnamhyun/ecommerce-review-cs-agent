@@ -40,7 +40,7 @@
 
 Dev Macro F1 하락 epoch: []. 과적합 가능성 또는 학습 변동으로 해석하며 단일 seed로 확정하지 않는다. 최적 epoch=3. TF-IDF 대비 개선 +0.056918 (+5.6918%p).
 
-GPU 시작 상태: {'physical_gpu': '3', 'nvidia_smi': '0, GPU-91fcd142-3194-3d12-cd38-8bf19a53471e, NVIDIA A100-PCIE-40GB, 11746, 40960, 31\n1, GPU-6b30428b-75bf-71a8-3f01-f75579a72080, NVIDIA A100-PCIE-40GB, 21497, 40960, 0\n2, GPU-614d16c5-d6aa-b774-ee5e-a3a20ea3aa20, NVIDIA A100-PCIE-40GB, 9519, 40960, 46\n3, GPU-e56265ed-69de-738b-d683-52fbf895e538, NVIDIA A100-PCIE-40GB, 5681, 40960, 55\n', 'name': 'NVIDIA A100-PCIE-40GB', 'total_bytes': 42298834944, 'torch': '2.6.0+cu118', 'cuda': '11.8', 'cuda_available': True, 'bf16': True}. max_length=128, batch=32, precision=bf16. 학습 시간은 3 epoch 학습·Dev·저장을 포함하며 다운로드·tokenization은 제외한다. Peak allocated는 다른 프로세스 사용량을 제외한다. Checkpoint: `models/transformer/klue_bert/overall/batch_32/best`.
+GPU 시작 상태: {'physical_gpu': '3', 'nvidia_smi': '0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 11746, 40960, 31\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 21497, 40960, 0\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 9519, 40960, 46\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 5681, 40960, 55\n', 'name': 'NVIDIA A100-PCIE-40GB', 'total_bytes': 42298834944, 'torch': '2.6.0+cu118', 'cuda': '11.8', 'cuda_available': True, 'bf16': True}. max_length=128, batch=32, precision=bf16. 학습 시간은 3 epoch 학습·Dev·저장을 포함하며 다운로드·tokenization은 제외한다. Peak allocated는 다른 프로세스 사용량을 제외한다. Checkpoint: `models/transformer/klue_bert/overall/batch_32/best`.
 
 TF-IDF 오류 수정 148행, TF-IDF 정답 악화 85행. 원문은 Git 제외 checkpoint 인접 JSON에만 저장.
 
@@ -91,7 +91,7 @@ TF-IDF 오류 수정 148행, TF-IDF 정답 악화 85행. 원문은 Git 제외 ch
 
 Dev Macro F1 하락 epoch: [2, 3]. 과적합 가능성 또는 학습 변동으로 해석하며 단일 seed로 확정하지 않는다. 최적 epoch=1. TF-IDF 대비 개선 +0.057177 (+5.7177%p).
 
-GPU 시작 상태: {'physical_gpu': '3', 'nvidia_smi': '0, GPU-91fcd142-3194-3d12-cd38-8bf19a53471e, NVIDIA A100-PCIE-40GB, 11746, 40960, 8\n1, GPU-6b30428b-75bf-71a8-3f01-f75579a72080, NVIDIA A100-PCIE-40GB, 21145, 40960, 8\n2, GPU-614d16c5-d6aa-b774-ee5e-a3a20ea3aa20, NVIDIA A100-PCIE-40GB, 8501, 40960, 9\n3, GPU-e56265ed-69de-738b-d683-52fbf895e538, NVIDIA A100-PCIE-40GB, 4661, 40960, 7\n', 'name': 'NVIDIA A100-PCIE-40GB', 'total_bytes': 42298834944, 'torch': '2.6.0+cu118', 'cuda': '11.8', 'cuda_available': True, 'bf16': True}. max_length=128, batch=32, precision=bf16. 학습 시간은 3 epoch 학습·Dev·저장을 포함하며 다운로드·tokenization은 제외한다. Peak allocated는 다른 프로세스 사용량을 제외한다. Checkpoint: `models/transformer/koelectra/overall/batch_32/best`.
+GPU 시작 상태: {'physical_gpu': '3', 'nvidia_smi': '0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 11746, 40960, 8\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 21145, 40960, 8\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 8501, 40960, 9\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 4661, 40960, 7\n', 'name': 'NVIDIA A100-PCIE-40GB', 'total_bytes': 42298834944, 'torch': '2.6.0+cu118', 'cuda': '11.8', 'cuda_available': True, 'bf16': True}. max_length=128, batch=32, precision=bf16. 학습 시간은 3 epoch 학습·Dev·저장을 포함하며 다운로드·tokenization은 제외한다. Peak allocated는 다른 프로세스 사용량을 제외한다. Checkpoint: `models/transformer/koelectra/overall/batch_32/best`.
 
 TF-IDF 오류 수정 149행, TF-IDF 정답 악화 91행. 원문은 Git 제외 checkpoint 인접 JSON에만 저장.
 

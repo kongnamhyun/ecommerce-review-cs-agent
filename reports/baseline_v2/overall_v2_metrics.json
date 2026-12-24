@@ -1,6 +1,6 @@
 {
   "task": "overall",
-  "python": "/home/a202192019/ecommerce-review-cs-agent/.venv/bin/python",
+  "python": "<project_root>/.venv/bin/python",
   "versions": {
     "scikit-learn": "1.9.0",
     "pandas": "3.0.5",
