@@ -1,0 +1,19 @@
+{
+  "status": "complete_verified",
+  "config_fingerprint": "7c2e87fd7b385b86ac483d3e1b476275a4919a187fe342a5e597de086306c73e",
+  "best_checkpoint_sha256": "f8e3a9e4a158e2f772692071e848cf673768c0dae7bbae09ec237b3f3439f1c3",
+  "best_checkpoint_epoch": 3,
+  "best_checkpoint_reload_identical": true,
+  "dev_reviews": 1541,
+  "journal_rows": 1541,
+  "duplicate_review_ids": 0,
+  "duplicate_prediction_tuples": 0,
+  "coordinate_roundtrip_failures": 0,
+  "metrics_recalculated": true,
+  "pipeline_metrics_recalculated": true,
+  "protected_original_manifest_entries": 288,
+  "protected_existing_changes": [],
+  "public_raw_review_leaks": 0,
+  "git_diff_check": true,
+  "test_accessed_or_evaluated": false
+}

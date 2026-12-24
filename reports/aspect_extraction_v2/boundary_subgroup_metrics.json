@@ -1,0 +1,39 @@
+{
+  "status": "verified",
+  "scope": "coordinate-resolved Dev only",
+  "matching": "strict maximum one-to-one within review and subgroup",
+  "groups": {
+    "token_boundary_exact": {
+      "support": 4486,
+      "tp": 2278,
+      "fn": 2208,
+      "recall": 0.5078020508247882
+    },
+    "whitespace_or_uncovered_boundary": {
+      "support": 945,
+      "tp": 0,
+      "fn": 945,
+      "recall": 0.0
+    },
+    "inside_token_boundary": {
+      "support": 15,
+      "tp": 0,
+      "fn": 15,
+      "recall": 0.0
+    },
+    "other_offset_boundary": {
+      "support": 10,
+      "tp": 0,
+      "fn": 10,
+      "recall": 0.0
+    }
+  },
+  "token_adjusted": {
+    "support": 970,
+    "tp": 0,
+    "fn": 970,
+    "recall": 0.0
+  },
+  "prediction_reviews": 1541,
+  "test_accessed": false
+}

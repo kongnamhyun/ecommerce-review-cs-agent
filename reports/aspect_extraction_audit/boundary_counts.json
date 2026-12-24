@@ -1,0 +1,56 @@
+{
+  "train": {
+    "reviews": 13950,
+    "annotations": 50407,
+    "match_status": {
+      "exact_unique": 49799,
+      "normalized_unique": 406,
+      "unmatched": 128,
+      "multiple": 74
+    },
+    "unresolved_reviews": 183,
+    "coordinate_resolved_reviews": 13767,
+    "window_unrepresentable_annotations_coordinate_resolved_reviews": 8265,
+    "window_representable_annotations_coordinate_resolved_reviews": 41263,
+    "window_unrepresentable_annotations_all_matched": 8400,
+    "unrepresentable_primary_reason": {
+      "end_inside_token": 113,
+      "both_inside_token": 35,
+      "start_inside_token": 106,
+      "whitespace_or_uncovered_boundary": 8077,
+      "other_offset_boundary": 69
+    },
+    "baseline_usable_reviews": 8323,
+    "baseline_excluded_token_reviews": 5444,
+    "collateral_representable_annotations_lost_with_train_token_exclusion": 14113,
+    "unconstrained_but_span_limited_annotations": 0,
+    "representable_capacity_coordinate_resolved": 0.8331246971410111
+  },
+  "dev": {
+    "reviews": 1550,
+    "annotations": 5494,
+    "match_status": {
+      "exact_unique": 5441,
+      "multiple": 3,
+      "normalized_unique": 44,
+      "unmatched": 6
+    },
+    "unresolved_reviews": 9,
+    "coordinate_resolved_reviews": 1541,
+    "window_unrepresentable_annotations_coordinate_resolved_reviews": 970,
+    "window_representable_annotations_coordinate_resolved_reviews": 4486,
+    "window_unrepresentable_annotations_all_matched": 976,
+    "unrepresentable_primary_reason": {
+      "whitespace_or_uncovered_boundary": 951,
+      "other_offset_boundary": 10,
+      "end_inside_token": 6,
+      "start_inside_token": 7,
+      "both_inside_token": 2
+    },
+    "baseline_usable_reviews": 1541,
+    "baseline_excluded_token_reviews": 0,
+    "collateral_representable_annotations_lost_with_train_token_exclusion": 0,
+    "unconstrained_but_span_limited_annotations": 0,
+    "representable_capacity_coordinate_resolved": 0.8222140762463344
+  }
+}

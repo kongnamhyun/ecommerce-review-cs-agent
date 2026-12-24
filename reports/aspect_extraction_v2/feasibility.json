@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "progression_allowed": true,
+  "gold_oracle": {
+    "train_proposal_recall": 1.0,
+    "train_refinement_candidate_recall": 0.9993740914230335,
+    "dev_proposal_recall": 1.0,
+    "dev_refinement_candidate_recall": 0.9994501466275659
+  },
+  "v1_predicted_proposals_on_dev": {
+    "gold": 5456,
+    "exact_rough_matches": 3213,
+    "exact_rough_coverage": 0.5888929618768328,
+    "within_refinement_range_matches": 3659,
+    "within_refinement_range_coverage": 0.6706378299120235,
+    "matching": "maximum one-to-one within review and aspect"
+  },
+  "repeat_overlap_preserved": true,
+  "original_gold_unchanged": true,
+  "test_accessed": false
+}

@@ -1,0 +1,90 @@
+{
+  "model_id": "monologg/koelectra-base-v3-discriminator",
+  "revision": "68b30cd259f34a4b5aa8786392612ba2a2617fcc",
+  "snapshot": "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/snapshots/68b30cd259f34a4b5aa8786392612ba2a2617fcc",
+  "candidate_radius_selection": {
+    "rule": "smallest of [2,4,8,16,32] covering >=99.9% coordinate-resolved Train annotations",
+    "coverage_by_radius": {
+      "2": 0.9967695041188822,
+      "4": 0.9980818930705864,
+      "8": 0.9989097076401228,
+      "16": 0.9993740914230335,
+      "32": 0.9998182846066871
+    },
+    "selected_radius": 16,
+    "train_abs_delta_percentiles": {
+      "50": 0.0,
+      "95": 1.0,
+      "99": 1.0,
+      "99.9": 5.0,
+      "100": 83.0
+    }
+  },
+  "splits": {
+    "train": {
+      "total_reviews": 13950,
+      "total_annotations": 50407,
+      "coordinate_resolved_reviews": 13767,
+      "coordinate_resolved_annotations": 49528,
+      "location_excluded_reviews": 183,
+      "location_excluded_annotations": 879,
+      "match_status": {
+        "exact_unique": 49799,
+        "normalized_unique": 406,
+        "unmatched": 128,
+        "multiple": 74
+      },
+      "proposal_supervised_annotations": 49528,
+      "refinement_supervised_annotations": 49497,
+      "masked_refinement_annotations": 31,
+      "masked_proposal_annotations": 0,
+      "supervision_reason": {
+        "fully_supervised": 49497,
+        "outside_refinement_radius": 31
+      },
+      "boundary_group": {
+        "exact_token_boundary": 41263,
+        "whitespace_or_inside_adjustment": 8265
+      },
+      "window_count": 13875,
+      "rough_token_length": {
+        "p95": 15.0,
+        "p99": 20.0,
+        "max": 33
+      }
+    },
+    "dev": {
+      "total_reviews": 1550,
+      "total_annotations": 5494,
+      "coordinate_resolved_reviews": 1541,
+      "coordinate_resolved_annotations": 5456,
+      "location_excluded_reviews": 9,
+      "location_excluded_annotations": 38,
+      "match_status": {
+        "exact_unique": 5441,
+        "multiple": 3,
+        "normalized_unique": 44,
+        "unmatched": 6
+      },
+      "proposal_supervised_annotations": 5456,
+      "refinement_supervised_annotations": 5453,
+      "masked_refinement_annotations": 3,
+      "masked_proposal_annotations": 0,
+      "supervision_reason": {
+        "fully_supervised": 5453,
+        "outside_refinement_radius": 3
+      },
+      "boundary_group": {
+        "exact_token_boundary": 4486,
+        "whitespace_or_inside_adjustment": 970
+      },
+      "window_count": 1558,
+      "rough_token_length": {
+        "p95": 15.0,
+        "p99": 20.0,
+        "max": 32
+      }
+    }
+  },
+  "test_accessed": false
+}

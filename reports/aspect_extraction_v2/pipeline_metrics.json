@@ -1,0 +1,289 @@
+{
+  "conditions": {
+    "unweighted": {
+      "checkpoint": "models/transformer/koelectra/aspect/batch_32/best",
+      "classifier_hashes": {
+        "model.safetensors": "4887444ea7686a7e1e2e7b8b3fcb93e029d2ee6305aff9089ae4b63808257efe"
+      },
+      "metrics": {
+        "strict_micro": {
+          "precision": 0.5352147852147852,
+          "recall": 0.39277859237536655,
+          "f1": 0.4530655391120508,
+          "tp": 2143,
+          "fp": 1861,
+          "fn": 3313,
+          "support": 5456
+        },
+        "normalized_micro": {
+          "precision": 0.6491008991008991,
+          "recall": 0.47635630498533726,
+          "f1": 0.5494714587737844,
+          "tp": 2599,
+          "fp": 1405,
+          "fn": 2857,
+          "support": 5456
+        },
+        "relaxed_micro": {
+          "precision": 0.7145354645354646,
+          "recall": 0.5243768328445748,
+          "f1": 0.604862579281184,
+          "tp": 2861,
+          "fp": 1143,
+          "fn": 2595,
+          "support": 5456
+        },
+        "per_sentiment_strict": {
+          "negative": {
+            "precision": 0.41982864137086906,
+            "recall": 0.23128792987188132,
+            "f1": 0.2982608695652174,
+            "tp": 343,
+            "fp": 474,
+            "fn": 1140,
+            "support": 1483
+          },
+          "neutral": {
+            "precision": 0.3064516129032258,
+            "recall": 0.12624584717607973,
+            "f1": 0.1788235294117647,
+            "tp": 38,
+            "fp": 86,
+            "fn": 263,
+            "support": 301
+          },
+          "positive": {
+            "precision": 0.5752530199151159,
+            "recall": 0.4798474945533769,
+            "f1": 0.5232368225686711,
+            "tp": 1762,
+            "fp": 1301,
+            "fn": 1910,
+            "support": 3672
+          }
+        },
+        "error_contribution": {
+          "gold": 5456,
+          "extraction_exact_tp": 2278,
+          "pipeline_exact_tp": 2143,
+          "gold_missed_before_sentiment": 3178,
+          "sentiment_errors_on_exact_extractions": 135,
+          "pipeline_false_positives": 1861
+        }
+      }
+    },
+    "mild": {
+      "checkpoint": "models/transformer_v2/koelectra/aspect/mild/batch_32/best",
+      "classifier_hashes": {
+        "model.safetensors": "ad99a251b0a6e9f57ddabacffc21c6d8116a332fd1cfaaa6696988758a35083f"
+      },
+      "metrics": {
+        "strict_micro": {
+          "precision": 0.5312187812187812,
+          "recall": 0.38984604105571846,
+          "f1": 0.44968287526427053,
+          "tp": 2127,
+          "fp": 1877,
+          "fn": 3329,
+          "support": 5456
+        },
+        "normalized_micro": {
+          "precision": 0.6436063936063936,
+          "recall": 0.47232404692082114,
+          "f1": 0.5448202959830867,
+          "tp": 2577,
+          "fp": 1427,
+          "fn": 2879,
+          "support": 5456
+        },
+        "relaxed_micro": {
+          "precision": 0.7075424575424576,
+          "recall": 0.5192448680351907,
+          "f1": 0.5989429175475687,
+          "tp": 2833,
+          "fp": 1171,
+          "fn": 2623,
+          "support": 5456
+        },
+        "per_sentiment_strict": {
+          "negative": {
+            "precision": 0.4242021276595745,
+            "recall": 0.21510451786918408,
+            "f1": 0.2854586129753915,
+            "tp": 319,
+            "fp": 433,
+            "fn": 1164,
+            "support": 1483
+          },
+          "neutral": {
+            "precision": 0.2510822510822511,
+            "recall": 0.19269102990033224,
+            "f1": 0.2180451127819549,
+            "tp": 58,
+            "fp": 173,
+            "fn": 243,
+            "support": 301
+          },
+          "positive": {
+            "precision": 0.5792783846408474,
+            "recall": 0.47657952069716775,
+            "f1": 0.5229344090841177,
+            "tp": 1750,
+            "fp": 1271,
+            "fn": 1922,
+            "support": 3672
+          }
+        },
+        "error_contribution": {
+          "gold": 5456,
+          "extraction_exact_tp": 2278,
+          "pipeline_exact_tp": 2127,
+          "gold_missed_before_sentiment": 3178,
+          "sentiment_errors_on_exact_extractions": 151,
+          "pipeline_false_positives": 1877
+        }
+      }
+    }
+  },
+  "v1_conditions": {
+    "unweighted": {
+      "metrics": {
+        "strict_micro": {
+          "precision": 0.5323415265200517,
+          "recall": 0.45252932551319647,
+          "f1": 0.48920150584505645,
+          "tp": 2469,
+          "fp": 2169,
+          "fn": 2987,
+          "support": 5456
+        },
+        "normalized_micro": {
+          "precision": 0.6427339370418284,
+          "recall": 0.5463709677419355,
+          "f1": 0.5906479096492966,
+          "tp": 2981,
+          "fp": 1657,
+          "fn": 2475,
+          "support": 5456
+        },
+        "relaxed_micro": {
+          "precision": 0.7039672272531263,
+          "recall": 0.5984237536656891,
+          "f1": 0.6469189617594611,
+          "tp": 3265,
+          "fp": 1373,
+          "fn": 2191,
+          "support": 5456
+        },
+        "per_sentiment_strict": {
+          "negative": {
+            "precision": 0.41511194029850745,
+            "recall": 0.3000674308833446,
+            "f1": 0.34833659491193736,
+            "tp": 445,
+            "fp": 627,
+            "fn": 1038,
+            "support": 1483
+          },
+          "neutral": {
+            "precision": 0.2619047619047619,
+            "recall": 0.1461794019933555,
+            "f1": 0.18763326226012794,
+            "tp": 44,
+            "fp": 124,
+            "fn": 257,
+            "support": 301
+          },
+          "positive": {
+            "precision": 0.5826957033549146,
+            "recall": 0.5392156862745098,
+            "f1": 0.56011315417256,
+            "tp": 1980,
+            "fp": 1418,
+            "fn": 1692,
+            "support": 3672
+          }
+        },
+        "error_contribution": {
+          "gold": 5456,
+          "extraction_exact_tp": 2655,
+          "pipeline_exact_tp": 2469,
+          "gold_missed_before_sentiment": 2801,
+          "sentiment_errors_on_exact_extractions": 186,
+          "pipeline_false_positives": 2169
+        }
+      },
+      "source": "models/aspect_extraction/pipeline_predictions_unweighted.jsonl"
+    },
+    "mild": {
+      "metrics": {
+        "strict_micro": {
+          "precision": 0.5280293229840448,
+          "recall": 0.44886363636363635,
+          "f1": 0.48523875569645336,
+          "tp": 2449,
+          "fp": 2189,
+          "fn": 3007,
+          "support": 5456
+        },
+        "normalized_micro": {
+          "precision": 0.6375592927986201,
+          "recall": 0.5419721407624634,
+          "f1": 0.5858926094709729,
+          "tp": 2957,
+          "fp": 1681,
+          "fn": 2499,
+          "support": 5456
+        },
+        "relaxed_micro": {
+          "precision": 0.6985769728331177,
+          "recall": 0.593841642228739,
+          "f1": 0.6419655240737072,
+          "tp": 3240,
+          "fp": 1398,
+          "fn": 2216,
+          "support": 5456
+        },
+        "per_sentiment_strict": {
+          "negative": {
+            "precision": 0.4216494845360825,
+            "recall": 0.27579231287929873,
+            "f1": 0.33346922136159807,
+            "tp": 409,
+            "fp": 561,
+            "fn": 1074,
+            "support": 1483
+          },
+          "neutral": {
+            "precision": 0.22468354430379747,
+            "recall": 0.23588039867109634,
+            "f1": 0.23014586709886548,
+            "tp": 71,
+            "fp": 245,
+            "fn": 230,
+            "support": 301
+          },
+          "positive": {
+            "precision": 0.5874105011933174,
+            "recall": 0.5362200435729847,
+            "f1": 0.5606492027334851,
+            "tp": 1969,
+            "fp": 1383,
+            "fn": 1703,
+            "support": 3672
+          }
+        },
+        "error_contribution": {
+          "gold": 5456,
+          "extraction_exact_tp": 2655,
+          "pipeline_exact_tp": 2449,
+          "gold_missed_before_sentiment": 2801,
+          "sentiment_errors_on_exact_extractions": 206,
+          "pipeline_false_positives": 2189
+        }
+      },
+      "source": "models/aspect_extraction/pipeline_predictions_mild.jsonl"
+    }
+  },
+  "test_evaluated": false
+}

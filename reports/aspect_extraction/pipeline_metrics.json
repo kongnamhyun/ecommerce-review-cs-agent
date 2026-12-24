@@ -1,0 +1,56 @@
+{
+  "extraction_exact_micro": {
+    "precision": 0.5724450194049159,
+    "recall": 0.4866202346041056,
+    "f1": 0.5260550822270655,
+    "tp": 2655,
+    "fp": 1983,
+    "fn": 2801,
+    "support": 5456
+  },
+  "conditions": {
+    "unweighted": {
+      "checkpoint": "models/transformer/koelectra/aspect/batch_32/best",
+      "checkpoint_config_sha256": "0fe2d743b1f6785a9cbfe5cea08277124b569d8be28d43edbfa23086ed797917",
+      "metrics": {
+        "exact_micro": {
+          "precision": 0.5323415265200517,
+          "recall": 0.45252932551319647,
+          "f1": 0.48920150584505645,
+          "tp": 2469,
+          "fp": 2169,
+          "fn": 2987,
+          "support": 5456
+        },
+        "conflicting_gold_span_aspect_groups": 0
+      },
+      "classifier_weight_hashes": {
+        "model.safetensors": "4887444ea7686a7e1e2e7b8b3fcb93e029d2ee6305aff9089ae4b63808257efe"
+      },
+      "predicted_inputs_truncated_at_128": 0,
+      "classifier_input": "predicted aspect / predicted evidence tokenizer pair; no gold inputs"
+    },
+    "mild": {
+      "checkpoint": "models/transformer_v2/koelectra/aspect/mild/batch_32/best",
+      "checkpoint_config_sha256": "15e0d3293a05296620bcedafc61e00ab8c6d9d047cd2660f44e0e6625c072b57",
+      "metrics": {
+        "exact_micro": {
+          "precision": 0.5280293229840448,
+          "recall": 0.44886363636363635,
+          "f1": 0.48523875569645336,
+          "tp": 2449,
+          "fp": 2189,
+          "fn": 3007,
+          "support": 5456
+        },
+        "conflicting_gold_span_aspect_groups": 0
+      },
+      "classifier_weight_hashes": {
+        "model.safetensors": "ad99a251b0a6e9f57ddabacffc21c6d8116a332fd1cfaaa6696988758a35083f"
+      },
+      "predicted_inputs_truncated_at_128": 0,
+      "classifier_input": "predicted aspect / predicted evidence tokenizer pair; no gold inputs"
+    }
+  },
+  "test_evaluated": false
+}

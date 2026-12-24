@@ -1,0 +1,93 @@
+{
+  "status": "complete_verified",
+  "config_fingerprint": "b664a2d9626a798eccf6e5cd419b9879c3020d6daf3674b638d3561a14e6abab",
+  "train_usable_reviews": 8323,
+  "dev_usable_reviews": 1541,
+  "dev_prediction_reviews": 1541,
+  "duplicate_prediction_reviews": 0,
+  "missing_prediction_reviews": 0,
+  "extraction_metrics_recalculated": true,
+  "pipeline_metrics_recalculated": true,
+  "best_checkpoint_reload_identical": true,
+  "best_checkpoint_sha256": "13d9543ab7f43f7fd5db7a79cbc39b1fc60246451f2622967c54497aa69563db",
+  "protected_existing_files": 288,
+  "protected_existing_files_changed": [],
+  "authorized_unfinished_task_source_changes": {
+    "src/models/aspect_extraction/README.md": {
+      "before": [
+        2158,
+        1789894641297228567,
+        "204c3df6469e7fe57bd4a6bfe95cca59b3fd74f4642fd2f7374c7ce9f4b18742"
+      ],
+      "after": [
+        2212,
+        1789909964288824280,
+        "d035cc3c5bfd19bc4e6932a0b886797ee378dc443c5859c41199a830564bc9c6"
+      ]
+    },
+    "src/models/aspect_extraction/build_data.py": {
+      "before": [
+        12980,
+        1789894641281227955,
+        "9486e0f4061f53c388252066693d15fa4109134bfabbb91929ef37dd6044d5fc"
+      ],
+      "after": [
+        14013,
+        1789909226587316622,
+        "a25f252190a75e3b5fd33d7b0aafe2bf5b4b05495d0efbef3c66c8f6d343fc41"
+      ]
+    },
+    "src/models/aspect_extraction/common.py": {
+      "before": [
+        15571,
+        1789894641277227803,
+        "2a649091a4b47ab520a63ba53bfe4df9766f71a6d74103ce30c96fed22208268"
+      ],
+      "after": [
+        15571,
+        1789909121715723582,
+        "1b547829cdc8983dae24ac12ad0e225a6cf8bbafc76f5d9c843fa7b6cbc7b420"
+      ]
+    },
+    "src/models/aspect_extraction/predict.py": {
+      "before": [
+        10898,
+        1789894641285228109,
+        "45c7b674eccca0a7705ced83982c7f407dec24b8805761f225902de5225f3b6d"
+      ],
+      "after": [
+        12621,
+        1789909606916469900,
+        "b8cfe607973141ea585d46439a65ffb9b35aaf46107e9d40bc84f683fa3fb788"
+      ]
+    },
+    "src/models/aspect_extraction/train.py": {
+      "before": [
+        16534,
+        1789894641281227955,
+        "8918bc62143c0d56f35a6ca59735b661d4004ac83162b701104eff84047b509a"
+      ],
+      "after": [
+        18562,
+        1789909282337233913,
+        "4ca0b551f79bed9bac3e1c16ba541b7190448bdc1f9c680d7fe3da0f36a8e280"
+      ]
+    },
+    "src/models/aspect_extraction/verify.py": {
+      "before": [
+        9031,
+        1789894641289228261,
+        "e64a254fe90e21c01c4883f73e69accc61186f5cf26d3e571bc73a40c7fd5592"
+      ],
+      "after": [
+        10849,
+        1789909964288824280,
+        "b6c3f2fe71b1d9f28cc9967a85edf77587893c5e1bee1afc72a6efdcdc612a1c"
+      ]
+    }
+  },
+  "original_manifest_sha256": "9112a3fadcbf2f8cf1d5930cfa03dbae37683e678133c302cd0c478b04a2ddaf",
+  "unrelated_protected_files": 280,
+  "public_raw_review_leaks": 0,
+  "test_accessed_or_evaluated": false
+}

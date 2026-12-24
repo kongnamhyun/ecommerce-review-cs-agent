@@ -1,0 +1,97 @@
+{
+  "length_quartile_boundaries": [
+    38.0,
+    55.0,
+    82.0
+  ],
+  "groups": {
+    "single_evidence": {
+      "reviews": 0,
+      "exact_micro": null
+    },
+    "multiple_evidence": {
+      "reviews": 1541,
+      "exact_micro": {
+        "precision": 0.5724450194049159,
+        "recall": 0.4866202346041056,
+        "f1": 0.5260550822270655,
+        "tp": 2655,
+        "fp": 1983,
+        "fn": 2801,
+        "support": 5456
+      }
+    },
+    "repeated_aspect": {
+      "reviews": 496,
+      "exact_micro": {
+        "precision": 0.5274407856730213,
+        "recall": 0.40523746116289394,
+        "f1": 0.4583333333333333,
+        "tp": 913,
+        "fp": 818,
+        "fn": 1340,
+        "support": 2253
+      }
+    },
+    "overlapping_gold_spans": {
+      "reviews": 166,
+      "exact_micro": {
+        "precision": 0.5229508196721312,
+        "recall": 0.45571428571428574,
+        "f1": 0.48702290076335886,
+        "tp": 319,
+        "fp": 291,
+        "fn": 381,
+        "support": 700
+      }
+    },
+    "length_q1": {
+      "reviews": 403,
+      "exact_micro": {
+        "precision": 0.6824254881808839,
+        "recall": 0.6287878787878788,
+        "f1": 0.6545096106456382,
+        "tp": 664,
+        "fp": 309,
+        "fn": 392,
+        "support": 1056
+      }
+    },
+    "length_q2": {
+      "reviews": 382,
+      "exact_micro": {
+        "precision": 0.5864022662889519,
+        "recall": 0.5395308427454387,
+        "f1": 0.5619909502262443,
+        "tp": 621,
+        "fp": 438,
+        "fn": 530,
+        "support": 1151
+      }
+    },
+    "length_q3": {
+      "reviews": 380,
+      "exact_micro": {
+        "precision": 0.5497835497835498,
+        "recall": 0.47388059701492535,
+        "f1": 0.5090180360721442,
+        "tp": 635,
+        "fp": 520,
+        "fn": 705,
+        "support": 1340
+      }
+    },
+    "length_q4": {
+      "reviews": 376,
+      "exact_micro": {
+        "precision": 0.5065472088215024,
+        "recall": 0.38501833420639076,
+        "f1": 0.43749999999999994,
+        "tp": 735,
+        "fp": 716,
+        "fn": 1174,
+        "support": 1909
+      }
+    }
+  }
+}

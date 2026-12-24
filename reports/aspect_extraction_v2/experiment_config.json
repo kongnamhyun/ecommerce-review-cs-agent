@@ -1,0 +1,97 @@
+{
+  "experiment": "koelectra_rough_token_char_boundary_v2",
+  "seed": 42,
+  "model_id": "monologg/koelectra-base-v3-discriminator",
+  "model_revision": "68b30cd259f34a4b5aa8786392612ba2a2617fcc",
+  "backbone_snapshot": "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/snapshots/68b30cd259f34a4b5aa8786392612ba2a2617fcc",
+  "aspects": [
+    "가격",
+    "기능",
+    "길이",
+    "냄새",
+    "두께",
+    "디자인",
+    "마감",
+    "무게",
+    "사이즈",
+    "색상",
+    "소재",
+    "신축성",
+    "제품구성",
+    "착용감",
+    "촉감",
+    "품질",
+    "핏",
+    "활용성"
+  ],
+  "window": {
+    "max_length": 128,
+    "stride": 32,
+    "max_span_tokens": 33
+  },
+  "architecture": {
+    "proposal": "18-aspect RoPE biaffine GlobalPointer-style token span",
+    "refinement": "rough-proposal-conditioned character boundary pair matrix",
+    "head_size": 64,
+    "refine_size": 48,
+    "relative_embedding_size": 16,
+    "character_radius": 16,
+    "boundary_features": [
+      "previous_is_whitespace",
+      "current_is_whitespace",
+      "previous_is_punctuation_or_symbol",
+      "current_is_punctuation_or_symbol",
+      "at_text_start",
+      "at_text_end"
+    ]
+  },
+  "loss": {
+    "proposal": "multilabel categorical cross entropy over valid aspect-token spans",
+    "refinement": "multilabel categorical cross entropy over valid character boundary pairs",
+    "total": "proposal_loss + 1.0 * refinement_loss",
+    "proposal_weight": 1.0,
+    "refinement_weight": 1.0,
+    "mask": "unsupervisable proposal/refinement targets are omitted; valid positives in same review retained"
+  },
+  "decoding": {
+    "proposal_threshold_logit": 0.0,
+    "refinement_threshold_logit": 0.0,
+    "merge_key": [
+      "aspect",
+      "start",
+      "end"
+    ],
+    "duplicate_score": "max",
+    "score": "sigmoid(proposal_logit) * sigmoid(refinement_logit); uncalibrated"
+  },
+  "training": {
+    "epochs": 3,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "mixed_precision": "bf16",
+    "effective_batch_size": 16,
+    "micro_batch_size": 4,
+    "gradient_accumulation": 4,
+    "gradient_clip": 1.0
+  },
+  "selection": {
+    "order": [
+      "higher_dev_strict_exact_micro_f1",
+      "higher_dev_whitespace_normalized_exact_micro_f1",
+      "lower_dev_loss",
+      "earlier_epoch"
+    ]
+  },
+  "data_scope": "coordinate-resolved Train/Dev only; Test untouched",
+  "hashes": {
+    "training_zip": "078f0931c8ad50969658a34de28b535eefef6d3298b33c85f4e2d5340de0fb98",
+    "aspect_train": "774b9839c258e2882c41f9cabf0f4f1263e57c3e42d89f1e80a9fc211f64ddfa",
+    "aspect_dev": "1e69f6091187bd11530f3b4aa9c4722df8831e7606f0096fd4fcbc4ac8c44914",
+    "derived_train": "69f9d0026cc194e3f6757fa35c007ca8a9ea7de8ef915ad141cfcea477501a5e",
+    "derived_dev": "abc0e0cf96df401580358fcf41e1ac003e773278f94b30175065c34bbc7a1663",
+    "v1_predictions": "9319dd9bb2ae74bb18ea89b0dd04dd654c520c8b2f9b24b54234d7b5c298ea2f"
+  },
+  "fingerprint": "7c2e87fd7b385b86ac483d3e1b476275a4919a187fe342a5e597de086306c73e"
+}

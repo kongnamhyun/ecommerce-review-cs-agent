@@ -1,0 +1,276 @@
+{
+  "included": {
+    "reviews": 8323,
+    "annotations": 27150,
+    "review_length": {
+      "n": 8323,
+      "mean": 60.3609275501622,
+      "p50": 51.0,
+      "p95": 133.0,
+      "max": 355
+    },
+    "annotations_per_review": {
+      "n": 8323,
+      "mean": 3.262044935720293,
+      "p50": 3.0,
+      "p95": 6.0,
+      "max": 10
+    },
+    "evidence_length": {
+      "n": 27150,
+      "mean": 12.82427255985267,
+      "p50": 12.0,
+      "p95": 25.0,
+      "max": 63
+    },
+    "repeated_aspect_reviews": 2461,
+    "overlap_reviews": 705,
+    "sentiment": {
+      "positive": 18239,
+      "negative": 7357,
+      "neutral": 1554
+    }
+  },
+  "excluded": {
+    "reviews": 5627,
+    "annotations": 23257,
+    "review_length": {
+      "n": 5627,
+      "mean": 80.26088501866003,
+      "p50": 67.0,
+      "p95": 181.0,
+      "max": 479
+    },
+    "annotations_per_review": {
+      "n": 5627,
+      "mean": 4.1331082281855345,
+      "p50": 4.0,
+      "p95": 8.0,
+      "max": 10
+    },
+    "evidence_length": {
+      "n": 23257,
+      "mean": 13.32669733843574,
+      "p50": 12.0,
+      "p95": 26.0,
+      "max": 55
+    },
+    "repeated_aspect_reviews": 2448,
+    "overlap_reviews": 643,
+    "sentiment": {
+      "positive": 15793,
+      "negative": 6352,
+      "neutral": 1112
+    }
+  },
+  "unresolved_only": {
+    "reviews": 183,
+    "annotations": 879,
+    "review_length": {
+      "n": 183,
+      "mean": 102.56284153005464,
+      "p50": 84.0,
+      "p95": 216.9,
+      "max": 479
+    },
+    "annotations_per_review": {
+      "n": 183,
+      "mean": 4.80327868852459,
+      "p50": 5.0,
+      "p95": 9.0,
+      "max": 10
+    },
+    "evidence_length": {
+      "n": 879,
+      "mean": 13.030716723549489,
+      "p50": 12.0,
+      "p95": 26.0,
+      "max": 55
+    },
+    "repeated_aspect_reviews": 114,
+    "overlap_reviews": 15,
+    "sentiment": {
+      "negative": 223,
+      "positive": 605,
+      "neutral": 51
+    }
+  },
+  "token_excluded_after_location_resolved": {
+    "reviews": 5444,
+    "annotations": 22378,
+    "review_length": {
+      "n": 5444,
+      "mean": 79.51120499632623,
+      "p50": 66.0,
+      "p95": 177.0,
+      "max": 444
+    },
+    "annotations_per_review": {
+      "n": 5444,
+      "mean": 4.1105804555473915,
+      "p50": 4.0,
+      "p95": 7.849999999999454,
+      "max": 10
+    },
+    "evidence_length": {
+      "n": 22378,
+      "mean": 13.338323353293413,
+      "p50": 12.0,
+      "p95": 26.0,
+      "max": 53
+    },
+    "repeated_aspect_reviews": 2334,
+    "overlap_reviews": 628,
+    "sentiment": {
+      "positive": 15188,
+      "negative": 6129,
+      "neutral": 1061
+    }
+  },
+  "by_aspect": {
+    "가격": {
+      "all_annotations": 4211,
+      "included_annotations": 2436,
+      "excluded_annotations": 1775,
+      "excluded_annotation_rate": 0.4215150795535502,
+      "reviews_with_annotation": 3914,
+      "excluded_reviews_with_annotation": 1617
+    },
+    "기능": {
+      "all_annotations": 4804,
+      "included_annotations": 2506,
+      "excluded_annotations": 2298,
+      "excluded_annotation_rate": 0.4783513738551207,
+      "reviews_with_annotation": 4181,
+      "excluded_reviews_with_annotation": 1959
+    },
+    "길이": {
+      "all_annotations": 2420,
+      "included_annotations": 1265,
+      "excluded_annotations": 1155,
+      "excluded_annotation_rate": 0.4772727272727273,
+      "reviews_with_annotation": 2100,
+      "excluded_reviews_with_annotation": 989
+    },
+    "냄새": {
+      "all_annotations": 302,
+      "included_annotations": 168,
+      "excluded_annotations": 134,
+      "excluded_annotation_rate": 0.44370860927152317,
+      "reviews_with_annotation": 224,
+      "excluded_reviews_with_annotation": 97
+    },
+    "두께": {
+      "all_annotations": 1831,
+      "included_annotations": 928,
+      "excluded_annotations": 903,
+      "excluded_annotation_rate": 0.4931731294374659,
+      "reviews_with_annotation": 1721,
+      "excluded_reviews_with_annotation": 839
+    },
+    "디자인": {
+      "all_annotations": 4637,
+      "included_annotations": 2637,
+      "excluded_annotations": 2000,
+      "excluded_annotation_rate": 0.4313133491481561,
+      "reviews_with_annotation": 4034,
+      "excluded_reviews_with_annotation": 1679
+    },
+    "마감": {
+      "all_annotations": 790,
+      "included_annotations": 464,
+      "excluded_annotations": 326,
+      "excluded_annotation_rate": 0.41265822784810124,
+      "reviews_with_annotation": 642,
+      "excluded_reviews_with_annotation": 253
+    },
+    "무게": {
+      "all_annotations": 1523,
+      "included_annotations": 828,
+      "excluded_annotations": 695,
+      "excluded_annotation_rate": 0.4563361785948785,
+      "reviews_with_annotation": 1488,
+      "excluded_reviews_with_annotation": 682
+    },
+    "사이즈": {
+      "all_annotations": 7019,
+      "included_annotations": 3669,
+      "excluded_annotations": 3350,
+      "excluded_annotation_rate": 0.4772759652372133,
+      "reviews_with_annotation": 5081,
+      "excluded_reviews_with_annotation": 2286
+    },
+    "색상": {
+      "all_annotations": 3212,
+      "included_annotations": 1780,
+      "excluded_annotations": 1432,
+      "excluded_annotation_rate": 0.44582814445828145,
+      "reviews_with_annotation": 2868,
+      "excluded_reviews_with_annotation": 1236
+    },
+    "소재": {
+      "all_annotations": 3911,
+      "included_annotations": 2114,
+      "excluded_annotations": 1797,
+      "excluded_annotation_rate": 0.45947328049092306,
+      "reviews_with_annotation": 3353,
+      "excluded_reviews_with_annotation": 1500
+    },
+    "신축성": {
+      "all_annotations": 2049,
+      "included_annotations": 1003,
+      "excluded_annotations": 1046,
+      "excluded_annotation_rate": 0.5104929233772572,
+      "reviews_with_annotation": 1914,
+      "excluded_reviews_with_annotation": 960
+    },
+    "제품구성": {
+      "all_annotations": 389,
+      "included_annotations": 203,
+      "excluded_annotations": 186,
+      "excluded_annotation_rate": 0.4781491002570694,
+      "reviews_with_annotation": 380,
+      "excluded_reviews_with_annotation": 180
+    },
+    "착용감": {
+      "all_annotations": 4080,
+      "included_annotations": 2137,
+      "excluded_annotations": 1943,
+      "excluded_annotation_rate": 0.4762254901960784,
+      "reviews_with_annotation": 3589,
+      "excluded_reviews_with_annotation": 1663
+    },
+    "촉감": {
+      "all_annotations": 1249,
+      "included_annotations": 696,
+      "excluded_annotations": 553,
+      "excluded_annotation_rate": 0.44275420336269017,
+      "reviews_with_annotation": 1153,
+      "excluded_reviews_with_annotation": 502
+    },
+    "품질": {
+      "all_annotations": 3245,
+      "included_annotations": 1843,
+      "excluded_annotations": 1402,
+      "excluded_annotation_rate": 0.43204930662557783,
+      "reviews_with_annotation": 2485,
+      "excluded_reviews_with_annotation": 1066
+    },
+    "핏": {
+      "all_annotations": 2950,
+      "included_annotations": 1468,
+      "excluded_annotations": 1482,
+      "excluded_annotation_rate": 0.5023728813559322,
+      "reviews_with_annotation": 2616,
+      "excluded_reviews_with_annotation": 1277
+    },
+    "활용성": {
+      "all_annotations": 1785,
+      "included_annotations": 1005,
+      "excluded_annotations": 780,
+      "excluded_annotation_rate": 0.4369747899159664,
+      "reviews_with_annotation": 1619,
+      "excluded_reviews_with_annotation": 691
+    }
+  }
+}

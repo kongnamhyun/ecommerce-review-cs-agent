@@ -1,0 +1,65 @@
+{
+  "extraction_exact": {
+    "precision": 0.5724450194049159,
+    "recall": 0.4866202346041056,
+    "f1": 0.5260550822270655,
+    "tp": 2655,
+    "fp": 1983,
+    "fn": 2801,
+    "support": 5456
+  },
+  "dev_gold_annotations": 5456,
+  "token_or_span_unrepresentable_gold": 970,
+  "exact_matches_to_unrepresentable_gold": 0,
+  "unrepresentable_gold_are_included_as_fn_when_not_predicted": 970,
+  "unweighted": {
+    "rows": 1541,
+    "unique_ids": 1541,
+    "duplicate_predicted_tuples": 0,
+    "replayed": {
+      "precision": 0.5323415265200517,
+      "recall": 0.45252932551319647,
+      "f1": 0.48920150584505645,
+      "tp": 2469,
+      "fp": 2169,
+      "fn": 2987,
+      "support": 5456
+    },
+    "matches_stored": true,
+    "stored": {
+      "precision": 0.5323415265200517,
+      "recall": 0.45252932551319647,
+      "f1": 0.48920150584505645,
+      "tp": 2469,
+      "fp": 2169,
+      "fn": 2987,
+      "support": 5456
+    },
+    "extraction_fp_and_fn_included": true
+  },
+  "mild": {
+    "rows": 1541,
+    "unique_ids": 1541,
+    "duplicate_predicted_tuples": 0,
+    "replayed": {
+      "precision": 0.5280293229840448,
+      "recall": 0.44886363636363635,
+      "f1": 0.48523875569645336,
+      "tp": 2449,
+      "fp": 2189,
+      "fn": 3007,
+      "support": 5456
+    },
+    "matches_stored": true,
+    "stored": {
+      "precision": 0.5280293229840448,
+      "recall": 0.44886363636363635,
+      "f1": 0.48523875569645336,
+      "tp": 2449,
+      "fp": 2189,
+      "fn": 3007,
+      "support": 5456
+    },
+    "extraction_fp_and_fn_included": true
+  }
+}

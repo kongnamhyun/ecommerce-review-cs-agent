@@ -1,0 +1,77 @@
+{
+  "experiment": "koelectra_biaffine_span_baseline_v1",
+  "seed": 42,
+  "model_id": "monologg/koelectra-base-v3-discriminator",
+  "model_revision": "68b30cd259f34a4b5aa8786392612ba2a2617fcc",
+  "backbone_snapshot": "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/snapshots/68b30cd259f34a4b5aa8786392612ba2a2617fcc",
+  "aspects": [
+    "가격",
+    "기능",
+    "길이",
+    "냄새",
+    "두께",
+    "디자인",
+    "마감",
+    "무게",
+    "사이즈",
+    "색상",
+    "소재",
+    "신축성",
+    "제품구성",
+    "착용감",
+    "촉감",
+    "품질",
+    "핏",
+    "활용성"
+  ],
+  "architecture": {
+    "type": "biaffine_globalpointer_style",
+    "head_size": 64,
+    "dropout": 0.1
+  },
+  "loss": "multilabel_categorical_crossentropy_over_valid_aspect_span_candidates",
+  "decoding": {
+    "threshold_probability": 0.5,
+    "threshold_logit": 0.0,
+    "duplicate_merge_key": [
+      "aspect",
+      "start",
+      "end"
+    ],
+    "duplicate_score": "max"
+  },
+  "window": {
+    "max_length": 128,
+    "stride": 32,
+    "max_span_tokens": 33
+  },
+  "training": {
+    "epochs": 3,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "effective_batch_size": 16,
+    "micro_batch_size": 4,
+    "gradient_accumulation": 4,
+    "mixed_precision": "bf16",
+    "gradient_clip": 1.0
+  },
+  "selection": {
+    "primary": "dev_(aspect,start,end)_exact_micro_f1",
+    "tie_break": [
+      "lower_dev_loss",
+      "earlier_epoch"
+    ]
+  },
+  "evaluation_subset": "all coordinate-resolved reviews; token/window-unrepresentable gold retained in Dev denominator",
+  "test_access": false,
+  "data_hashes": {
+    "training_source_archive": "078f0931c8ad50969658a34de28b535eefef6d3298b33c85f4e2d5340de0fb98",
+    "aspect_train": "774b9839c258e2882c41f9cabf0f4f1263e57c3e42d89f1e80a9fc211f64ddfa",
+    "aspect_dev": "1e69f6091187bd11530f3b4aa9c4722df8831e7606f0096fd4fcbc4ac8c44914",
+    "derived_train": "d839be2760b040e83f4a885659d418869a8764b799b47acf7cead02e463f1d6a",
+    "derived_dev": "b9e2ba79e61ca72b298ce31c09f7941e92e3f4c3715b65efa787c83cc24a74d7"
+  },
+  "fingerprint": "b664a2d9626a798eccf6e5cd419b9879c3020d6daf3674b638d3561a14e6abab"
+}
