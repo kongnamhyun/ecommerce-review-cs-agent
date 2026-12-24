@@ -1,0 +1,157 @@
+{
+  "gold_unique_aspect_pairs": 82,
+  "gold_unique_aspect_sentiment_triples": 84,
+  "pred_unique_aspect_pairs": 62,
+  "pred_unique_aspect_sentiment_triples": 62,
+  "aspect_presence_micro": {
+    "precision": 0.8064516129032258,
+    "recall": 0.6097560975609756,
+    "f1": 0.6944444444444445,
+    "tp": 50,
+    "fp": 12,
+    "fn": 32
+  },
+  "aspect_sentiment_micro": {
+    "precision": 0.6612903225806451,
+    "recall": 0.4880952380952381,
+    "f1": 0.5616438356164384,
+    "tp": 41,
+    "fp": 21,
+    "fn": 43
+  },
+  "matched_aspect_sentiment_agreement": 0.7884615384615384,
+  "matched_aspect_sentiment_correct": 41,
+  "matched_aspect_sentiment_denominator": 52,
+  "top_negative": {
+    "tie_break": "mention_count descending, then aspect ascending; exactly K aspects",
+    "K": 3,
+    "required": 2,
+    "gold": [
+      "마감",
+      "품질",
+      "길이"
+    ],
+    "predicted": [
+      "마감",
+      "가격",
+      "기능"
+    ],
+    "recovered": [
+      "마감"
+    ],
+    "recovered_count": 1,
+    "passed": false
+  },
+  "per_aspect_errors": [
+    {
+      "aspect": "가격",
+      "gold_review_count": 17,
+      "pred_review_count": 14,
+      "missed": 4,
+      "over_extracted": 1
+    },
+    {
+      "aspect": "기능",
+      "gold_review_count": 5,
+      "pred_review_count": 1,
+      "missed": 4,
+      "over_extracted": 0
+    },
+    {
+      "aspect": "길이",
+      "gold_review_count": 4,
+      "pred_review_count": 4,
+      "missed": 1,
+      "over_extracted": 1
+    },
+    {
+      "aspect": "디자인",
+      "gold_review_count": 8,
+      "pred_review_count": 5,
+      "missed": 3,
+      "over_extracted": 0
+    },
+    {
+      "aspect": "마감",
+      "gold_review_count": 6,
+      "pred_review_count": 7,
+      "missed": 1,
+      "over_extracted": 2
+    },
+    {
+      "aspect": "무게",
+      "gold_review_count": 2,
+      "pred_review_count": 0,
+      "missed": 2,
+      "over_extracted": 0
+    },
+    {
+      "aspect": "사이즈",
+      "gold_review_count": 6,
+      "pred_review_count": 6,
+      "missed": 0,
+      "over_extracted": 0
+    },
+    {
+      "aspect": "색상",
+      "gold_review_count": 10,
+      "pred_review_count": 8,
+      "missed": 2,
+      "over_extracted": 0
+    },
+    {
+      "aspect": "소재",
+      "gold_review_count": 2,
+      "pred_review_count": 1,
+      "missed": 2,
+      "over_extracted": 1
+    },
+    {
+      "aspect": "신축성",
+      "gold_review_count": 0,
+      "pred_review_count": 1,
+      "missed": 0,
+      "over_extracted": 1
+    },
+    {
+      "aspect": "착용감",
+      "gold_review_count": 4,
+      "pred_review_count": 4,
+      "missed": 2,
+      "over_extracted": 2
+    },
+    {
+      "aspect": "촉감",
+      "gold_review_count": 1,
+      "pred_review_count": 1,
+      "missed": 0,
+      "over_extracted": 0
+    },
+    {
+      "aspect": "품질",
+      "gold_review_count": 11,
+      "pred_review_count": 6,
+      "missed": 7,
+      "over_extracted": 2
+    },
+    {
+      "aspect": "핏",
+      "gold_review_count": 2,
+      "pred_review_count": 1,
+      "missed": 1,
+      "over_extracted": 0
+    },
+    {
+      "aspect": "활용성",
+      "gold_review_count": 4,
+      "pred_review_count": 3,
+      "missed": 3,
+      "over_extracted": 2
+    }
+  ],
+  "first_pass_coverage": 1.0,
+  "final_coverage": 1.0,
+  "first_pass_schema_success_rate": 1.0,
+  "final_schema_success_rate": 1.0,
+  "evidence_validation_rate": 0.9130434782608695
+}

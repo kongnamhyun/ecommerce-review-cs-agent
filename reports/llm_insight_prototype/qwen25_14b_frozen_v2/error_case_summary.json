@@ -1,0 +1,12 @@
+{
+  "definition": "correct means exact equality of the review-level aspect-presence set",
+  "7b_only_correct": 2,
+  "14b_only_correct": 6,
+  "both_correct": 7,
+  "both_missed": 17,
+  "both_detected_not_in_gold": 2,
+  "quote_validation_failed": 7,
+  "aspect_match_sentiment_diff": 11,
+  "size_direction_conflict": 0,
+  "human_review_rows": 32
+}

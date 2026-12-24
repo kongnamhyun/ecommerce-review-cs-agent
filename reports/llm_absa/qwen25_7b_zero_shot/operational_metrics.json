@@ -1,0 +1,62 @@
+{
+  "pilot_rows": 341,
+  "dev_rows": 5494,
+  "invalid_count": 0,
+  "unresolved_failure_rate": 0.0,
+  "start_events": 5494,
+  "attempt_events": 5494,
+  "final_events": 5494,
+  "retry_count": 0,
+  "transient_failure_count": 0,
+  "request_seconds_including_retries": 2828.1522403545678,
+  "active_evaluation_wall_seconds_excluding_interruption_gaps": 4520.391176963225,
+  "active_segments": 2,
+  "dev_continuation_stage_wall_seconds": 4253.845201686025,
+  "seconds_per_row_request": 0.5147710666826661,
+  "rows_per_request_second": 1.9426111231237018,
+  "latency_seconds": {
+    "p50": 0.5116063486784697,
+    "p95": 0.5878991382196543
+  },
+  "initial_synthetic_warmup_seconds": 5.212830074131489,
+  "token_and_engine_counters": {
+    "prompt_eval_count": {
+      "sum": 1562681,
+      "observed_responses": 5494
+    },
+    "eval_count": {
+      "sum": 38458,
+      "observed_responses": 5494
+    },
+    "load_duration": {
+      "sum": 1071108782517,
+      "observed_responses": 5494
+    },
+    "prompt_eval_duration": {
+      "sum": 151944300501,
+      "observed_responses": 5494
+    },
+    "eval_duration": {
+      "sum": 353861434612,
+      "observed_responses": 5494
+    }
+  },
+  "gpu": {
+    "method": "nvidia-smi total-device and compute-app observations captured immediately before every request",
+    "physical_uuid": "<gpu_uuid>",
+    "total_device_used_mib_min": 9565,
+    "total_device_used_mib_max": 9573,
+    "ollama_runner_used_mib_min": 5262,
+    "ollama_runner_used_mib_max": 5270,
+    "observations": 5494,
+    "note": "These are NVIDIA process/device observations, not a framework allocator peak."
+  },
+  "resume": {
+    "checkpoint_final_rows_before_resume": 170,
+    "checkpoint_was_exact_pilot_prefix": true,
+    "server_restarted_with_identical_settings": true,
+    "resume_server_pid": 3534577,
+    "duplicate_final_rows": 0,
+    "corrupt_journal_lines": 0
+  }
+}

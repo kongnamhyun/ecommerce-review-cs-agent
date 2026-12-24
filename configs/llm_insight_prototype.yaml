@@ -1,0 +1,51 @@
+experiment: llm_insight_prototype_qwen25_7b_v1
+model: qwen2.5:7b
+model_digest: 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e
+endpoint: http://127.0.0.1:11435
+temperature: 0
+seed: 42
+num_ctx: 4096
+num_predict: 1150
+stream: false
+concurrency: 1
+timeout_seconds: 180
+transport_retries: 2
+json_repair_retries: 1
+missing_review_retries: 1
+token_budget:
+  max_estimated_prompt_tokens: 2450
+  expected_output_tokens: 1150
+  safety_tokens: 496
+  utf8_bytes_per_estimated_token: 2.8
+  ollama_template_bytes: 1482
+input:
+  training_label_zip: Women's clothing data/Training/02.라벨링데이터/TL_쇼핑몰_01.패션_1-1.여성의류.zip
+  aspect_train: data/model/aspect_sentiment_train.csv
+  aspect_dev: data/model/aspect_sentiment_dev.csv
+  allowed_model_splits: [train, dev]
+product:
+  proxy_id: aihub_name_9386d4c91dacf392
+  canonical_name: OO 프** 밍크 베스트
+  train_smoke_count: 5
+  dev_review_count: 32
+selection:
+  train_smoke: numeric review_id ascending, first 5
+  dev: all matching reviews, numeric review_id ascending
+schema_version: '1.0'
+prompt_version: qwen25_7b_train_fewshot_v2
+acceptance_criteria:
+  final_review_coverage: 1.0
+  unknown_review_ids: 0
+  final_schema_errors: 0
+  unverified_quotes_in_seller_report: 0
+  unverified_numbers_in_seller_report: 0
+  evidence_validation_rate: 0.95
+  aspect_presence_micro_f1: 0.70
+  matched_aspect_sentiment_agreement: 0.75
+  top_negative_required: min(2, K)
+scope:
+  run_train_smoke: true
+  run_first_dev_product_only: true
+  run_other_dev_products: false
+  run_larger_models: false
+  access_test: false

@@ -1,0 +1,92 @@
+{
+  "analysis": "preliminary paired review-level bootstrap",
+  "comparison_unit": "review_id",
+  "review_count": 32,
+  "iterations": 10000,
+  "seed": 42,
+  "resampling": "the same 32-review bootstrap sample is applied to both models; repeated sampled reviews retain multiplicity through sufficient-statistic summation",
+  "difference_direction": "qwen2.5:14b - qwen2.5:7b",
+  "confidence_interval": "95% percentile interval with linear interpolation",
+  "valid_quote_statuses": [
+    "exact_match",
+    "normalized_match"
+  ],
+  "top_negative_excluded": true,
+  "results": {
+    "aspect_precision": {
+      "qwen2.5_7b_point": 0.8064516129032258,
+      "qwen2.5_14b_point": 0.855072463768116,
+      "point_difference_14b_minus_7b": 0.04862085086489021,
+      "bootstrap_mean_difference": 0.04943354901945482,
+      "ci_95_percentile_lower": -0.06897481137727586,
+      "ci_95_percentile_upper": 0.1721962008074044,
+      "ci_includes_zero": true
+    },
+    "aspect_recall": {
+      "qwen2.5_7b_point": 0.6097560975609756,
+      "qwen2.5_14b_point": 0.7195121951219512,
+      "point_difference_14b_minus_7b": 0.1097560975609756,
+      "bootstrap_mean_difference": 0.11095759597065685,
+      "ci_95_percentile_lower": 0.0,
+      "ci_95_percentile_upper": 0.2168674698795181,
+      "ci_includes_zero": true
+    },
+    "aspect_f1": {
+      "qwen2.5_7b_point": 0.6944444444444445,
+      "qwen2.5_14b_point": 0.7814569536423841,
+      "point_difference_14b_minus_7b": 0.08701250919793957,
+      "bootstrap_mean_difference": 0.08793331828054644,
+      "ci_95_percentile_lower": -0.006754589998266126,
+      "ci_95_percentile_upper": 0.18655155803483947,
+      "ci_includes_zero": true
+    },
+    "aspect_sentiment_precision": {
+      "qwen2.5_7b_point": 0.6612903225806451,
+      "qwen2.5_14b_point": 0.7714285714285715,
+      "point_difference_14b_minus_7b": 0.11013824884792633,
+      "bootstrap_mean_difference": 0.1110587463144183,
+      "ci_95_percentile_lower": -0.01158301158301156,
+      "ci_95_percentile_upper": 0.23719862227324906,
+      "ci_includes_zero": true
+    },
+    "aspect_sentiment_recall": {
+      "qwen2.5_7b_point": 0.4880952380952381,
+      "qwen2.5_14b_point": 0.6428571428571429,
+      "point_difference_14b_minus_7b": 0.15476190476190482,
+      "bootstrap_mean_difference": 0.15562492440667466,
+      "ci_95_percentile_lower": 0.0357142857142857,
+      "ci_95_percentile_upper": 0.27272727272727276,
+      "ci_includes_zero": false
+    },
+    "aspect_sentiment_f1": {
+      "qwen2.5_7b_point": 0.5616438356164384,
+      "qwen2.5_14b_point": 0.7012987012987013,
+      "point_difference_14b_minus_7b": 0.13965486568226293,
+      "bootstrap_mean_difference": 0.14038910104072216,
+      "ci_95_percentile_lower": 0.02797467709560958,
+      "ci_95_percentile_upper": 0.2520309077062674,
+      "ci_includes_zero": false
+    },
+    "sentiment_agreement": {
+      "qwen2.5_7b_point": 0.7884615384615384,
+      "qwen2.5_14b_point": 0.8709677419354839,
+      "point_difference_14b_minus_7b": 0.08250620347394544,
+      "bootstrap_mean_difference": 0.0831027829252314,
+      "ci_95_percentile_lower": -0.0072254930157280165,
+      "ci_95_percentile_upper": 0.17658751266464037,
+      "ci_includes_zero": true
+    },
+    "quote_validation_rate": {
+      "qwen2.5_7b_point": 0.9130434782608695,
+      "qwen2.5_14b_point": 0.9859154929577465,
+      "point_difference_14b_minus_7b": 0.07287201469687699,
+      "bootstrap_mean_difference": 0.07331651544271872,
+      "ci_95_percentile_lower": 0.0019607267113662006,
+      "ci_95_percentile_upper": 0.14492753623188404,
+      "ci_includes_zero": false
+    }
+  },
+  "caution": "Only 32 reviews from one proxy product are available. These intervals are preliminary and are not a definitive significance claim.",
+  "llm_calls": 0,
+  "test_used": false
+}

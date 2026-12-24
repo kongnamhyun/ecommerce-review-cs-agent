@@ -1,0 +1,12 @@
+{
+  "final_review_coverage": true,
+  "unknown_review_ids": true,
+  "final_schema_errors": true,
+  "unverified_quotes_in_seller_report": true,
+  "unverified_numbers_in_seller_report": true,
+  "unsupported_claim_human_goal": "pending human review",
+  "evidence_validation_rate": false,
+  "top_negative_required": false,
+  "aspect_presence_micro_f1": false,
+  "matched_aspect_sentiment_agreement": true
+}

@@ -1,0 +1,6 @@
+product_id,issue_id,numeric_check,unsupported_claim,overgeneralization,human_approved,note
+aihub_name_9386d4c91dacf392,I001,True,True,False,pending,
+aihub_name_9386d4c91dacf392,I002,True,False,False,pending,
+aihub_name_9386d4c91dacf392,I003,True,False,False,pending,
+aihub_name_9386d4c91dacf392,I004,True,False,False,pending,
+aihub_name_9386d4c91dacf392,I005,True,False,False,pending,

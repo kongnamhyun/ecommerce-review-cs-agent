@@ -1,0 +1,37 @@
+{
+  "status": "complete_verified",
+  "config_fingerprint": "a456f41b020cb0cdafb481acdc1e564e053181d8e67cba8e50caa00a909ac733",
+  "prompt_sha256": "35518b95ded5c93e375b90b153282b7c61655377825a27b1327542eee75aa1c9",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "pilot_reviews": 100,
+  "pilot_rows": 341,
+  "dev_rows": 5494,
+  "journal_json_valid": true,
+  "unique_final_rows": 5494,
+  "duplicate_final_rows": 0,
+  "missing_final_rows": 0,
+  "request_allow_list_replayed": true,
+  "response_parse_replayed": true,
+  "tuple_alignment_verified": true,
+  "metrics_recalculated": true,
+  "per_aspect_metrics_recalculated": true,
+  "encoder_prediction_sets_replayed_by_evaluator": 6,
+  "target_gpu_only_for_all_requests": true,
+  "operational_pass": true,
+  "test_content_accessed": false,
+  "protected_files": {
+    "passed": true,
+    "manifest_files": 266,
+    "size_mtime_unchanged": 266,
+    "changed": [],
+    "missing": [],
+    "test_content_opened_by_this_verifier": false,
+    "prior_sha256_verification": {
+      "passed": true,
+      "files": 266,
+      "size_mtime_sha256_unchanged": true,
+      "note": "Opaque byte hashing verifies preservation; Test review text is not decoded or analyzed."
+    }
+  },
+  "private_outputs_git_ignored": true
+}

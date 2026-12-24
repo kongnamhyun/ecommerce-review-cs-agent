@@ -1,0 +1,174 @@
+{
+  "generated_at_utc": "2026-09-29T06:38:33.906744+00:00",
+  "inputs": {
+    "training_label_zip": "Women's clothing data/Training/02.라벨링데이터/TL_쇼핑몰_01.패션_1-1.여성의류.zip",
+    "training_label_zip_json_files": 155,
+    "training_label_review_keys": [
+      "Aspects",
+      "Domain",
+      "GeneralPolarity",
+      "Index",
+      "MainCategory",
+      "ProductName",
+      "RDate",
+      "RawText",
+      "ReviewScore",
+      "Source",
+      "Syllable",
+      "Word"
+    ],
+    "aspect_train": "data/model/aspect_sentiment_train.csv",
+    "aspect_dev": "data/model/aspect_sentiment_dev.csv",
+    "aspect_columns": [
+      "review_id",
+      "aspect",
+      "aspect_text",
+      "aspect_sentiment",
+      "split",
+      "model_split"
+    ],
+    "sha256": {
+      "training_label_zip": "078f0931c8ad50969658a34de28b535eefef6d3298b33c85f4e2d5340de0fb98",
+      "aspect_train": "774b9839c258e2882c41f9cabf0f4f1263e57c3e42d89f1e80a9fc211f64ddfa",
+      "aspect_dev": "1e69f6091187bd11530f3b4aa9c4722df8831e7606f0096fd4fcbc4ac8c44914"
+    }
+  },
+  "splits": {
+    "train": {
+      "split": "train",
+      "aspect_rows": 50407,
+      "unique_reviews": 13950,
+      "products": 1319,
+      "products_ge_10": 393,
+      "products_ge_20": 191,
+      "products_ge_30": 116,
+      "products_ge_50": 48,
+      "reviews_per_product": {
+        "min": 1,
+        "median": 4.0,
+        "mean": 10.57543593631539,
+        "max": 200
+      },
+      "missing_product_review_count": 1,
+      "missing_product_review_ids": [
+        "30893"
+      ],
+      "duplicate_review_id_rows_in_review_level_source": 0,
+      "review_ids_with_multiple_product_names": 0,
+      "duplicate_exact_review_text_groups": 0,
+      "reviews_in_duplicate_exact_text_groups": 0,
+      "duplicate_product_and_text_groups": 0,
+      "exact_duplicate_aspect_rows": 0,
+      "aspect_rows_per_review": {
+        "min": 2,
+        "median": 3.0,
+        "mean": 3.613405017921147,
+        "max": 10
+      }
+    },
+    "dev": {
+      "split": "dev",
+      "aspect_rows": 5494,
+      "unique_reviews": 1550,
+      "products": 600,
+      "products_ge_10": 17,
+      "products_ge_20": 2,
+      "products_ge_30": 1,
+      "products_ge_50": 0,
+      "reviews_per_product": {
+        "min": 1,
+        "median": 2.0,
+        "mean": 2.5833333333333335,
+        "max": 32
+      },
+      "missing_product_review_count": 0,
+      "missing_product_review_ids": [],
+      "duplicate_review_id_rows_in_review_level_source": 0,
+      "review_ids_with_multiple_product_names": 0,
+      "duplicate_exact_review_text_groups": 0,
+      "reviews_in_duplicate_exact_text_groups": 0,
+      "duplicate_product_and_text_groups": 0,
+      "exact_duplicate_aspect_rows": 0,
+      "aspect_rows_per_review": {
+        "min": 2,
+        "median": 3.0,
+        "mean": 3.544516129032258,
+        "max": 10
+      }
+    }
+  },
+  "selection": {
+    "selection_version": "checkpoint_1_v1",
+    "selection_policy": {
+      "primary": "unique_review_count descending",
+      "tie_break": "product_name ascending",
+      "gold_sentiment_or_quality_used": false,
+      "product_identity": "No product_id exists; exact ProductName is represented by a stable SHA-256 proxy."
+    },
+    "dev_products_ge_30": 1,
+    "dev_ge_30_requirement_met_for_2_to_3_products": false,
+    "train_development_candidates": [
+      {
+        "split": "train",
+        "product_id": "aihub_name_9386d4c91dacf392",
+        "product_name": "OO 프** 밍크 베스트",
+        "unique_review_count": 200,
+        "identity_basis": "exact_product_name_sha256_proxy"
+      },
+      {
+        "split": "train",
+        "product_id": "aihub_name_07dff8f8c5d8d7b7",
+        "product_name": "OO 여성 경량다운 세트",
+        "unique_review_count": 190,
+        "identity_basis": "exact_product_name_sha256_proxy"
+      },
+      {
+        "split": "train",
+        "product_id": "aihub_name_71e3b060a98727d0",
+        "product_name": "OO 여성 하** 쿨링 데님 3종",
+        "unique_review_count": 176,
+        "identity_basis": "exact_product_name_sha256_proxy"
+      }
+    ],
+    "recommended_train_development_product": {
+      "split": "train",
+      "product_id": "aihub_name_9386d4c91dacf392",
+      "product_name": "OO 프** 밍크 베스트",
+      "unique_review_count": 200,
+      "identity_basis": "exact_product_name_sha256_proxy"
+    },
+    "dev_evaluation_candidates": [
+      {
+        "split": "dev",
+        "product_id": "aihub_name_9386d4c91dacf392",
+        "product_name": "OO 프** 밍크 베스트",
+        "unique_review_count": 32,
+        "identity_basis": "exact_product_name_sha256_proxy"
+      },
+      {
+        "split": "dev",
+        "product_id": "aihub_name_71e3b060a98727d0",
+        "product_name": "OO 여성 하** 쿨링 데님 3종",
+        "unique_review_count": 25,
+        "identity_basis": "exact_product_name_sha256_proxy"
+      },
+      {
+        "split": "dev",
+        "product_id": "aihub_name_63dcc5555c07eb5e",
+        "product_name": "OO 여성 오** 진 3종",
+        "unique_review_count": 19,
+        "identity_basis": "exact_product_name_sha256_proxy"
+      }
+    ],
+    "dev_fallback_reason": "Only one Dev product has at least 30 unique reviews; select the top three count-ranked products without merging products.",
+    "next_stage_unique_review_plan": {
+      "train_smoke_reviews": 5,
+      "dev_first_product_reviews": 32,
+      "total_unique_reviews_before_checkpoint_2": 37,
+      "remaining_dev_products_wait_for_checkpoint_2_approval": true
+    },
+    "test_used_for_selection": false
+  },
+  "test_opened_by_analysis_script": false,
+  "llm_called": false
+}

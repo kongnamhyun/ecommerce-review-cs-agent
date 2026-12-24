@@ -1,0 +1,11 @@
+experiment_id: qwen25_14b_frozen_prompt_v2
+base_config: configs/llm_insight_prototype.yaml
+model: qwen2.5:14b
+model_digest: 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6
+gpu_uuid: <gpu_uuid>
+frozen_prompt_version: qwen25_7b_train_fewshot_v2
+frozen_prompt_sha256: 0d1de1022f9b2044d8370b20c8a17b2ffe5e1bbd3216897634fa19f9055e3057
+private_output: models/llm_insight_prototype/qwen25_14b_frozen_v2
+public_output: reports/llm_insight_prototype/qwen25_14b_frozen_v2
+reference_7b_private: models/llm_insight_prototype
+reference_7b_public: reports/llm_insight_prototype

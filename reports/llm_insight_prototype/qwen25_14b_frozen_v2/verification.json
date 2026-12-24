@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "prompt_and_input_identity": "passed",
+  "batch_identity": "passed",
+  "model_and_digest": "passed",
+  "test_guard": "passed",
+  "coverage_and_schema": "passed",
+  "quote_counts": {
+    "exact_match": 65,
+    "normalized_match": 5,
+    "failed": 1
+  },
+  "aggregation_recalculation": "passed",
+  "metric_recalculation": "passed",
+  "raw_request_count": 18,
+  "transport_retries": 0,
+  "review_comparison_rows": 32,
+  "seller_comparison_rows": 10,
+  "human_fields_pending_or_blank": "passed",
+  "protected_7b_hashes": "unchanged",
+  "error_case_counts": {
+    "definition": "correct means exact equality of the review-level aspect-presence set",
+    "7b_only_correct": 2,
+    "14b_only_correct": 6,
+    "both_correct": 7,
+    "both_missed": 17,
+    "both_detected_not_in_gold": 2,
+    "quote_validation_failed": 7,
+    "aspect_match_sentiment_diff": 11,
+    "size_direction_conflict": 0,
+    "human_review_rows": 32
+  }
+}

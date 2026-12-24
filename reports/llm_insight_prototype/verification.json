@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "test_access_guard": "passed",
+  "actual_input_files": {
+    "training_label_zip": "Women's clothing data/Training/02.라벨링데이터/TL_쇼핑몰_01.패션_1-1.여성의류.zip",
+    "aspect_train": "data/model/aspect_sentiment_train.csv",
+    "aspect_dev": "data/model/aspect_sentiment_dev.csv"
+  },
+  "train_smoke_review_ids": [
+    "34851",
+    "34859",
+    "34872",
+    "34874",
+    "34876"
+  ],
+  "dev_review_count": 32,
+  "dev_batch_count": 17,
+  "dev_unique_batch_review_ids": 32,
+  "model": "qwen2.5:7b",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "prompt_sha256": "0d1de1022f9b2044d8370b20c8a17b2ffe5e1bbd3216897634fa19f9055e3057",
+  "request_event_count": 25,
+  "transport_retry_count": 0,
+  "dev_actual_prompt_tokens": 18447,
+  "dev_actual_output_tokens": 6009,
+  "max_actual_batch_context_tokens": 1628,
+  "validation_status_counts": {
+    "exact_match": 58,
+    "failed": 6,
+    "normalized_match": 5
+  },
+  "metric_recalculation": "passed",
+  "aggregation_recalculation": "passed",
+  "seller_numeric_and_source_checks": "passed",
+  "accepted_seller_issue_count": 4,
+  "human_pending_claim_count": 5,
+  "unapproved_models_or_products": 0
+}

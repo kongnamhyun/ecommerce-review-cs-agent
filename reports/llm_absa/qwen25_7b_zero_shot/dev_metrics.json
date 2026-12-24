@@ -1,0 +1,150 @@
+{
+  "rows": 5494,
+  "accuracy": 0.8370950127411722,
+  "macro_f1": 0.6704056309700954,
+  "weighted_f1": 0.855554238974084,
+  "classes": {
+    "negative": {
+      "precision": 0.8516179952644041,
+      "recall": 0.7265993265993266,
+      "f1-score": 0.784156976744186,
+      "support": 1485
+    },
+    "neutral": {
+      "precision": 0.21545319465081725,
+      "recall": 0.48013245033112584,
+      "f1-score": 0.29743589743589743,
+      "support": 302
+    },
+    "positive": {
+      "precision": 0.949634214969049,
+      "recall": 0.9104397086592932,
+      "f1-score": 0.9296240187302025,
+      "support": 3707
+    }
+  },
+  "confusion_matrix": [
+    [
+      1079,
+      293,
+      113,
+      0
+    ],
+    [
+      91,
+      145,
+      66,
+      0
+    ],
+    [
+      97,
+      235,
+      3375,
+      0
+    ]
+  ],
+  "actual_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "predicted_order": [
+    "negative",
+    "neutral",
+    "positive",
+    "INVALID"
+  ],
+  "invalid_count": 0,
+  "failure_rate": 0.0,
+  "operational_pass": true,
+  "request_seconds_including_retries": 2828.1522403545678,
+  "retry_count": 0,
+  "first_format_error_rate": 0.0,
+  "config_fingerprint": "a456f41b020cb0cdafb481acdc1e564e053181d8e67cba8e50caa00a909ac733",
+  "test_access": false,
+  "stage_wall_seconds": 4253.845201686025,
+  "latency_seconds": {
+    "p50": 0.5116063486784697,
+    "p95": 0.5878991382196543
+  },
+  "rows_per_request_second": 1.9426111231237018,
+  "load_duration": {
+    "sum": 1071108782517,
+    "observed_responses": 5494
+  },
+  "prompt_eval_count": {
+    "sum": 1562681,
+    "observed_responses": 5494
+  },
+  "eval_count": {
+    "sum": 38458,
+    "observed_responses": 5494
+  },
+  "prompt_eval_duration": {
+    "sum": 151944300501,
+    "observed_responses": 5494
+  },
+  "eval_duration": {
+    "sum": 353861434612,
+    "observed_responses": 5494
+  },
+  "valid_only_auxiliary": {
+    "rows": 5494,
+    "accuracy": 0.8370950127411722,
+    "macro_f1": 0.6704056309700954,
+    "weighted_f1": 0.855554238974084,
+    "classes": {
+      "negative": {
+        "precision": 0.8516179952644041,
+        "recall": 0.7265993265993266,
+        "f1-score": 0.784156976744186,
+        "support": 1485
+      },
+      "neutral": {
+        "precision": 0.21545319465081725,
+        "recall": 0.48013245033112584,
+        "f1-score": 0.29743589743589743,
+        "support": 302
+      },
+      "positive": {
+        "precision": 0.949634214969049,
+        "recall": 0.9104397086592932,
+        "f1-score": 0.9296240187302025,
+        "support": 3707
+      }
+    },
+    "confusion_matrix": [
+      [
+        1079,
+        293,
+        113,
+        0
+      ],
+      [
+        91,
+        145,
+        66,
+        0
+      ],
+      [
+        97,
+        235,
+        3375,
+        0
+      ]
+    ],
+    "actual_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "predicted_order": [
+      "negative",
+      "neutral",
+      "positive",
+      "INVALID"
+    ],
+    "invalid_count": 0,
+    "failure_rate": 0.0
+  }
+}

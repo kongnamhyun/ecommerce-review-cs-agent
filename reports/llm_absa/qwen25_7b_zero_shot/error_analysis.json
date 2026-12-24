@@ -1,0 +1,33 @@
+{
+  "errors": 895,
+  "correct": 4599,
+  "error_pairs": {
+    "negative->neutral": 293,
+    "negative->positive": 113,
+    "neutral->negative": 91,
+    "neutral->positive": 66,
+    "positive->negative": 97,
+    "positive->neutral": 235
+  },
+  "errors_by_aspect": {
+    "사이즈": 221,
+    "소재": 104,
+    "길이": 97,
+    "두께": 75,
+    "기능": 69,
+    "디자인": 50,
+    "품질": 44,
+    "색상": 39,
+    "핏": 36,
+    "활용성": 35,
+    "신축성": 22,
+    "가격": 20,
+    "무게": 19,
+    "착용감": 17,
+    "촉감": 17,
+    "마감": 15,
+    "제품구성": 9,
+    "냄새": 6
+  },
+  "raw_text_in_public_report": false
+}

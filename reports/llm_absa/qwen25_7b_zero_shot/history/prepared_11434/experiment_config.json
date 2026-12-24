@@ -1,0 +1,52 @@
+{
+  "model": "qwen2.5:7b",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "quantization": "Q4_K_M",
+  "ollama_version": "0.33.3",
+  "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+  "server_parameters": null,
+  "endpoint": "http://127.0.0.1:11434",
+  "data_sha256": "1e69f6091187bd11530f3b4aa9c4722df8831e7606f0096fd4fcbc4ac8c44914",
+  "prompt_sha256": "35518b95ded5c93e375b90b153282b7c61655377825a27b1327542eee75aa1c9",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "sentiment": {
+        "type": "string",
+        "enum": [
+          "negative",
+          "neutral",
+          "positive"
+        ]
+      }
+    },
+    "required": [
+      "sentiment"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 64
+  },
+  "stream": false,
+  "concurrency": 1,
+  "timeout_seconds": 120,
+  "transport_retries": 2,
+  "format_retries": 0,
+  "pilot_selection": "random.Random(42).sample(sorted(unique Dev review_id strings),100)",
+  "pilot_reviews": 100,
+  "pilot_rows": 341,
+  "dev_rows": 5494,
+  "pilot_failure_limit": 0.01,
+  "test_access": false,
+  "input_keys": [
+    "aspect",
+    "aspect_text"
+  ],
+  "row_id": "Dev CSV sha256:zero-based logical row ordinal",
+  "determinism_guaranteed": false,
+  "fingerprint": "14e7840266de4b9dcbfe507c18fc7b37d33940813cc4791026836deb02cc6c8d"
+}

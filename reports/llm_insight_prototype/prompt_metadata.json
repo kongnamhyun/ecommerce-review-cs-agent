@@ -1,0 +1,14 @@
+{
+  "prompt_version": "qwen25_7b_train_fewshot_v2",
+  "prompt_sha256": "0d1de1022f9b2044d8370b20c8a17b2ffe5e1bbd3216897634fa19f9055e3057",
+  "schema_version": "1.0",
+  "fewshot_used": true,
+  "fewshot_review_ids": [
+    "34851",
+    "34859"
+  ],
+  "fewshot_reason": "zero-shot smoke integrity/evidence failure",
+  "frozen_at": "2026-09-29T07:17:59.399632+00:00",
+  "model": "qwen2.5:7b",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+}

@@ -1,0 +1,17 @@
+{
+  "prompt_history_verdict": "clean_train_only",
+  "proxy_risk_verdict": "possible_collision",
+  "review_count": 32,
+  "candidate_item_count": 103,
+  "review_preference_count": 32,
+  "seller_claim_count": 10,
+  "model_a_position_balance": [
+    10,
+    22
+  ],
+  "human_fields_prefilled": false,
+  "private_path": "models/llm_insight_prototype/human_audit_checkpoint3",
+  "git_ignored": true,
+  "llm_calls": 0,
+  "test_used": false
+}
