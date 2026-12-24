@@ -1,0 +1,23 @@
+{
+  "selected": false,
+  "decision": "Mild 최종 선정을 보류하고 Unweighted 유지",
+  "criteria": {
+    "mean_macro_f1_not_lower": true,
+    "mean_neutral_recall_higher": true,
+    "mean_neutral_f1_higher": true,
+    "macro_f1_improved_at_least_2_seeds": true,
+    "neutral_f1_improved_at_least_2_seeds": true,
+    "no_excessive_positive_or_negative_f1_drop": false
+  },
+  "wins": {
+    "accuracy": 0,
+    "macro_f1": 3,
+    "weighted_f1": 2,
+    "positive_f1": 0,
+    "neutral_precision": 0,
+    "neutral_recall": 3,
+    "neutral_f1": 3,
+    "negative_f1": 0
+  },
+  "ddof": 1
+}

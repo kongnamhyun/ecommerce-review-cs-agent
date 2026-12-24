@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "experiments": [
+    {
+      "loss_mode": "unweighted",
+      "seed": 123,
+      "dev_rows": 5494,
+      "best_epoch": 2,
+      "macro_f1": 0.7255728457547534,
+      "checkpoint_reload_identical": true,
+      "confusion_sum": 5494,
+      "support_sum": 5494,
+      "weighted_loss_reproduced": true,
+      "unweighted_loss_reproduced": true
+    },
+    {
+      "loss_mode": "mild",
+      "seed": 123,
+      "dev_rows": 5494,
+      "best_epoch": 2,
+      "macro_f1": 0.7522938993594481,
+      "checkpoint_reload_identical": true,
+      "confusion_sum": 5494,
+      "support_sum": 5494,
+      "weighted_loss_reproduced": true,
+      "unweighted_loss_reproduced": true
+    },
+    {
+      "loss_mode": "unweighted",
+      "seed": 2026,
+      "dev_rows": 5494,
+      "best_epoch": 3,
+      "macro_f1": 0.7347744431315716,
+      "checkpoint_reload_identical": true,
+      "confusion_sum": 5494,
+      "support_sum": 5494,
+      "weighted_loss_reproduced": true,
+      "unweighted_loss_reproduced": true
+    },
+    {
+      "loss_mode": "mild",
+      "seed": 2026,
+      "dev_rows": 5494,
+      "best_epoch": 3,
+      "macro_f1": 0.7625854177922534,
+      "checkpoint_reload_identical": true,
+      "confusion_sum": 5494,
+      "support_sum": 5494,
+      "weighted_loss_reproduced": true,
+      "unweighted_loss_reproduced": true
+    }
+  ],
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "protected_file_count": 162,
+  "protected_manifest_unchanged": true,
+  "test_evaluated": false,
+  "data_overlap": {
+    "train_dev_review_id_overlap": 0,
+    "train_test_review_id_overlap": 0,
+    "dev_test_review_id_overlap": 0
+  },
+  "aggregate_files_match_metrics": true,
+  "sample_standard_deviation_ddof": 1,
+  "decision": {
+    "selected": false,
+    "decision": "Mild 최종 선정을 보류하고 Unweighted 유지",
+    "criteria": {
+      "mean_macro_f1_not_lower": true,
+      "mean_neutral_recall_higher": true,
+      "mean_neutral_f1_higher": true,
+      "macro_f1_improved_at_least_2_seeds": true,
+      "neutral_f1_improved_at_least_2_seeds": true,
+      "no_excessive_positive_or_negative_f1_drop": false
+    },
+    "wins": {
+      "accuracy": 0,
+      "macro_f1": 3,
+      "weighted_f1": 2,
+      "positive_f1": 0,
+      "neutral_precision": 0,
+      "neutral_recall": 3,
+      "neutral_f1": 3,
+      "negative_f1": 0
+    },
+    "ddof": 1
+  }
+}

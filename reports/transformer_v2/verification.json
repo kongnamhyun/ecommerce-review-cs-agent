@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "experiments": [
+    {
+      "loss_mode": "mild",
+      "dev_rows": 5494,
+      "best_epoch": 3,
+      "macro_f1": 0.7530886471819649,
+      "checkpoint_reload_identical": true,
+      "confusion_sum": 5494,
+      "support_sum": 5494
+    },
+    {
+      "loss_mode": "balanced",
+      "dev_rows": 5494,
+      "best_epoch": 3,
+      "macro_f1": 0.7445069800697294,
+      "checkpoint_reload_identical": true,
+      "confusion_sum": 5494,
+      "support_sum": 5494
+    }
+  ],
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "protected_file_count": 129,
+  "protected_manifest_unchanged": true,
+  "test_evaluated": false,
+  "data_overlap": {
+    "train_dev_review_id_overlap": 0,
+    "train_test_review_id_overlap": 0,
+    "dev_test_review_id_overlap": 0
+  },
+  "comparison_csv_matches_metrics": true
+}

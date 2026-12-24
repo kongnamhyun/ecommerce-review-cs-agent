@@ -1,0 +1,1481 @@
+{
+  "model": "koelectra",
+  "model_id": "monologg/koelectra-base-v3-discriminator",
+  "revision": "68b30cd259f34a4b5aa8786392612ba2a2617fcc",
+  "task": "aspect",
+  "loss_mode": "unweighted",
+  "loss": "torch.nn.CrossEntropyLoss(weight=class_weights)",
+  "class_weights": {
+    "negative": 1.0,
+    "neutral": 1.0,
+    "positive": 1.0
+  },
+  "weight_tensor_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "weight_tensor_dtype": "torch.float32",
+  "weight_tensor_device": "cuda:0",
+  "train_class_counts": {
+    "negative": 13709,
+    "neutral": 2666,
+    "positive": 34032
+  },
+  "label2id": {
+    "negative": 0,
+    "neutral": 1,
+    "positive": 2
+  },
+  "id2label": {
+    "0": "negative",
+    "1": "neutral",
+    "2": "positive"
+  },
+  "gpu_start": {
+    "physical_gpu": "1",
+    "nvidia_smi": "0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 38834, 40960, 13\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 20227, 40960, 0\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 39228, 40960, 20\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 38615, 40960, 100\n",
+    "name": "NVIDIA A100-PCIE-40GB",
+    "total_bytes": 42298834944,
+    "torch": "2.6.0+cu118",
+    "cuda": "11.8",
+    "cuda_available": true,
+    "bf16": true
+  },
+  "gpu_monitor": [
+    {
+      "epoch": 1,
+      "snapshot": {
+        "physical_gpu": "1",
+        "nvidia_smi": "0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 38834, 40960, 13\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 23216, 40960, 15\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 17076, 40960, 0\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 38615, 40960, 0\n",
+        "name": "NVIDIA A100-PCIE-40GB",
+        "total_bytes": 42298834944,
+        "torch": "2.6.0+cu118",
+        "cuda": "11.8",
+        "cuda_available": true,
+        "bf16": true
+      }
+    },
+    {
+      "epoch": 2,
+      "snapshot": {
+        "physical_gpu": "1",
+        "nvidia_smi": "0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 38834, 40960, 17\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 23216, 40960, 20\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 17076, 40960, 2\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 4411, 40960, 0\n",
+        "name": "NVIDIA A100-PCIE-40GB",
+        "total_bytes": 42298834944,
+        "torch": "2.6.0+cu118",
+        "cuda": "11.8",
+        "cuda_available": true,
+        "bf16": true
+      }
+    },
+    {
+      "epoch": 3,
+      "snapshot": {
+        "physical_gpu": "1",
+        "nvidia_smi": "0, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 38834, 40960, 16\n1, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 23216, 40960, 6\n2, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 17076, 40960, 2\n3, <gpu_uuid>, NVIDIA A100-PCIE-40GB, 4411, 40960, 0\n",
+        "name": "NVIDIA A100-PCIE-40GB",
+        "total_bytes": 42298834944,
+        "torch": "2.6.0+cu118",
+        "cuda": "11.8",
+        "cuda_available": true,
+        "bf16": true
+      }
+    }
+  ],
+  "batch_size": 32,
+  "max_length": 128,
+  "dynamic_padding": true,
+  "epochs": 3,
+  "seed": 2026,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "optimizer": "torch.optim.AdamW",
+  "scheduler": "linear",
+  "mixed_precision": "bf16",
+  "gradient_clip_norm": 1.0,
+  "best_selection": "highest Dev Macro F1; strict > keeps earlier epoch on exact tie",
+  "best_epoch": 3,
+  "best_dev_weighted_loss": 0.2359177514525557,
+  "best_dev_unweighted_loss": 0.2359177514525557,
+  "metrics": {
+    "accuracy": 0.9186385147433563,
+    "macro_f1": 0.7347744431315716,
+    "weighted_f1": 0.9120710218189632,
+    "classes": {
+      "negative": {
+        "precision": 0.8597951344430218,
+        "recall": 0.9043771043771044,
+        "f1-score": 0.8815228093206433,
+        "support": 1485.0
+      },
+      "neutral": {
+        "precision": 0.4827586206896552,
+        "recall": 0.2781456953642384,
+        "f1-score": 0.35294117647058826,
+        "support": 302.0
+      },
+      "positive": {
+        "precision": 0.9632783395423098,
+        "recall": 0.976530887510116,
+        "f1-score": 0.9698593436034829,
+        "support": 3707.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        1343,
+        66,
+        76
+      ],
+      [
+        156,
+        84,
+        62
+      ],
+      [
+        63,
+        24,
+        3620
+      ]
+    ]
+  },
+  "neutral_confusion": {
+    "neutral_to_neutral": 84,
+    "neutral_to_negative": 156,
+    "neutral_to_positive": 62,
+    "positive_to_neutral": 24,
+    "negative_to_neutral": 66,
+    "neutral_predicted": 174
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_weighted_loss": 0.3592256930383969,
+      "dev_weighted_loss": 0.25335405730619664,
+      "dev_unweighted_loss": 0.25335405730619664,
+      "metrics": {
+        "accuracy": 0.9117218784128139,
+        "macro_f1": 0.6390302371514994,
+        "weighted_f1": 0.891141327660424,
+        "classes": {
+          "negative": {
+            "precision": 0.8130460104834013,
+            "recall": 0.94006734006734,
+            "f1-score": 0.8719550281074329,
+            "support": 1485.0
+          },
+          "neutral": {
+            "precision": 0.5909090909090909,
+            "recall": 0.04304635761589404,
+            "f1-score": 0.08024691358024691,
+            "support": 302.0
+          },
+          "positive": {
+            "precision": 0.9587217043941412,
+            "recall": 0.9711356892365794,
+            "f1-score": 0.9648887697668186,
+            "support": 3707.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1396,
+            6,
+            83
+          ],
+          [
+            217,
+            13,
+            72
+          ],
+          [
+            104,
+            3,
+            3600
+          ]
+        ]
+      },
+      "neutral_confusion": {
+        "neutral_to_neutral": 13,
+        "neutral_to_negative": 217,
+        "neutral_to_positive": 72,
+        "positive_to_neutral": 3,
+        "negative_to_neutral": 6,
+        "neutral_predicted": 22
+      },
+      "seconds": 125.46985450480133
+    },
+    {
+      "epoch": 2,
+      "train_weighted_loss": 0.21160802174960622,
+      "dev_weighted_loss": 0.22758395657957706,
+      "dev_unweighted_loss": 0.22758395657957706,
+      "metrics": {
+        "accuracy": 0.9157262468147069,
+        "macro_f1": 0.7165971849917726,
+        "weighted_f1": 0.9078976737782144,
+        "classes": {
+          "negative": {
+            "precision": 0.8537825810553084,
+            "recall": 0.9043771043771044,
+            "f1-score": 0.8783518639633747,
+            "support": 1485.0
+          },
+          "neutral": {
+            "precision": 0.43478260869565216,
+            "recall": 0.23178807947019867,
+            "f1-score": 0.3023758099352052,
+            "support": 302.0
+          },
+          "positive": {
+            "precision": 0.9622340425531914,
+            "recall": 0.9759913676827623,
+            "f1-score": 0.9690638810767377,
+            "support": 3707.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1343,
+            63,
+            79
+          ],
+          [
+            169,
+            70,
+            63
+          ],
+          [
+            61,
+            28,
+            3618
+          ]
+        ]
+      },
+      "neutral_confusion": {
+        "neutral_to_neutral": 70,
+        "neutral_to_negative": 169,
+        "neutral_to_positive": 63,
+        "positive_to_neutral": 28,
+        "negative_to_neutral": 63,
+        "neutral_predicted": 161
+      },
+      "seconds": 124.74707370065153
+    },
+    {
+      "epoch": 3,
+      "train_weighted_loss": 0.17284112126548604,
+      "dev_weighted_loss": 0.2359177514525557,
+      "dev_unweighted_loss": 0.2359177514525557,
+      "metrics": {
+        "accuracy": 0.9186385147433563,
+        "macro_f1": 0.7347744431315716,
+        "weighted_f1": 0.9120710218189632,
+        "classes": {
+          "negative": {
+            "precision": 0.8597951344430218,
+            "recall": 0.9043771043771044,
+            "f1-score": 0.8815228093206433,
+            "support": 1485.0
+          },
+          "neutral": {
+            "precision": 0.4827586206896552,
+            "recall": 0.2781456953642384,
+            "f1-score": 0.35294117647058826,
+            "support": 302.0
+          },
+          "positive": {
+            "precision": 0.9632783395423098,
+            "recall": 0.976530887510116,
+            "f1-score": 0.9698593436034829,
+            "support": 3707.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1343,
+            66,
+            76
+          ],
+          [
+            156,
+            84,
+            62
+          ],
+          [
+            63,
+            24,
+            3620
+          ]
+        ]
+      },
+      "neutral_confusion": {
+        "neutral_to_neutral": 84,
+        "neutral_to_negative": 156,
+        "neutral_to_positive": 62,
+        "positive_to_neutral": 24,
+        "negative_to_neutral": 66,
+        "neutral_predicted": 174
+      },
+      "seconds": 122.1779826041311
+    }
+  ],
+  "seconds": 375.5347031466663,
+  "peak_allocated_bytes": 2304420864,
+  "peak_reserved_bytes": 2587885568,
+  "oom_events": [],
+  "checkpoint": "models/transformer_v2/koelectra/aspect/multiseed/unweighted/seed_2026/batch_32/best",
+  "reload_identical": true,
+  "data_audit": {
+    "test_evaluated": false,
+    "train": {
+      "path": "data/model/aspect_sentiment_train.csv",
+      "rows": 50407,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "class_distribution": {
+        "negative": 13709,
+        "neutral": 2666,
+        "positive": 34032
+      },
+      "target_missing": 0,
+      "sha256": "774b9839c258e2882c41f9cabf0f4f1263e57c3e42d89f1e80a9fc211f64ddfa"
+    },
+    "dev": {
+      "path": "data/model/aspect_sentiment_dev.csv",
+      "rows": 5494,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "class_distribution": {
+        "negative": 1485,
+        "neutral": 302,
+        "positive": 3707
+      },
+      "target_missing": 0,
+      "sha256": "1e69f6091187bd11530f3b4aa9c4722df8831e7606f0096fd4fcbc4ac8c44914"
+    },
+    "test": {
+      "path": "data/model/aspect_sentiment_test.csv",
+      "rows": 7451,
+      "columns": [
+        "review_id",
+        "aspect",
+        "aspect_text",
+        "aspect_sentiment",
+        "split",
+        "model_split"
+      ],
+      "class_distribution": {
+        "negative": 3007,
+        "neutral": 202,
+        "positive": 4242
+      },
+      "target_missing": 0,
+      "sha256": "5180e1e54b5701d7bd924b6d62a4a892d6bf641c1fa0308d200f1bbc41dc32e3"
+    },
+    "train_dev_review_id_overlap": 0,
+    "train_test_review_id_overlap": 0,
+    "dev_test_review_id_overlap": 0
+  },
+  "protected_manifest_before": {
+    "data/model/aspect_sentiment_dev.csv": {
+      "size": 370723,
+      "mtime_ns": 1788503625222589463,
+      "sha256": "1e69f6091187bd11530f3b4aa9c4722df8831e7606f0096fd4fcbc4ac8c44914"
+    },
+    "data/model/aspect_sentiment_test.csv": {
+      "size": 563498,
+      "mtime_ns": 1788503625238590082,
+      "sha256": "5180e1e54b5701d7bd924b6d62a4a892d6bf641c1fa0308d200f1bbc41dc32e3"
+    },
+    "data/model/aspect_sentiment_train.csv": {
+      "size": 3495696,
+      "mtime_ns": 1788503625210588998,
+      "sha256": "774b9839c258e2882c41f9cabf0f4f1263e57c3e42d89f1e80a9fc211f64ddfa"
+    },
+    "data/model/overall_sentiment_dev.csv": {
+      "size": 394464,
+      "mtime_ns": 1788503625106584969,
+      "sha256": "07dd111e03de8e7f8c83d47c472c180f6eaa86176e647df6aa724ab7f20dd2d0"
+    },
+    "data/model/overall_sentiment_test.csv": {
+      "size": 561222,
+      "mtime_ns": 1788503625118585434,
+      "sha256": "fda3a7136bad2a3350285c060e6a0c010b25885431cdfbaa2713350b529e49b5"
+    },
+    "data/model/overall_sentiment_train.csv": {
+      "size": 3627024,
+      "mtime_ns": 1788503625098584659,
+      "sha256": "443a205261051a1785e4b9eddc6a47a6c865a82ffe2f1d93eed8dc5d4008cc1d"
+    },
+    "data/processed/review_aspects.csv": {
+      "size": 4068104,
+      "mtime_ns": 1788420898790761959,
+      "sha256": "445c082c92c0027c82a7606907aded29a74307854f65a51fba0f27aa339740b7"
+    },
+    "data/processed/review_dataset.csv": {
+      "size": 4578208,
+      "mtime_ns": 1788420898654756965,
+      "sha256": "f970601fba9c7f2059b045de9da9807c5c3c99bfe41d96ed6727c74a1ab1005e"
+    },
+    "models/baseline/aspect/best_aspect_baseline.joblib": {
+      "size": 1524168,
+      "mtime_ns": 1788860276770622754,
+      "sha256": "f13273bb3fdb9ff8ae0fa96a359d67e820cf38e5f6b6d7ba1b9df28646275690"
+    },
+    "models/baseline/aspect/dev_error_samples.json": {
+      "size": 3860,
+      "mtime_ns": 1788860277750659522,
+      "sha256": "4e5151725016853dc9e70132ff64520e41cc4a45bef3c63ff265888d19e78e74"
+    },
+    "models/baseline/overall/best_overall_baseline.joblib": {
+      "size": 1572951,
+      "mtime_ns": 1788860237573152033,
+      "sha256": "d6e3beb49b54d2381cba357ff39b7ea558a4faaa847703259dfa6971d651cc00"
+    },
+    "models/baseline/overall/dev_error_samples.json": {
+      "size": 6126,
+      "mtime_ns": 1788860238097171697,
+      "sha256": "089d048f8b0f405defb2710134d637f2cb079b30052012437dc5b65a404acba7"
+    },
+    "models/baseline_v2/aspect/best_aspect_v2.joblib": {
+      "size": 1522728,
+      "mtime_ns": 1788941689526777592,
+      "sha256": "bf5eaa4df91e84507c500f2d65e9043668777886ca943faff3dd621c5b5a29be"
+    },
+    "models/baseline_v2/aspect/dev_comparison_samples.json": {
+      "size": 10842,
+      "mtime_ns": 1788941689962793751,
+      "sha256": "e2c442631cb995d3eaae74390595917ea67f7e325f6f5aee5efc713483ee2804"
+    },
+    "models/baseline_v2/overall/best_overall_v2.joblib": {
+      "size": 1590638,
+      "mtime_ns": 1788941624988385856,
+      "sha256": "854d6c50fc2f70d5f75af1a13138507e658616df12937638036be93e95567657"
+    },
+    "models/baseline_v2/overall/dev_comparison_samples.json": {
+      "size": 7759,
+      "mtime_ns": 1788941625324398307,
+      "sha256": "8b08d2805f82a9eca05db6d3040776fc8996b5f1a7ee40fda1ba278df14a96a7"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--klue--bert-base/0ea8642386196d1912a07dea2c75ede789b76a370ee0667745ead5130ad33e92.lock": {
+      "size": 0,
+      "mtime_ns": 1789017135564289744,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--klue--bert-base/1732a7ece78ed59e6176c7833fc10191b99a1f29.lock": {
+      "size": 0,
+      "mtime_ns": 1789017134496253162,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--klue--bert-base/381da4f93f2265b99354a24ad3fba15db5831f6b.lock": {
+      "size": 0,
+      "mtime_ns": 1789017133528220009,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--klue--bert-base/b0ab7939e8b7593d77de27958d6fee9d28dfed98.lock": {
+      "size": 0,
+      "mtime_ns": 1789017134248244668,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--klue--bert-base/cf6870d6e6b8c07e15fffa270fa7101137ba8c5b.lock": {
+      "size": 0,
+      "mtime_ns": 1789017134940268370,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--klue--bert-base/d50a8485fc9fe56917836f858389bea110ded40f.lock": {
+      "size": 0,
+      "mtime_ns": 1789017133752227680,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--monologg--koelectra-base-v3-discriminator/18ccce5ca61739f097261d5c2008339c00f8e285.lock": {
+      "size": 0,
+      "mtime_ns": 1789017155820984264,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--monologg--koelectra-base-v3-discriminator/4034d818f7b3f97a53f131e1b267ed35ba5310a1bae0d351dbdbb0ed2ed0afad.lock": {
+      "size": 0,
+      "mtime_ns": 1789017172641561945,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--monologg--koelectra-base-v3-discriminator/7842ecfa1975af77bae575314998f42c6feecdd6.lock": {
+      "size": 0,
+      "mtime_ns": 1789017156525008426,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--monologg--koelectra-base-v3-discriminator/ef331411bf23a3a333aefc6dbf95c67ad222fe05.lock": {
+      "size": 0,
+      "mtime_ns": 1789017156060992500,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/.locks/models--monologg--koelectra-base-v3-discriminator/f3f249cc07826bc2964a2c0dbbd0d239df4fe55efc03ba33e1bd1584cf56c566.lock": {
+      "size": 0,
+      "mtime_ns": 1789017158125063343,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/.no_exist/77c8b3d707df785034b4e50f2da5d37be5f0f546/added_tokens.json": {
+      "size": 0,
+      "mtime_ns": 1789017134720260834,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/.no_exist/77c8b3d707df785034b4e50f2da5d37be5f0f546/chat_template.jinja": {
+      "size": 0,
+      "mtime_ns": 1789017135156275768,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/blobs/0ea8642386196d1912a07dea2c75ede789b76a370ee0667745ead5130ad33e92": {
+      "size": 445000316,
+      "mtime_ns": 1789017148896746714,
+      "sha256": "0ea8642386196d1912a07dea2c75ede789b76a370ee0667745ead5130ad33e92"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/blobs/1732a7ece78ed59e6176c7833fc10191b99a1f29": {
+      "size": 494860,
+      "mtime_ns": 1789017134524254121,
+      "sha256": "c0000d13c6b4136b2290abdd30bcf51c1c4d87353aa3c5d1640d003484516afe"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/blobs/381da4f93f2265b99354a24ad3fba15db5831f6b": {
+      "size": 289,
+      "mtime_ns": 1789017133540220419,
+      "sha256": "a154c1b94bc766340994eddc5faaf30c415741811f4ee3798871387b1daa428d"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/blobs/b0ab7939e8b7593d77de27958d6fee9d28dfed98": {
+      "size": 248477,
+      "mtime_ns": 1789017134276245627,
+      "sha256": "aca2e1c1b22e58158b262d8ce417e570beb5d5213ab22011f85b0f70b282ddbb"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/blobs/cf6870d6e6b8c07e15fffa270fa7101137ba8c5b": {
+      "size": 125,
+      "mtime_ns": 1789017134952268781,
+      "sha256": "d2207e01f191626729e08582912c9bf23876883924839b2bbee97489f804e00e"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/blobs/d50a8485fc9fe56917836f858389bea110ded40f": {
+      "size": 425,
+      "mtime_ns": 1789017133760227954,
+      "sha256": "ff8471047bcf64659fc0c05c5026b61a0865a90f41c32424c5f4d59149bc6d5b"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/snapshots/77c8b3d707df785034b4e50f2da5d37be5f0f546/config.json": {
+      "size": 425,
+      "mtime_ns": 1789017133760227954,
+      "sha256": "ff8471047bcf64659fc0c05c5026b61a0865a90f41c32424c5f4d59149bc6d5b"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/snapshots/77c8b3d707df785034b4e50f2da5d37be5f0f546/model.safetensors": {
+      "size": 445000316,
+      "mtime_ns": 1789017148896746714,
+      "sha256": "0ea8642386196d1912a07dea2c75ede789b76a370ee0667745ead5130ad33e92"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/snapshots/77c8b3d707df785034b4e50f2da5d37be5f0f546/special_tokens_map.json": {
+      "size": 125,
+      "mtime_ns": 1789017134952268781,
+      "sha256": "d2207e01f191626729e08582912c9bf23876883924839b2bbee97489f804e00e"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/snapshots/77c8b3d707df785034b4e50f2da5d37be5f0f546/tokenizer.json": {
+      "size": 494860,
+      "mtime_ns": 1789017134524254121,
+      "sha256": "c0000d13c6b4136b2290abdd30bcf51c1c4d87353aa3c5d1640d003484516afe"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/snapshots/77c8b3d707df785034b4e50f2da5d37be5f0f546/tokenizer_config.json": {
+      "size": 289,
+      "mtime_ns": 1789017133540220419,
+      "sha256": "a154c1b94bc766340994eddc5faaf30c415741811f4ee3798871387b1daa428d"
+    },
+    "models/transformer/hf_cache/hub/models--klue--bert-base/snapshots/77c8b3d707df785034b4e50f2da5d37be5f0f546/vocab.txt": {
+      "size": 248477,
+      "mtime_ns": 1789017134276245627,
+      "sha256": "aca2e1c1b22e58158b262d8ce417e570beb5d5213ab22011f85b0f70b282ddbb"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/.no_exist/68b30cd259f34a4b5aa8786392612ba2a2617fcc/added_tokens.json": {
+      "size": 0,
+      "mtime_ns": 1789017156961023390,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/.no_exist/68b30cd259f34a4b5aa8786392612ba2a2617fcc/chat_template.jinja": {
+      "size": 0,
+      "mtime_ns": 1789017157369037394,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/.no_exist/68b30cd259f34a4b5aa8786392612ba2a2617fcc/model.safetensors": {
+      "size": 0,
+      "mtime_ns": 1789017157713049202,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/.no_exist/68b30cd259f34a4b5aa8786392612ba2a2617fcc/model.safetensors.index.json": {
+      "size": 0,
+      "mtime_ns": 1789017157905055791,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/.no_exist/68b30cd259f34a4b5aa8786392612ba2a2617fcc/special_tokens_map.json": {
+      "size": 0,
+      "mtime_ns": 1789017157169030529,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/.no_exist/68b30cd259f34a4b5aa8786392612ba2a2617fcc/tokenizer.json": {
+      "size": 0,
+      "mtime_ns": 1789017156753016251,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/blobs/18ccce5ca61739f097261d5c2008339c00f8e285": {
+      "size": 61,
+      "mtime_ns": 1789017155832984676,
+      "sha256": "cd074f01387ed507bc657bebc91c9653874194ba612ceecffe72e6d5c631988c"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/blobs/4034d818f7b3f97a53f131e1b267ed35ba5310a1bae0d351dbdbb0ed2ed0afad": {
+      "size": 451716860,
+      "mtime_ns": 1789017187386069026,
+      "sha256": "4034d818f7b3f97a53f131e1b267ed35ba5310a1bae0d351dbdbb0ed2ed0afad"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/blobs/7842ecfa1975af77bae575314998f42c6feecdd6": {
+      "size": 263326,
+      "mtime_ns": 1789017156549009250,
+      "sha256": "9f50b0a44b0272dcf78bfd7a52a0815588f69918bb87ec60b21ca235c5aa0eb4"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/blobs/ef331411bf23a3a333aefc6dbf95c67ad222fe05": {
+      "size": 467,
+      "mtime_ns": 1789017156072992913,
+      "sha256": "b0524c98036d679fd7a38a304a678cbf8d71226283c1f2f6ce08408e85eea56e"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/blobs/f3f249cc07826bc2964a2c0dbbd0d239df4fe55efc03ba33e1bd1584cf56c566": {
+      "size": 451741507,
+      "mtime_ns": 1789017170801498708,
+      "sha256": "f3f249cc07826bc2964a2c0dbbd0d239df4fe55efc03ba33e1bd1584cf56c566"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/refs/refs/pr/3": {
+      "size": 40,
+      "mtime_ns": 1789017172641561945,
+      "sha256": "0e2a5c46ddbb9a16173e93be9eaba877f075f7210f16075ffb2d13a608fc47b8"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/snapshots/0e9ddb58c86bc358996b048032348a59f505dc98/model.safetensors": {
+      "size": 451716860,
+      "mtime_ns": 1789017187386069026,
+      "sha256": "4034d818f7b3f97a53f131e1b267ed35ba5310a1bae0d351dbdbb0ed2ed0afad"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/snapshots/68b30cd259f34a4b5aa8786392612ba2a2617fcc/config.json": {
+      "size": 467,
+      "mtime_ns": 1789017156072992913,
+      "sha256": "b0524c98036d679fd7a38a304a678cbf8d71226283c1f2f6ce08408e85eea56e"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/snapshots/68b30cd259f34a4b5aa8786392612ba2a2617fcc/pytorch_model.bin": {
+      "size": 451741507,
+      "mtime_ns": 1789017170801498708,
+      "sha256": "f3f249cc07826bc2964a2c0dbbd0d239df4fe55efc03ba33e1bd1584cf56c566"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/snapshots/68b30cd259f34a4b5aa8786392612ba2a2617fcc/tokenizer_config.json": {
+      "size": 61,
+      "mtime_ns": 1789017155832984676,
+      "sha256": "cd074f01387ed507bc657bebc91c9653874194ba612ceecffe72e6d5c631988c"
+    },
+    "models/transformer/hf_cache/hub/models--monologg--koelectra-base-v3-discriminator/snapshots/68b30cd259f34a4b5aa8786392612ba2a2617fcc/vocab.txt": {
+      "size": 263326,
+      "mtime_ns": 1789017156549009250,
+      "sha256": "9f50b0a44b0272dcf78bfd7a52a0815588f69918bb87ec60b21ca235c5aa0eb4"
+    },
+    "models/transformer/klue_bert/aspect/batch_32/best/config.json": {
+      "size": 810,
+      "mtime_ns": 1789017827724516041,
+      "sha256": "9dcb26a843a27da100f7eea98578a3d151095468c190b1149d5ed6cd64e52e71"
+    },
+    "models/transformer/klue_bert/aspect/batch_32/best/model.safetensors": {
+      "size": 442502140,
+      "mtime_ns": 1789017828276535627,
+      "sha256": "75255db558794fc079694bdb0d41f1fd2e95324a137d115c6dcb64490d41852a"
+    },
+    "models/transformer/klue_bert/aspect/batch_32/best/special_tokens_map.json": {
+      "size": 695,
+      "mtime_ns": 1789017828488543149,
+      "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+    },
+    "models/transformer/klue_bert/aspect/batch_32/best/tokenizer.json": {
+      "size": 752097,
+      "mtime_ns": 1789017828500543575,
+      "sha256": "8d65ad29aa727fa862aea76a1a4dfd99e25571b6b2b59979ce288871482c3fff"
+    },
+    "models/transformer/klue_bert/aspect/batch_32/best/tokenizer_config.json": {
+      "size": 1266,
+      "mtime_ns": 1789017828488543149,
+      "sha256": "199cfd7c6dbc8cee108abd95152608d6e91cb85bf41e4c8a399849a6aac7ee19"
+    },
+    "models/transformer/klue_bert/aspect/batch_32/best/vocab.txt": {
+      "size": 248477,
+      "mtime_ns": 1789017828496543433,
+      "sha256": "aca2e1c1b22e58158b262d8ce417e570beb5d5213ab22011f85b0f70b282ddbb"
+    },
+    "models/transformer/klue_bert/aspect/batch_32/dev_error_samples.json": {
+      "size": 2240,
+      "mtime_ns": 1789017956585094390,
+      "sha256": "dbbbcb064c533a4e4b0f6bab2df9dd2ba1b5bedf1384c0b01bdaa6d75a3060ac"
+    },
+    "models/transformer/klue_bert/aspect/batch_32/dev_predictions.npy": {
+      "size": 175936,
+      "mtime_ns": 1789017956585094390,
+      "sha256": "6d8923f5dce53032d3ea2f2178c5d4b752ff16d85aba4f7e8d183649c611ceab"
+    },
+    "models/transformer/klue_bert/overall/batch_32/best/config.json": {
+      "size": 810,
+      "mtime_ns": 1789017319234629665,
+      "sha256": "9dcb26a843a27da100f7eea98578a3d151095468c190b1149d5ed6cd64e52e71"
+    },
+    "models/transformer/klue_bert/overall/batch_32/best/model.safetensors": {
+      "size": 442502140,
+      "mtime_ns": 1789017319994656079,
+      "sha256": "7a8e60a7f36a4f0df7e66f1b6747a0161d9e6d6c729c2d29c4c1fc38ecd115be"
+    },
+    "models/transformer/klue_bert/overall/batch_32/best/special_tokens_map.json": {
+      "size": 695,
+      "mtime_ns": 1789017320762682772,
+      "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+    },
+    "models/transformer/klue_bert/overall/batch_32/best/tokenizer.json": {
+      "size": 752097,
+      "mtime_ns": 1789017320842685552,
+      "sha256": "8d65ad29aa727fa862aea76a1a4dfd99e25571b6b2b59979ce288871482c3fff"
+    },
+    "models/transformer/klue_bert/overall/batch_32/best/tokenizer_config.json": {
+      "size": 1266,
+      "mtime_ns": 1789017320762682772,
+      "sha256": "199cfd7c6dbc8cee108abd95152608d6e91cb85bf41e4c8a399849a6aac7ee19"
+    },
+    "models/transformer/klue_bert/overall/batch_32/best/vocab.txt": {
+      "size": 248477,
+      "mtime_ns": 1789017320814684579,
+      "sha256": "aca2e1c1b22e58158b262d8ce417e570beb5d5213ab22011f85b0f70b282ddbb"
+    },
+    "models/transformer/klue_bert/overall/batch_32/dev_error_samples.json": {
+      "size": 3363,
+      "mtime_ns": 1789017327702924040,
+      "sha256": "40131071bfedfb6bb9cbec89d9adba85988960f6cbbf871e2ffee21f3266ae9c"
+    },
+    "models/transformer/klue_bert/overall/batch_32/dev_predictions.npy": {
+      "size": 48864,
+      "mtime_ns": 1789017327702924040,
+      "sha256": "d38ef4b943d62e8f5d33a5274881d173e49ff467a402e6c0fe1599b8fa1a5b61"
+    },
+    "models/transformer/koelectra/aspect/batch_32/best/config.json": {
+      "size": 959,
+      "mtime_ns": 1789018479751955196,
+      "sha256": "0fe2d743b1f6785a9cbfe5cea08277124b569d8be28d43edbfa23086ed797917"
+    },
+    "models/transformer/koelectra/aspect/batch_32/best/model.safetensors": {
+      "size": 451718748,
+      "mtime_ns": 1789018480463997192,
+      "sha256": "4887444ea7686a7e1e2e7b8b3fcb93e029d2ee6305aff9089ae4b63808257efe"
+    },
+    "models/transformer/koelectra/aspect/batch_32/best/special_tokens_map.json": {
+      "size": 125,
+      "mtime_ns": 1789018480788016299,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    "models/transformer/koelectra/aspect/batch_32/best/tokenizer.json": {
+      "size": 814948,
+      "mtime_ns": 1789018480812017715,
+      "sha256": "3afdb62f25da0518385c9edefaf3763a5fc4e2648fbc496207f40d7ed9692c46"
+    },
+    "models/transformer/koelectra/aspect/batch_32/best/tokenizer_config.json": {
+      "size": 1268,
+      "mtime_ns": 1789018480788016299,
+      "sha256": "06f6141cd1231cd88beafbcdc7860f442b2ea8115279682f29f21bf9fb20b275"
+    },
+    "models/transformer/koelectra/aspect/batch_32/best/vocab.txt": {
+      "size": 263327,
+      "mtime_ns": 1789018480804017243,
+      "sha256": "6e886927dfcecd22029b1ba80c10a1374740259c1067fc3a28d964b7ae2d55a7"
+    },
+    "models/transformer/koelectra/aspect/batch_32/dev_error_samples.json": {
+      "size": 2210,
+      "mtime_ns": 1789018488436466125,
+      "sha256": "f1fb600cac6f92f7cc80dc4b4c98dc260e8b42aa8357ce979dc9ae8057d2a202"
+    },
+    "models/transformer/koelectra/aspect/batch_32/dev_predictions.npy": {
+      "size": 175936,
+      "mtime_ns": 1789018488436466125,
+      "sha256": "06f69696214e0cf8b1c76aa7381d41238d3b54f266c0958f2ec153e04f85bce7"
+    },
+    "models/transformer/koelectra/overall/batch_32/best/config.json": {
+      "size": 959,
+      "mtime_ns": 1789017413633919743,
+      "sha256": "0fe2d743b1f6785a9cbfe5cea08277124b569d8be28d43edbfa23086ed797917"
+    },
+    "models/transformer/koelectra/overall/batch_32/best/model.safetensors": {
+      "size": 451718748,
+      "mtime_ns": 1789017416490019562,
+      "sha256": "a30919aefc3b27b92cb26e45002f3f7883dc81ebf1dc800a8e2f4913ee85afde"
+    },
+    "models/transformer/koelectra/overall/batch_32/best/special_tokens_map.json": {
+      "size": 125,
+      "mtime_ns": 1789017416618024037,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    "models/transformer/koelectra/overall/batch_32/best/tokenizer.json": {
+      "size": 814948,
+      "mtime_ns": 1789017416650025155,
+      "sha256": "3afdb62f25da0518385c9edefaf3763a5fc4e2648fbc496207f40d7ed9692c46"
+    },
+    "models/transformer/koelectra/overall/batch_32/best/tokenizer_config.json": {
+      "size": 1268,
+      "mtime_ns": 1789017416614023897,
+      "sha256": "06f6141cd1231cd88beafbcdc7860f442b2ea8115279682f29f21bf9fb20b275"
+    },
+    "models/transformer/koelectra/overall/batch_32/best/vocab.txt": {
+      "size": 263327,
+      "mtime_ns": 1789017416634024596,
+      "sha256": "6e886927dfcecd22029b1ba80c10a1374740259c1067fc3a28d964b7ae2d55a7"
+    },
+    "models/transformer/koelectra/overall/batch_32/dev_error_samples.json": {
+      "size": 3414,
+      "mtime_ns": 1789017519089614866,
+      "sha256": "3f4453d17b0a4e654be9cfa57287d9cbf1a756220f94e3542e3b1eb84db5d955"
+    },
+    "models/transformer/koelectra/overall/batch_32/dev_predictions.npy": {
+      "size": 48864,
+      "mtime_ns": 1789017519089614866,
+      "sha256": "1cbfe552c49ab269b30a6163f5fc21b28f0381065be4c96ddc2a6eda29f37c16"
+    },
+    "models/transformer_v2/koelectra/aspect/balanced/batch_32/best/config.json": {
+      "size": 910,
+      "mtime_ns": 1789383960201117396,
+      "sha256": "15e0d3293a05296620bcedafc61e00ab8c6d9d047cd2660f44e0e6625c072b57"
+    },
+    "models/transformer_v2/koelectra/aspect/balanced/batch_32/best/model.safetensors": {
+      "size": 451718748,
+      "mtime_ns": 1789383960661135628,
+      "sha256": "ffe7b9df1f1b8773466ede45ed37e012cf7e52cd77cc8c9900852a6f82eaa488"
+    },
+    "models/transformer_v2/koelectra/aspect/balanced/batch_32/best/special_tokens_map.json": {
+      "size": 125,
+      "mtime_ns": 1789383960893144823,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    "models/transformer_v2/koelectra/aspect/balanced/batch_32/best/tokenizer.json": {
+      "size": 814948,
+      "mtime_ns": 1789383960905145298,
+      "sha256": "3afdb62f25da0518385c9edefaf3763a5fc4e2648fbc496207f40d7ed9692c46"
+    },
+    "models/transformer_v2/koelectra/aspect/balanced/batch_32/best/tokenizer_config.json": {
+      "size": 1268,
+      "mtime_ns": 1789383960893144823,
+      "sha256": "06f6141cd1231cd88beafbcdc7860f442b2ea8115279682f29f21bf9fb20b275"
+    },
+    "models/transformer_v2/koelectra/aspect/balanced/batch_32/best/vocab.txt": {
+      "size": 263327,
+      "mtime_ns": 1789383960901145140,
+      "sha256": "6e886927dfcecd22029b1ba80c10a1374740259c1067fc3a28d964b7ae2d55a7"
+    },
+    "models/transformer_v2/koelectra/aspect/balanced/batch_32/dev_error_samples.json": {
+      "size": 5291,
+      "mtime_ns": 1789383963845261806,
+      "sha256": "37eadd313eb08198f2d91527f62435e55a363fcc5f36ae071db90e15b773a7f6"
+    },
+    "models/transformer_v2/koelectra/aspect/balanced/batch_32/dev_predictions.npy": {
+      "size": 175936,
+      "mtime_ns": 1789383963845261806,
+      "sha256": "b1252c3036b60df5d7b6e0eaca1d6ffd81188f6377990e5f265fa7cd9a4ffef4"
+    },
+    "models/transformer_v2/koelectra/aspect/mild/batch_32/best/config.json": {
+      "size": 910,
+      "mtime_ns": 1789383666077328606,
+      "sha256": "15e0d3293a05296620bcedafc61e00ab8c6d9d047cd2660f44e0e6625c072b57"
+    },
+    "models/transformer_v2/koelectra/aspect/mild/batch_32/best/model.safetensors": {
+      "size": 451718748,
+      "mtime_ns": 1789383666545347618,
+      "sha256": "ad99a251b0a6e9f57ddabacffc21c6d8116a332fd1cfaaa6696988758a35083f"
+    },
+    "models/transformer_v2/koelectra/aspect/mild/batch_32/best/special_tokens_map.json": {
+      "size": 125,
+      "mtime_ns": 1789383666789357530,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    "models/transformer_v2/koelectra/aspect/mild/batch_32/best/tokenizer.json": {
+      "size": 814948,
+      "mtime_ns": 1789383666801358018,
+      "sha256": "3afdb62f25da0518385c9edefaf3763a5fc4e2648fbc496207f40d7ed9692c46"
+    },
+    "models/transformer_v2/koelectra/aspect/mild/batch_32/best/tokenizer_config.json": {
+      "size": 1268,
+      "mtime_ns": 1789383666789357530,
+      "sha256": "06f6141cd1231cd88beafbcdc7860f442b2ea8115279682f29f21bf9fb20b275"
+    },
+    "models/transformer_v2/koelectra/aspect/mild/batch_32/best/vocab.txt": {
+      "size": 263327,
+      "mtime_ns": 1789383666793357693,
+      "sha256": "6e886927dfcecd22029b1ba80c10a1374740259c1067fc3a28d964b7ae2d55a7"
+    },
+    "models/transformer_v2/koelectra/aspect/mild/batch_32/dev_error_samples.json": {
+      "size": 5425,
+      "mtime_ns": 1789383669301459560,
+      "sha256": "2b3fa0464ed155eb2dac26b997143c94582e818cf18f4fdeb8cc2556338cb081"
+    },
+    "models/transformer_v2/koelectra/aspect/mild/batch_32/dev_predictions.npy": {
+      "size": 175936,
+      "mtime_ns": 1789383669301459560,
+      "sha256": "ef1058d4952b418ef03b1927b11393bf1d8584c1e0ea1468b29e4ecdece5a177"
+    },
+    "reports/baseline/aspect_baseline_report.md": {
+      "size": 9507,
+      "mtime_ns": 1788860277878664325,
+      "sha256": "7ed124a0638818118882f29c55664c2a2c691b314df08d240067480b5c26e46f"
+    },
+    "reports/baseline/aspect_metrics.json": {
+      "size": 27378,
+      "mtime_ns": 1788860277898665075,
+      "sha256": "4c1b49bbedd6d2f7ea2c5fc0fcaa24f097c37985818519afa050c1638a0e9352"
+    },
+    "reports/baseline/baseline_summary.md": {
+      "size": 2887,
+      "mtime_ns": 1788860277898665075,
+      "sha256": "0f276073f5e90f4c562b8263b5809892ff5e4f38f9aeaf99d794b5cf65f2177b"
+    },
+    "reports/baseline/overall_baseline_report.md": {
+      "size": 5625,
+      "mtime_ns": 1788860238225176499,
+      "sha256": "55b502ba5abe8792d11b6613c93d4ef883d8845e1af052c8cf1759c1fa6e78d9"
+    },
+    "reports/baseline/overall_metrics.json": {
+      "size": 11939,
+      "mtime_ns": 1788860238245177250,
+      "sha256": "8dc962bec2ed4564791160c0573a1557d6b3c0194656cb7cca7ebb261bcca565"
+    },
+    "reports/baseline_v2/aspect_v2_metrics.json": {
+      "size": 119492,
+      "mtime_ns": 1788941690170801461,
+      "sha256": "467bbf91ac5af133d7b63eafeecaad63c7ebfbb7145170deab43e98ea94d9c62"
+    },
+    "reports/baseline_v2/aspect_v2_progress.json": {
+      "size": 87780,
+      "mtime_ns": 1788941679534407265,
+      "sha256": "0389808845c24095b631120e71d0b8ff3e52ba755ea924aba6430d2b027861e5"
+    },
+    "reports/baseline_v2/aspect_v2_report.md": {
+      "size": 15538,
+      "mtime_ns": 1788941821219658849,
+      "sha256": "25d2dec7cf813d2420c4c558490712af9b5be84be89633ee5dd3b656b02ad06c"
+    },
+    "reports/baseline_v2/baseline_v1_vs_v2.md": {
+      "size": 2110,
+      "mtime_ns": 1788941821219658849,
+      "sha256": "98ca5f2ab813f7aa3407cf59fdfb696830d45eb77c83aad8cc6a783e87dfc9cc"
+    },
+    "reports/baseline_v2/dev_error_review.md": {
+      "size": 3566,
+      "mtime_ns": 1788941819443593011,
+      "sha256": "bd71fc34e971acf8645bb6026593588d0c429377faa8383d3a6c8914a537dfab"
+    },
+    "reports/baseline_v2/overall_v2_metrics.json": {
+      "size": 18693,
+      "mtime_ns": 1788941625384400531,
+      "sha256": "678b46aac4d03c6754c4aeb88de23286dade23bd99b05ddf4ea2bf4dbe204c50"
+    },
+    "reports/baseline_v2/overall_v2_progress.json": {
+      "size": 8325,
+      "mtime_ns": 1788941620396215686,
+      "sha256": "5e81b3121f702d1aca37febd9f494893db3d68db38c2d021b677cc5c0c6e81b8"
+    },
+    "reports/baseline_v2/overall_v2_report.md": {
+      "size": 8710,
+      "mtime_ns": 1788941821215658700,
+      "sha256": "1b7abeb5df251f00f296d8cd70ae9e98ade655c5bb49805e649da30703d19109"
+    },
+    "reports/baseline_v2/verification.json": {
+      "size": 664,
+      "mtime_ns": 1788941878553784267,
+      "sha256": "8e57c79bcf4a0f510e314dc66d4de0059201e3a7150a0e18128e0d9a51739cd9"
+    },
+    "reports/figures/transformer/aspect_model_comparison.png": {
+      "size": 22014,
+      "mtime_ns": 1789018489768544245,
+      "sha256": "6ef4a584a86b10dba6a2dd1e64926a99cfca25d23036059f050283f26086cab4"
+    },
+    "reports/figures/transformer/klue_bert_aspect_confusion_matrix.png": {
+      "size": 34851,
+      "mtime_ns": 1789017957449125128,
+      "sha256": "18909f924ca388e499dcedd15a817312bf45f3c5f2b7ae86837c6d493c2f8b35"
+    },
+    "reports/figures/transformer/klue_bert_overall_confusion_matrix.png": {
+      "size": 33895,
+      "mtime_ns": 1789017327894930716,
+      "sha256": "5cf554ef67412d7de5f13eb63200cdc850c8ee6058fea0fdfaebe1a027245fcf"
+    },
+    "reports/figures/transformer/koelectra_aspect_confusion_matrix.png": {
+      "size": 34175,
+      "mtime_ns": 1789018489384521730,
+      "sha256": "bc9aa5d83d76cf9acc3c292770b999dc2640c9ee0bcfab95463cd31f0c94acea"
+    },
+    "reports/figures/transformer/koelectra_overall_confusion_matrix.png": {
+      "size": 33483,
+      "mtime_ns": 1789017519273621329,
+      "sha256": "c2150d35717e4c40402fbfd502902c274480d067ec5ffb7993360372fb000fa5"
+    },
+    "reports/figures/transformer/overall_model_comparison.png": {
+      "size": 20781,
+      "mtime_ns": 1789018489592533927,
+      "sha256": "ae47418f0c21da18df40861fbaa645379cc2fd0da806238506d8bfdcaf439163"
+    },
+    "reports/figures/transformer_v2/koelectra_aspect_balanced_confusion_matrix.png": {
+      "size": 36917,
+      "mtime_ns": 1789383973701652231,
+      "sha256": "1d180b952d73b544ce6264ed2686f30072688c958653d8184a95d23453df1382"
+    },
+    "reports/figures/transformer_v2/koelectra_aspect_epoch_curves.png": {
+      "size": 119024,
+      "mtime_ns": 1789384565760797510,
+      "sha256": "c07d343a099bd9c01e4d838cf1ff9ea624ff98a63e9e7200a45932d8e2bccb80"
+    },
+    "reports/figures/transformer_v2/koelectra_aspect_mild_confusion_matrix.png": {
+      "size": 36692,
+      "mtime_ns": 1789383679125858316,
+      "sha256": "506e7457625eb7f66f566bb997c755e9aa478c84cd942961f0e2f3ef7009ff26"
+    },
+    "reports/figures/transformer_v2/koelectra_aspect_weighting_comparison.png": {
+      "size": 41810,
+      "mtime_ns": 1789384565496787280,
+      "sha256": "51cd70bd2eb2ab53c9d1a2b0ac0148333c3795b12bcc0e26c2755c460fb1bf50"
+    },
+    "reports/transformer/RUNNING.md": {
+      "size": 2297,
+      "mtime_ns": 1789017395637291120,
+      "sha256": "3bb3ca7aaff53c4e3f2fea4a6cb40858545ad5cde2c26dabb710c61da1e04a17"
+    },
+    "reports/transformer/aspect_transformer_report.md": {
+      "size": 8674,
+      "mtime_ns": 1789018489596534161,
+      "sha256": "ca637197ddeb966c48ba29d534e783b1712dee22397f699cabcb45dbb01507e5"
+    },
+    "reports/transformer/environment_report.md": {
+      "size": 3692,
+      "mtime_ns": 1789017783470946772,
+      "sha256": "3b0e86c55152ea4047c1c749e94be0cd984d92d67d94a9ce5ce085a91c029b19"
+    },
+    "reports/transformer/error_analysis.md": {
+      "size": 3673,
+      "mtime_ns": 1789018029467688838,
+      "sha256": "c85d6d5321e310f8ac30cfd34a68af1b678751488055f6bf78170ab2917527d9"
+    },
+    "reports/transformer/klue_bert_aspect_metrics.json": {
+      "size": 34663,
+      "mtime_ns": 1789017957217116875,
+      "sha256": "7800d6aa5b148746285c5ab0ffda2b1de49a602a50fd506e700464073047809e"
+    },
+    "reports/transformer/klue_bert_aspect_oom.json": {
+      "size": 2,
+      "mtime_ns": 1789017958009145051,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reports/transformer/klue_bert_aspect_progress.json": {
+      "size": 3258,
+      "mtime_ns": 1789017948520807524,
+      "sha256": "b4a763f9ad60c8bd903d4a7fb361662c49fba8359fa980a965ace37a6838e763"
+    },
+    "reports/transformer/klue_bert_overall_metrics.json": {
+      "size": 15712,
+      "mtime_ns": 1789017327762926127,
+      "sha256": "dbc27b50facb8a74015f2d87bfa4385233834437fc3868e9b3bd351846703190"
+    },
+    "reports/transformer/klue_bert_overall_oom.json": {
+      "size": 2,
+      "mtime_ns": 1789017328086937393,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reports/transformer/klue_bert_overall_progress.json": {
+      "size": 3228,
+      "mtime_ns": 1789017320846685692,
+      "sha256": "83f7fd730608e7f48850b7d0bc15352961659b8268640c548f89511a40524e7b"
+    },
+    "reports/transformer/koelectra_aspect_metrics.json": {
+      "size": 34681,
+      "mtime_ns": 1789023774575473373,
+      "sha256": "2afa68cb7439e08be3573d06d427267b466c9f5d6cc7b4311475d2e13d72b205"
+    },
+    "reports/transformer/koelectra_aspect_oom.json": {
+      "size": 2,
+      "mtime_ns": 1789018490192569099,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reports/transformer/koelectra_aspect_progress.json": {
+      "size": 3258,
+      "mtime_ns": 1789018480812017715,
+      "sha256": "65fd6a74dd0ed73ae7ebc6c0eda63f71d6426e59a99ce7ade8cc96b4d41008e7"
+    },
+    "reports/transformer/koelectra_overall_metrics.json": {
+      "size": 15724,
+      "mtime_ns": 1789017519149616973,
+      "sha256": "2218b3a01d8f78cb755e7e51669fbc54a17e18418c3f7dc2becd32d3ebff70c3"
+    },
+    "reports/transformer/koelectra_overall_oom.json": {
+      "size": 2,
+      "mtime_ns": 1789017519465628075,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reports/transformer/koelectra_overall_progress.json": {
+      "size": 3225,
+      "mtime_ns": 1789017515409485609,
+      "sha256": "f574d210609b4163d4f098d354e64e94207cb4fb16765a90ab59bf9013400084"
+    },
+    "reports/transformer/overall_transformer_report.md": {
+      "size": 6970,
+      "mtime_ns": 1789018489384521730,
+      "sha256": "45c33804ec6b9fbefb237a01091ab5f5e9b48decf91e72ff7ade55fee3e7e4ac"
+    },
+    "reports/transformer/preparation.json": {
+      "size": 1820,
+      "mtime_ns": 1789017178557765332,
+      "sha256": "641b8da8557a9c09a1ae5a8bc56b33b04ab6fad059a7452b9906f0deb7915d93"
+    },
+    "reports/transformer/transformer_vs_tfidf.md": {
+      "size": 1369,
+      "mtime_ns": 1789018489768544245,
+      "sha256": "f0c9650b52f09566849f4acb999365087d3a9a12f32066b50771ddca3899f106"
+    },
+    "reports/transformer_v2/error_analysis.md": {
+      "size": 3454,
+      "mtime_ns": 1789384354476591184,
+      "sha256": "467913e1504d59457f9ee53a3f79c4ca73a7cbf8ced6ac1d03d7ad06a42fcf3f"
+    },
+    "reports/transformer_v2/koelectra_aspect_balanced_cm.json": {
+      "size": 511,
+      "mtime_ns": 1789383973581647479,
+      "sha256": "ddde74c420c928350e9a27bb46895b2b217501935a7e54843d2168cc4fe7a229"
+    },
+    "reports/transformer_v2/koelectra_aspect_balanced_metrics.json": {
+      "size": 46627,
+      "mtime_ns": 1789384418271073530,
+      "sha256": "0186b4370b3193a60a618412ed999ad721ee12ffeb632d368f02391da8059d9a"
+    },
+    "reports/transformer_v2/koelectra_aspect_balanced_oom.json": {
+      "size": 2,
+      "mtime_ns": 1789383973861658567,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reports/transformer_v2/koelectra_aspect_balanced_progress.json": {
+      "size": 4151,
+      "mtime_ns": 1789383960905145298,
+      "sha256": "36480178b169e9c0adfb9e6c770768ad6bdc215e614fd1f85caddd451a259e82"
+    },
+    "reports/transformer_v2/koelectra_aspect_mild_cm.json": {
+      "size": 509,
+      "mtime_ns": 1789383678993852961,
+      "sha256": "fe2f273c221052c106019b5caa2a90d4b7610df22929284ab047a433a9bb168e"
+    },
+    "reports/transformer_v2/koelectra_aspect_mild_metrics.json": {
+      "size": 46603,
+      "mtime_ns": 1789384418271073530,
+      "sha256": "bb073e4a5dba63ed20267dc7ebeaa2d26f053fe5f73294ad74bf5301926e573a"
+    },
+    "reports/transformer_v2/koelectra_aspect_mild_oom.json": {
+      "size": 2,
+      "mtime_ns": 1789383679277864483,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reports/transformer_v2/koelectra_aspect_mild_progress.json": {
+      "size": 4134,
+      "mtime_ns": 1789383666801358018,
+      "sha256": "7450091c19f92fd5b4a69478bb66228e180eb579239df0bea0637baf2be1c488"
+    },
+    "reports/transformer_v2/koelectra_aspect_weighting_comparison.csv": {
+      "size": 1999,
+      "mtime_ns": 1789384565332780926,
+      "sha256": "53f52c87abc93ea0df56b0bebc3a1f1e85a82d7595098384fae5e859a75921b9"
+    },
+    "reports/transformer_v2/koelectra_aspect_weighting_report.md": {
+      "size": 13130,
+      "mtime_ns": 1789384565332780926,
+      "sha256": "77c259a034237df8b1061423011b547ea0f9290a68e4801735cdef52832e69dd"
+    },
+    "reports/transformer_v2/preflight.json": {
+      "size": 36009,
+      "mtime_ns": 1789383402282427632,
+      "sha256": "beae9bd9423541f29f3e6399313a63a98a8c17cea998ec741ba73b6d5ffc84de"
+    },
+    "reports/transformer_v2/verification.json": {
+      "size": 841,
+      "mtime_ns": 1789384450868340308,
+      "sha256": "f030c8ea5df0ca3a8cffd9c41e82ef19d04261087784cc83ffee97fe313dcbef"
+    }
+  },
+  "protected_manifest_unchanged": true,
+  "test_evaluated": false,
+  "prediction_comparison_reference": "unweighted_seed_42",
+  "errors_public": [
+    {
+      "row": 234,
+      "review_id": "2852",
+      "aspect": "두께",
+      "gold": "neutral",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 247,
+      "review_id": "3240",
+      "aspect": "길이",
+      "gold": "neutral",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 263,
+      "review_id": "3362",
+      "aspect": "디자인",
+      "gold": "neutral",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 313,
+      "review_id": "3954",
+      "aspect": "활용성",
+      "gold": "neutral",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 316,
+      "review_id": "4387",
+      "aspect": "두께",
+      "gold": "neutral",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 399,
+      "review_id": "5323",
+      "aspect": "길이",
+      "gold": "neutral",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 593,
+      "review_id": "8174",
+      "aspect": "두께",
+      "gold": "neutral",
+      "unweighted": "positive",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 657,
+      "review_id": "8863",
+      "aspect": "소재",
+      "gold": "neutral",
+      "unweighted": "positive",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 686,
+      "review_id": "9085",
+      "aspect": "사이즈",
+      "gold": "neutral",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 1269,
+      "review_id": "18092",
+      "aspect": "길이",
+      "gold": "neutral",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "neutral_fixed"
+    },
+    {
+      "row": 33,
+      "review_id": "330",
+      "aspect": "촉감",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "positive",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 35,
+      "review_id": "330",
+      "aspect": "사이즈",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "positive",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 44,
+      "review_id": "419",
+      "aspect": "사이즈",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "negative",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 89,
+      "review_id": "871",
+      "aspect": "디자인",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "negative",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 200,
+      "review_id": "2146",
+      "aspect": "디자인",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "negative",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 226,
+      "review_id": "2767",
+      "aspect": "사이즈",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "negative",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 520,
+      "review_id": "6542",
+      "aspect": "길이",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "negative",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 521,
+      "review_id": "6542",
+      "aspect": "사이즈",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "negative",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 602,
+      "review_id": "8281",
+      "aspect": "가격",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "negative",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 715,
+      "review_id": "9515",
+      "aspect": "길이",
+      "gold": "neutral",
+      "unweighted": "neutral",
+      "weighted": "negative",
+      "direction": "neutral_regressed"
+    },
+    {
+      "row": 319,
+      "review_id": "4387",
+      "aspect": "소재",
+      "gold": "negative",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    },
+    {
+      "row": 404,
+      "review_id": "5398",
+      "aspect": "색상",
+      "gold": "negative",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    },
+    {
+      "row": 571,
+      "review_id": "7802",
+      "aspect": "소재",
+      "gold": "negative",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    },
+    {
+      "row": 1196,
+      "review_id": "17195",
+      "aspect": "사이즈",
+      "gold": "positive",
+      "unweighted": "positive",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    },
+    {
+      "row": 1617,
+      "review_id": "22633",
+      "aspect": "길이",
+      "gold": "negative",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    },
+    {
+      "row": 1718,
+      "review_id": "23668",
+      "aspect": "색상",
+      "gold": "negative",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    },
+    {
+      "row": 2398,
+      "review_id": "33549",
+      "aspect": "색상",
+      "gold": "negative",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    },
+    {
+      "row": 2494,
+      "review_id": "35096",
+      "aspect": "디자인",
+      "gold": "positive",
+      "unweighted": "positive",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    },
+    {
+      "row": 2559,
+      "review_id": "35846",
+      "aspect": "색상",
+      "gold": "negative",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    },
+    {
+      "row": 2577,
+      "review_id": "36070",
+      "aspect": "길이",
+      "gold": "negative",
+      "unweighted": "negative",
+      "weighted": "neutral",
+      "direction": "to_neutral_false_positive"
+    }
+  ]
+}

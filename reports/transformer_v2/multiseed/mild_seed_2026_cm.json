@@ -1,0 +1,36 @@
+{
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "rows": "actual",
+  "columns": "predicted",
+  "best_epoch": 3,
+  "matrix": [
+    [
+      1259,
+      163,
+      63
+    ],
+    [
+      109,
+      154,
+      39
+    ],
+    [
+      68,
+      56,
+      3583
+    ]
+  ],
+  "details": {
+    "neutral_to_neutral": 154,
+    "neutral_to_negative": 109,
+    "neutral_to_positive": 39,
+    "positive_to_neutral": 56,
+    "negative_to_neutral": 163,
+    "neutral_predicted": 373
+  },
+  "sum": 5494
+}
