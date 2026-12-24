@@ -1,0 +1,80 @@
+{
+  "seed": 42,
+  "repetitions": 10000,
+  "interval": "paired percentile",
+  "sampling": "ordered review row indexes with replacement, duplicates retained",
+  "review_counts": {
+    "overall": 67,
+    "extract": 68
+  },
+  "against_koelectra": {
+    "gemini": {
+      "overall_macro_f1": {
+        "difference": -0.12647505750954025,
+        "lower_95": -0.24282071135196936,
+        "upper_95": -0.02375589280001057
+      },
+      "aspect_micro_f1": {
+        "difference": 0.040259201542652834,
+        "lower_95": -0.009144936304480305,
+        "upper_95": 0.09048369000146081
+      },
+      "aspect_sentiment_micro_f1": {
+        "difference": -0.002077085298263115,
+        "lower_95": -0.0594499851389515,
+        "upper_95": 0.055974795771146175
+      }
+    },
+    "qwen": {
+      "overall_macro_f1": {
+        "difference": -0.08268016635156605,
+        "lower_95": -0.23096269117103063,
+        "upper_95": 0.053295280387387414
+      },
+      "aspect_micro_f1": {
+        "difference": -0.007557048305838143,
+        "lower_95": -0.061800174460326755,
+        "upper_95": 0.04521176402906873
+      },
+      "aspect_sentiment_micro_f1": {
+        "difference": -0.04845620081031998,
+        "lower_95": -0.1155433394033703,
+        "upper_95": 0.019522099480006966
+      }
+    },
+    "tfidf": {
+      "overall_macro_f1": {
+        "difference": -0.10158262342170399,
+        "lower_95": -0.24534154673032083,
+        "upper_95": 0.03143290949502211
+      },
+      "aspect_micro_f1": {
+        "difference": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0
+      },
+      "aspect_sentiment_micro_f1": {
+        "difference": -0.018894529046813324,
+        "lower_95": -0.045454799769421246,
+        "upper_95": 0.007142018884181541
+      }
+    },
+    "klue_bert": {
+      "overall_macro_f1": {
+        "difference": -0.019521744415876396,
+        "lower_95": -0.11548513776174768,
+        "upper_95": 0.07574865951822989
+      },
+      "aspect_micro_f1": {
+        "difference": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0
+      },
+      "aspect_sentiment_micro_f1": {
+        "difference": -0.012002827218402623,
+        "lower_95": -0.03794037940379402,
+        "upper_95": 0.011763669699393653
+      }
+    }
+  }
+}
